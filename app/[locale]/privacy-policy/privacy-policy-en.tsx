@@ -11,7 +11,7 @@ export default function PrivacyPolicyEn() {
   return (
     <main id="main-content" className="mx-auto max-w-2xl px-6 py-12">
       <h1 className="text-4xl font-extrabold">Privacy Policy</h1>
-      <p className="mt-2 text-sm text-chalkboard/50">Last updated: October 4, 2026</p>
+      <p className="mt-2 text-sm text-chalkboard/50">Last updated: November 28, 2026</p>
 
       <div className="mt-8 space-y-6 text-chalkboard/80 leading-relaxed">
         <section>
@@ -67,8 +67,9 @@ export default function PrivacyPolicyEn() {
             and communicate with you about your account (for example, billing or security notices).
           </p>
           <p className="mt-2">
-            Once Google AdSense is approved for this site, we also intend to use limited, non-account
-            browsing information to display advertising, as described in the Cookies section below.
+            We also show advertising from Google AdSense on some content pages, using limited,
+            non-account browsing information, as described in the Cookies section below. AlphaBes
+            Pro subscribers who are logged in see no ads.
           </p>
         </section>
 
@@ -82,27 +83,40 @@ export default function PrivacyPolicyEn() {
             <strong>Analytics cookies.</strong> With your consent, we may use analytics tools (such
             as Google Analytics) to understand how the site is used so we can improve lessons and
             fix problems. These only load after consent, in line with applicable rules such as the
-            UK&apos;s PECR.
+            UK&apos;s PECR. In the European Economic Area, the UK and Switzerland you give or refuse
+            that consent in Google&apos;s consent message (see below); elsewhere, in our own cookie
+            banner.
           </p>
           <p className="mt-2">
-            <strong>Advertising cookies.</strong> AlphaBes intends to display advertising through
-            Google AdSense once our application is approved. Once enabled, Google and its partners
-            may set cookies on your device to serve ads, including based on your visits to this
-            and other websites. You can learn more about how Google uses this information, and opt
-            out of personalized advertising, at{" "}
+            <strong>Advertising.</strong> We show ads from Google AdSense on some content pages for
+            parents (letter, number and worksheet pages, the story list and our articles), never
+            in games, quizzes, the story reader, tracing or account pages. Because AlphaBes is
+            directed at children, every ad request is tagged for child treatment with Google&apos;s
+            &quot;tag for age treatment&quot;. Google then turns off interest-based (personalized)
+            ads and remarketing for these requests, so the ads you see are non-personalized and
+            not based on tracking your or your child&apos;s activity. Google may still use cookies
+            or similar technologies for purposes such as frequency capping, ad measurement and
+            fraud prevention. Learn more about how Google uses information from sites that use its
+            services at{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites"
               className="font-bold text-crayon-blue"
             >
               policies.google.com/technologies/partner-sites
-            </a>{" "}
-            and{" "}
-            <a href="https://adssettings.google.com" className="font-bold text-crayon-blue">
-              Google Ads Settings
             </a>
-            . Because this site is directed in part at children, we intend to configure AdSense to
-            serve non-personalized, contextual ads only, consistent with Google&apos;s requirements
-            for child-directed content — not ads based on tracking a child&apos;s activity.
+            . Logged-in AlphaBes Pro subscribers see no ads, and the AdSense code is not loaded for
+            them.
+          </p>
+          <p className="mt-2">
+            <strong>Consent in the EEA, the UK and Switzerland.</strong> Visitors there are asked
+            for consent through Google&apos;s consent message (a certified consent management
+            platform, part of Google&apos;s Privacy &amp; messaging tools), which covers advertising
+            and analytics cookies. You can change your choice at any time with the &quot;Manage
+            cookie preferences&quot; button on our{" "}
+            <Link href="/cookies" className="font-bold text-crayon-blue">
+              Cookie Policy
+            </Link>{" "}
+            page.
           </p>
           <p className="mt-2">
             See our{" "}
@@ -143,7 +157,12 @@ export default function PrivacyPolicyEn() {
               reach us by email so we can reply.
             </li>
             <li>
-              <strong>Advertising</strong> — Google AdSense, once our application is approved.
+              <strong>Advertising</strong> — Google AdSense, with every ad request tagged for child
+              treatment (non-personalized ads only), and never shown to logged-in Pro subscribers.
+            </li>
+            <li>
+              <strong>Consent management</strong> — Google&apos;s consent message (Privacy &amp;
+              messaging), for visitors in the EEA, the UK and Switzerland.
             </li>
             <li>
               <strong>Analytics</strong> — an analytics provider such as Google Analytics, only if
@@ -199,7 +218,7 @@ export default function PrivacyPolicyEn() {
           <ul className="mt-2 list-disc pl-6 space-y-1">
             <li>Review and update your account details from your account settings.</li>
             <li>Request a copy of your data, or deletion of your account and child profiles, by contacting us (below).</li>
-            <li>Manage or withdraw cookie consent through your browser settings and, where offered, our cookie controls.</li>
+            <li>Manage or withdraw cookie consent through your browser settings and with the &quot;Manage cookie preferences&quot; button on our Cookie Policy page, which reopens Google&apos;s consent message in the EEA, the UK and Switzerland, or our own cookie banner elsewhere.</li>
           </ul>
           <p className="mt-2">
             We will respond to verified requests within a reasonable timeframe.
@@ -219,8 +238,7 @@ export default function PrivacyPolicyEn() {
         <section>
           <h2 className="font-display font-bold text-xl">Changes to this policy</h2>
           <p className="mt-2">
-            We may update this policy as AlphaBes changes — for example, once our AdSense
-            application is approved. We&apos;ll update the
+            We may update this policy as AlphaBes changes. We&apos;ll update the
             &quot;Last updated&quot; date above when we do, and encourage you to review this page
             periodically.
           </p>

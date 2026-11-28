@@ -7,3 +7,16 @@
 export const ADSENSE_CLIENT = "ca-pub-9542065245953914";
 export const AGE_TREATMENT_CHILD = "1";
 export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE_CLIENT}`;
+
+// Ad-unit slot IDs from AdSense → Ads → By ad unit. `learning` is shown on the
+// letter, number and worksheet list pages, `reading` on the story list and
+// the parent articles (blog). A unit whose slot isn't a real numeric ID
+// renders nothing, so a placeholder can never send a broken ad request.
+export const AD_SLOTS = {
+  learning: "[SLOT1]",
+  reading: "[SLOT2]",
+} as const;
+
+export function isRealSlot(slot: string): boolean {
+  return /^\d{6,}$/.test(slot);
+}

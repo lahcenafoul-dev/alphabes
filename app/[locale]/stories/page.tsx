@@ -8,6 +8,8 @@ import StoriesPt, { storiesMetadataPt } from "./stories-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
 import JsonLd from "@/components/JsonLd";
 import { buildStoriesBreadcrumbJsonLd } from "@/lib/json-ld";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = initLocale((await params).locale);
@@ -22,6 +24,7 @@ export default async function StoriesPage({ params }: { params: LocaleParams }) 
     <>
       <JsonLd data={buildStoriesBreadcrumbJsonLd(locale)} />
       <Stories />
+      <AdUnit slot={AD_SLOTS.reading} />
     </>
   );
 }

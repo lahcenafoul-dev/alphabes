@@ -14,6 +14,8 @@ import {
 import { buildBreadcrumbJsonLd, buildArticleJsonLd } from "@/lib/json-ld";
 import RelatedArticles from "@/components/blog/RelatedArticles";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 const BASE_URL = "https://alphabes.com";
 
@@ -71,10 +73,20 @@ export default async function BlogSlugPage(props: Props) {
   const slug = params.slug;
 
   const category = getBlogCategory(slug);
-  if (category) return <CategoryView category={category} />;
+  if (category) return (
+    <>
+      <CategoryView category={category} />
+      <AdUnit slot={AD_SLOTS.reading} />
+    </>
+  );
 
   const post = getBlogPost(slug);
-  if (post) return <ArticleView post={post} />;
+  if (post) return (
+    <>
+      <ArticleView post={post} />
+      <AdUnit slot={AD_SLOTS.reading} />
+    </>
+  );
 
   notFound();
 }

@@ -4,6 +4,8 @@ import { absoluteUrl, alternatesFor } from "@/lib/i18n/routes";
 import { initLocale, type LocaleParams } from "@/lib/i18n/server";
 import { numbersCopy } from "@/lib/numbers-page";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 // /numbers, /fr/nombres, /es/numeros, /pt/numeros (lib/numbers-page.ts).
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -19,7 +21,12 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
 
 export default async function Numbers({ params }: { params: LocaleParams }) {
   const locale = initLocale((await params).locale);
-  return <NumbersPage locale={locale} />;
+  return (
+    <>
+      <NumbersPage locale={locale} />
+      <AdUnit slot={AD_SLOTS.learning} />
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

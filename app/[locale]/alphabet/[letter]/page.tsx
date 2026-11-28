@@ -11,6 +11,8 @@ import TildeEs, { tildeMetadataEs } from "./tilde-es";
 import LetterPt, { letterMetadataPt } from "./letter-pt";
 import AcentosPt, { acentosMetadataPt } from "./acentos-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 type Props = { params: Promise<{ locale: string; letter: string }> };
 
@@ -47,6 +49,15 @@ async function pageMetadata(props: Props): Promise<Metadata> {
 export default async function LetterPage(props: Props) {
   const { locale: param, letter } = await props.params;
   const locale = initLocale(param);
+  return (
+    <>
+      <LetterContent locale={locale} letter={letter} />
+      <AdUnit slot={AD_SLOTS.learning} />
+    </>
+  );
+}
+
+function LetterContent({ locale, letter }: { locale: string; letter: string }) {
   if (locale === "en") return <LetterEn letter={letter} />;
   if (locale === "es") return letter === TILDE_SLUG ? <TildeEs /> : <LetterEs letter={letter} />;
   if (locale === "pt") return letter === ACENTOS_SLUG ? <AcentosPt /> : <LetterPt letter={letter} />;
