@@ -6,6 +6,8 @@ import ActivitiesFr, { activitiesMetadataFr } from "./activities-fr";
 import ActivitiesEs, { activitiesMetadataEs } from "./activities-es";
 import ActivitiesPt, { activitiesMetadataPt } from "./activities-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = initLocale((await params).locale);
@@ -15,7 +17,13 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
 export default async function ActivitiesPage({ params }: { params: LocaleParams }) {
   const locale = initLocale((await params).locale);
   const Activities = byLocale(locale, { en: ActivitiesEn, fr: ActivitiesFr, es: ActivitiesEs, pt: ActivitiesPt });
-  return <Activities />;
+  const ad = <AdUnit slot={AD_SLOTS.learning} />;
+  return (
+    <>
+      <Activities />
+      {ad}
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

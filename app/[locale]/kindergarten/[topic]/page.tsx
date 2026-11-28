@@ -8,6 +8,8 @@ import { topicsOfPt } from "@/lib/escola-pt";
 import { initLocale } from "@/lib/i18n/server";
 import KindergartenTopicEn, { englishTopicParams, topicMetadataEn } from "./topic-en";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 type Props = { params: Promise<{ locale: string; topic: string }> };
 
@@ -42,10 +44,23 @@ async function pageMetadata(props: Props): Promise<Metadata> {
 export default async function KindergartenTopicPage(props: Props) {
   const { locale: param, topic } = await props.params;
   const locale = initLocale(param);
-  if (locale === "fr") return <SchoolTopicFr level="grande-section" slug={topic} />;
-  if (locale === "es") return <SchoolTopicEs level="kinder" slug={topic} />;
-  if (locale === "pt") return <SchoolTopicPt level="primeiro-ano" slug={topic} />;
-  return <KindergartenTopicEn slug={topic} />;
+  const ad = <AdUnit slot={AD_SLOTS.learning} />;
+  const content =
+    locale === "fr" ? (
+      <SchoolTopicFr level="grande-section" slug={topic} />
+    ) : locale === "es" ? (
+      <SchoolTopicEs level="kinder" slug={topic} />
+    ) : locale === "pt" ? (
+      <SchoolTopicPt level="primeiro-ano" slug={topic} />
+    ) : (
+      <KindergartenTopicEn slug={topic} />
+    );
+  return (
+    <>
+      {content}
+      {ad}
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

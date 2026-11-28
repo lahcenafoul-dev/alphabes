@@ -51,17 +51,35 @@ describe("AdSense", () => {
       .map((f) => f.replace("app/[locale]/", ""))
       .sort();
     expect(withAds).toEqual([
+      "activities/page.tsx",
       "alphabet/[letter]/page.tsx",
       "alphabet/page.tsx",
       "blog/[slug]/page.tsx",
       "blog/page.tsx",
+      "kindergarten/[topic]/page.tsx",
+      "kindergarten/page.tsx",
       "numbers/page.tsx",
+      "phonics/[skill]/page.tsx",
+      "phonics/page.tsx",
+      "preschool/[topic]/page.tsx",
+      "preschool/page.tsx",
       "stories/page.tsx",
       "worksheets/[category]/page.tsx",
       "worksheets/page.tsx",
     ]);
     // Never in a component (games, the story reader, tracing, quizzes…).
     expect(pageFiles("components").filter((f) => read(f).includes("<AdUnit"))).toEqual([]);
+  });
+
+  it("keeps the interactive phonics pages (FR/ES/PT sound and syllable games) ad-free", () => {
+    const src = read("app/[locale]/phonics/[skill]/page.tsx");
+    expect(src).toContain('const ad = locale === "en" ? <AdUnit slot={AD_SLOTS.learning} /> : null;');
+    expect(src.split("<AdUnit").length - 1).toBe(1); // that English-only unit is the only one
+  });
+
+  it("uses the real ad-unit slots", () => {
+    expect(AD_SLOTS).toEqual({ learning: "7307290043", reading: "4681126704" });
+    expect(Object.values(AD_SLOTS).every(isRealSlot)).toBe(true);
   });
 
   it("keeps the single worksheet page (print and download buttons) ad-free", () => {

@@ -6,7 +6,8 @@
 // logged-in Pro subscribers or for a placeholder slot.
 //
 // Place it only on content pages for parents (letters, numbers, worksheet
-// lists, story lists, blog), after the page's own content, never next to
+// lists, phonics, preschool, kindergarten, activities, story lists, blog),
+// after the page's own content, never next to
 // buttons or games children tap. The loader is components/AdsLoader.tsx.
 import { useEffect, useRef, useState } from "react";
 import { useTranslations } from "next-intl";

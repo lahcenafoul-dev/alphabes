@@ -9,6 +9,8 @@ import SoundFr, { soundMetadataFr } from "./sound-fr";
 import SilabaEs, { syllableMetadataEs } from "./silaba-es";
 import SilabaPt, { syllableMetadataPt } from "./silaba-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 type Props = { params: Promise<{ locale: string; skill: string }> };
 
@@ -43,7 +45,15 @@ export default async function PhonicsSkillPage(props: Props) {
   const { locale: param, skill } = await props.params;
   const locale = initLocale(param);
   const Page = byLocale(locale, { en: SkillEn, fr: SoundFr, es: SilabaEs, pt: SilabaPt });
-  return <Page slug={skill} />;
+  // Only the English skill pages: the French, Spanish and Portuguese ones are
+  // interactive (sound hunts, syllable and word builders, listen buttons).
+  const ad = locale === "en" ? <AdUnit slot={AD_SLOTS.learning} /> : null;
+  return (
+    <>
+      <Page slug={skill} />
+      {ad}
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);
