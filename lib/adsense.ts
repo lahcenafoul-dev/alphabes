@@ -10,7 +10,7 @@ export const ADSENSE_SCRIPT_SRC = `https://pagead2.googlesyndication.com/pagead/
 
 // Ad-unit slot IDs from AdSense → Ads → By ad unit. `learning` is shown on the
 // letter, number, worksheet-list, phonics (English skill pages only),
-// preschool, kindergarten and activities pages; `reading` on the story list
+// preschool and kindergarten pages; `reading` on the story list
 // and the parent articles (blog). A unit whose slot isn't a real numeric ID
 // renders nothing, so a placeholder can never send a broken ad request.
 export const AD_SLOTS = {

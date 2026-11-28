@@ -51,7 +51,6 @@ describe("AdSense", () => {
       .map((f) => f.replace("app/[locale]/", ""))
       .sort();
     expect(withAds).toEqual([
-      "activities/page.tsx",
       "alphabet/[letter]/page.tsx",
       "alphabet/page.tsx",
       "blog/[slug]/page.tsx",
@@ -67,6 +66,8 @@ describe("AdSense", () => {
       "worksheets/[category]/page.tsx",
       "worksheets/page.tsx",
     ]);
+    // Activities lists the games, so it stays ad-free too.
+    expect(withAds).not.toContain("activities/page.tsx");
     // Never in a component (games, the story reader, tracing, quizzes…).
     expect(pageFiles("components").filter((f) => read(f).includes("<AdUnit"))).toEqual([]);
   });
