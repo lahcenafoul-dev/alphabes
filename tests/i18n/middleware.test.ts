@@ -79,6 +79,7 @@ describe("middleware routing", () => {
     }
     for (const path of [
       "/robots.txt",
+      "/ads.txt",
       "/sitemap.xml",
       "/sitemap-en.xml",
       "/sitemap-fr.xml",

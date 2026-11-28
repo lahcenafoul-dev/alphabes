@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Baloo_2, Nunito } from "next/font/google";
+import Script from "next/script";
 import { getMessages, getTranslations } from "next-intl/server";
 import "@/app/globals.css";
 import CookieConsent from "@/components/CookieConsent";
@@ -11,6 +12,7 @@ import type { Locale } from "@/i18n/routing";
 import { HTML_LANG, SITE_URL } from "@/lib/i18n/routes";
 import { OG_LOCALE } from "@/lib/social-metadata";
 import { buildOrganizationJsonLd } from "@/lib/json-ld";
+import { ADSENSE_CLIENT, ADSENSE_SCRIPT_SRC } from "@/lib/adsense";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -60,6 +62,10 @@ export async function buildLocaleMetadata(locale: Locale): Promise<Metadata> {
       index: true,
       follow: true,
     },
+    // AdSense site verification. next/script's afterInteractive loader is
+    // only a preload link in the server HTML, so the account meta tag is what
+    // AdSense's site check reads.
+    other: { "google-adsense-account": ADSENSE_CLIENT },
     // French pages always set their own canonical; this English default is
     // kept as it was before the French version existed.
     ...(locale === "en" && { alternates: { canonical: SITE_URL } }),
@@ -105,6 +111,14 @@ export default async function LocaleDocument({
           <Footer locale={locale} />
           <CookieConsent />
         </IntlClientProvider>
+        {/* Google AdSense loader. Ad units are components/AdUnit.tsx, which
+            tags every request for child treatment (lib/adsense.ts). */}
+        <Script
+          id="adsbygoogle"
+          src={ADSENSE_SCRIPT_SRC}
+          strategy="afterInteractive"
+          crossOrigin="anonymous"
+        />
       </body>
     </html>
   );

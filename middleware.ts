@@ -130,7 +130,7 @@ export const config = {
     // this they reach app/[locale] as a locale and answer 500 on Workers;
     // here they get the 404 page. Real root files are left alone (on Workers
     // existing public files never reach the worker anyway).
-    "/((?!(?:robots\\.txt|sitemap(?:-(?:en|fr|es|pt))?\\.xml|favicon\\.ico|manifest\\.webmanifest)$)[^/]+\\.[^/]+)",
+    "/((?!(?:robots\\.txt|ads\\.txt|sitemap(?:-(?:en|fr|es|pt))?\\.xml|favicon\\.ico|manifest\\.webmanifest)$)[^/]+\\.[^/]+)",
     // Dot paths at any depth ("/.env", "/.git/config", "/.x/about"): the
     // patterns above skip them, so they reached app/[locale] as a locale and
     // answered 500 (static to dynamic at runtime); here they get the 404 page.

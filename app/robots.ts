@@ -13,6 +13,13 @@ export default function robots(): MetadataRoute.Robots {
         allow: "/",
         disallow: [...dashboards, "/admin", "/api/"],
       },
+      // The AdSense crawler reads the pages to choose ads. Spelled out so a
+      // later change to the "*" rules can never shut it out.
+      {
+        userAgent: "Mediapartners-Google",
+        allow: "/",
+        disallow: [...dashboards, "/admin", "/api/"],
+      },
     ],
     sitemap: "https://alphabes.com/sitemap.xml",
   };
