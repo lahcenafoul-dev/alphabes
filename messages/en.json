@@ -8,7 +8,8 @@
   },
   "Common": {
     "skipToContent": "Skip to content",
-    "loading": "Loading…"
+    "loading": "Loading…",
+    "advertisement": "Advertisement"
   },
   "Header": {
     "homeLabel": "AlphaBes home",

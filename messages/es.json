@@ -8,7 +8,8 @@
   },
   "Common": {
     "skipToContent": "Ir al contenido",
-    "loading": "Cargando…"
+    "loading": "Cargando…",
+    "advertisement": "Publicidad"
   },
   "Header": {
     "homeLabel": "Inicio de AlphaBes",

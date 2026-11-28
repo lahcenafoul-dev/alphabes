@@ -11,6 +11,8 @@ import type { Locale } from "@/i18n/routing";
 import { HTML_LANG, SITE_URL } from "@/lib/i18n/routes";
 import { OG_LOCALE } from "@/lib/social-metadata";
 import { buildOrganizationJsonLd } from "@/lib/json-ld";
+import { ADSENSE_CLIENT } from "@/lib/adsense";
+import AdsLoader from "@/components/AdsLoader";
 
 const baloo = Baloo_2({
   subsets: ["latin"],
@@ -60,6 +62,10 @@ export async function buildLocaleMetadata(locale: Locale): Promise<Metadata> {
       index: true,
       follow: true,
     },
+    // AdSense site verification: the loader (components/AdsLoader.tsx) only
+    // runs in the browser, so the account meta tag is what AdSense's site
+    // check reads.
+    other: { "google-adsense-account": ADSENSE_CLIENT },
     // French pages always set their own canonical; this English default is
     // kept as it was before the French version existed.
     ...(locale === "en" && { alternates: { canonical: SITE_URL } }),
@@ -105,6 +111,9 @@ export default async function LocaleDocument({
           <Footer locale={locale} />
           <CookieConsent />
         </IntlClientProvider>
+        {/* Google AdSense loader, skipped for Pro subscribers. Ad units are
+            components/AdUnit.tsx, which tag every request for child treatment. */}
+        <AdsLoader />
       </body>
     </html>
   );

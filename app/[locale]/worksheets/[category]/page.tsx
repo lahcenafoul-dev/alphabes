@@ -12,6 +12,8 @@ import CategoryPt, { categoryMetadataPt } from "./category-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
 import SheetPage, { isSheetSlug, sheetMetadata } from "@/components/sheets/SheetPages";
 import { sheetCategoryParams } from "@/lib/sheets/catalog";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 type Props = { params: Promise<{ locale: string; category: string }> };
 
@@ -52,7 +54,12 @@ export default async function WorksheetCategoryPage(props: Props) {
   const locale = initLocale(param);
   if (isSheetSlug(locale, category)) return <SheetPage locale={locale} slug={category} />;
   const Page = byLocale(locale, { en: CategoryEn, fr: CategoryFr, es: CategoryEs, pt: CategoryPt });
-  return <Page slug={category} />;
+  return (
+    <>
+      <Page slug={category} />
+      <AdUnit slot={AD_SLOTS.learning} />
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

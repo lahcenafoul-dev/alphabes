@@ -8,7 +8,8 @@
   },
   "Common": {
     "skipToContent": "Aller au contenu",
-    "loading": "Chargement…"
+    "loading": "Chargement…",
+    "advertisement": "Publicité"
   },
   "Header": {
     "homeLabel": "Accueil AlphaBes",

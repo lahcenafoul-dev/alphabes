@@ -1,8 +1,13 @@
 "use client";
 
-// Gates Google Analytics behind an explicit accept/decline choice, matching
-// the commitment already made in /cookies and /privacy-policy ("analytics
-// cookies... only load after consent"). The decision is read from
+// Gates Google Analytics behind an explicit choice, as /cookies and
+// /privacy-policy promise. Two cases:
+// - EEA, UK and Switzerland: Google's own consent message (AdSense Privacy &
+//   messaging, delivered with the AdSense code) asks; our banner stays hidden
+//   and GA follows the choice made there (lib/ads-client.ts).
+// - Everywhere else, and wherever the AdSense code doesn't load (Pro
+//   subscribers, ad blockers): our own accept/decline banner.
+// Nothing shows and GA waits until we know which case applies. The decision is read from
 // localStorage only after mount (never during the server render) so there
 // is nothing for the client to hydration-mismatch against -- the same
 // pattern used for the games' random starting state earlier this session.
@@ -10,6 +15,7 @@ import { useEffect, useState } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { watchGoogleConsent, type GoogleConsent } from "@/lib/ads-client";
 
 const GA_ID = "G-Z06LXRGHBR";
 export const CONSENT_STORAGE_KEY = "alphabes-cookie-consent";
@@ -20,6 +26,16 @@ export default function CookieConsent() {
   const t = useTranslations("CookieConsent");
   const [mounted, setMounted] = useState(false);
   const [consent, setConsent] = useState<Consent>(null);
+  const [google, setGoogle] = useState<GoogleConsent | null>(null);
+
+  useEffect(() => watchGoogleConsent(setGoogle), []);
+
+  // A choice withdrawn in Google's message stops GA on this page too.
+  useEffect(() => {
+    if (google?.applies) {
+      (window as unknown as Record<string, boolean>)[`ga-disable-${GA_ID}`] = google.analytics !== true;
+    }
+  }, [google]);
 
   useEffect(() => {
     setMounted(true);
@@ -41,9 +57,12 @@ export default function CookieConsent() {
     }
   }
 
+  const loadAnalytics = google?.applies ? google.analytics === true : google !== null && consent === "accepted";
+  const showBanner = mounted && google !== null && !google.applies && consent === null;
+
   return (
     <>
-      {consent === "accepted" && (
+      {loadAnalytics && (
         <>
           <Script src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`} strategy="afterInteractive" />
           <Script id="ga4-init" strategy="afterInteractive">
@@ -57,7 +76,7 @@ export default function CookieConsent() {
         </>
       )}
 
-      {mounted && consent === null && (
+      {showBanner && (
         <div
           role="region"
           aria-label={t("region")}

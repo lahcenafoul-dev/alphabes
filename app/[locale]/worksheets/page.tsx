@@ -6,6 +6,8 @@ import WorksheetsFr, { worksheetsMetadataFr } from "./worksheets-fr";
 import WorksheetsEs, { worksheetsMetadataEs } from "./worksheets-es";
 import WorksheetsPt, { worksheetsMetadataPt } from "./worksheets-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = initLocale((await params).locale);
@@ -15,7 +17,12 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
 export default async function WorksheetsPage({ params }: { params: LocaleParams }) {
   const locale = initLocale((await params).locale);
   const Page = byLocale(locale, { en: WorksheetsEn, fr: WorksheetsFr, es: WorksheetsEs, pt: WorksheetsPt });
-  return <Page />;
+  return (
+    <>
+      <Page />
+      <AdUnit slot={AD_SLOTS.learning} />
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

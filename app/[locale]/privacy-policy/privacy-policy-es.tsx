@@ -13,7 +13,7 @@ export default function PrivacyPolicyEs() {
   return (
     <main id="main-content" className="mx-auto max-w-2xl px-6 py-12">
       <h1 className="text-4xl font-extrabold">Política de privacidad</h1>
-      <p className="mt-2 text-sm text-chalkboard/50">Última actualización: 4 de octubre de 2026</p>
+      <p className="mt-2 text-sm text-chalkboard/50">Última actualización: 28 de noviembre de 2026</p>
 
       <div className="mt-8 space-y-6 text-chalkboard/80 leading-relaxed">
         <section>
@@ -70,9 +70,10 @@ export default function PrivacyPolicyEs() {
             abusos; y contactarte sobre tu cuenta (por ejemplo, por la facturación o la seguridad).
           </p>
           <p className="mt-2">
-            Cuando Google AdSense apruebe nuestra solicitud, también planeamos usar información de
-            navegación limitada, no vinculada a tu cuenta, para mostrar publicidad, como se explica
-            en la sección de cookies más abajo.
+            También mostramos anuncios de Google AdSense en algunas páginas de contenido, con
+            información de navegación limitada, no vinculada a tu cuenta, como se explica en la
+            sección de cookies más abajo. Los suscriptores de AlphaBes Pro con la sesión iniciada no
+            ven ningún anuncio.
           </p>
         </section>
 
@@ -91,26 +92,42 @@ export default function PrivacyPolicyEs() {
             <strong>Cookies de medición de audiencia.</strong> Si lo aceptas, podemos usar
             herramientas de medición (como Google Analytics) para entender cómo se usa el sitio,
             mejorar las lecciones y corregir problemas. Solo se instalan después de tu
-            consentimiento.
+            consentimiento. En el Espacio Económico Europeo, el Reino Unido y Suiza das o rechazas
+            ese consentimiento en el mensaje de consentimiento de Google (ver más abajo); en los
+            demás países, en nuestro propio aviso de cookies.
           </p>
           <p className="mt-2">
-            <strong>Cookies publicitarias.</strong> AlphaBes planea mostrar publicidad con Google
-            AdSense cuando se apruebe su solicitud. Google y sus socios podrán entonces instalar
-            cookies para mostrar anuncios. Puedes saber más y rechazar la publicidad personalizada
-            en{" "}
+            <strong>Publicidad.</strong> Mostramos anuncios de Google AdSense en algunas páginas de
+            contenido pensadas para las familias (páginas de letras, números y fichas, la lista de
+            cuentos y los artículos), nunca en los juegos, los cuestionarios, el lector de cuentos,
+            el trazado de letras ni las páginas de la cuenta. Como AlphaBes está dirigido a niños,
+            cada solicitud de anuncio se marca para un tratamiento «infantil» con la etiqueta de
+            tratamiento por edad de Google («tag for age treatment»). Así, Google desactiva para
+            esas solicitudes la publicidad basada en intereses y el remarketing: los anuncios no
+            son personalizados ni se basan en el seguimiento de tu actividad ni la de tu hijo o
+            hija. Aun así, Google puede usar cookies o tecnologías similares para limitar cuántas
+            veces se repite un anuncio, medir los anuncios y prevenir el fraude. Puedes saber más
+            sobre cómo usa Google esta información en{" "}
             <a
               href="https://policies.google.com/technologies/partner-sites?hl=es-419"
               className="font-bold text-crayon-blue"
             >
               policies.google.com/technologies/partner-sites
-            </a>{" "}
-            y en la{" "}
-            <a href="https://adssettings.google.com/?hl=es-419" className="font-bold text-crayon-blue">
-              configuración de anuncios de Google
             </a>
-            . Como este sitio está dirigido en parte a niños, planeamos configurar AdSense para
-            mostrar solo anuncios contextuales, no personalizados, como exigen las reglas de Google
-            para el contenido dirigido a niños.
+            . Los suscriptores de AlphaBes Pro con la sesión iniciada no ven ningún anuncio, y el
+            código de AdSense no se carga para ellos.
+          </p>
+          <p className="mt-2">
+            <strong>Consentimiento en el EEE, el Reino Unido y Suiza.</strong> Los visitantes de
+            esos países dan o rechazan su consentimiento en el mensaje de consentimiento de Google
+            (una plataforma de gestión del consentimiento certificada, parte de las herramientas de
+            Privacidad y mensajes de Google), que abarca las cookies publicitarias y las de
+            medición. Puedes cambiar tu elección cuando quieras con el botón «Administrar mis
+            preferencias de cookies» de nuestra{" "}
+            <Link href="/cookies" className="font-bold text-crayon-blue">
+              política de cookies
+            </Link>
+            .
           </p>
           <p className="mt-2">
             Para más detalles, consulta nuestra{" "}
@@ -152,7 +169,14 @@ export default function PrivacyPolicyEs() {
               contacto, que nos llegan por correo para poder responderte.
             </li>
             <li>
-              <strong>Publicidad</strong>: Google AdSense, cuando se apruebe nuestra solicitud.
+              <strong>Publicidad</strong>: Google AdSense, con cada solicitud de anuncio marcada
+              para un tratamiento «infantil» (solo anuncios no personalizados), y nunca para los
+              suscriptores Pro con la sesión iniciada.
+            </li>
+            <li>
+              <strong>Gestión del consentimiento</strong>: el mensaje de consentimiento de Google
+              (Privacidad y mensajes), para los visitantes del Espacio Económico Europeo, el Reino
+              Unido y Suiza.
             </li>
             <li>
               <strong>Medición de audiencia</strong>: una herramienta como Google Analytics, solo si
@@ -209,7 +233,7 @@ export default function PrivacyPolicyEs() {
           <ul className="mt-2 list-disc pl-6 space-y-1">
             <li>Consultar y modificar los datos de tu cuenta en sus ajustes.</li>
             <li>Pedir una copia de tus datos, o que eliminemos tu cuenta y los perfiles de los niños, escribiéndonos (ver más abajo).</li>
-            <li>Administrar o retirar tu consentimiento a las cookies desde los ajustes de tu navegador y, cuando estén disponibles, con nuestras herramientas de cookies.</li>
+            <li>Administrar o retirar tu consentimiento a las cookies desde los ajustes de tu navegador y con el botón «Administrar mis preferencias de cookies» de nuestra página de cookies: en el Espacio Económico Europeo, el Reino Unido y Suiza vuelve a abrir el mensaje de consentimiento de Google, y en los demás países, nuestro aviso de cookies.</li>
           </ul>
           <p className="mt-2">
             Respondemos a las solicitudes verificadas en un plazo razonable. También puedes
@@ -232,8 +256,7 @@ export default function PrivacyPolicyEs() {
         <section>
           <h2 className="font-display font-bold text-xl">Cambios en esta política</h2>
           <p className="mt-2">
-            Esta política puede cambiar junto con AlphaBes, por ejemplo cuando se apruebe nuestra
-            solicitud de AdSense. Entonces actualizaremos la
+            Esta política puede cambiar junto con AlphaBes. Cuando cambie, actualizaremos la
             fecha de «última actualización» de arriba; te invitamos a revisar esta página de vez en
             cuando.
           </p>

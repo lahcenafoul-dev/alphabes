@@ -6,6 +6,8 @@ import PhonicsFr, { phonicsMetadataFr } from "./phonics-fr";
 import PhonicsEs, { phonicsMetadataEs } from "./phonics-es";
 import PhonicsPt, { phonicsMetadataPt } from "./phonics-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = initLocale((await params).locale);
@@ -15,7 +17,13 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
 export default async function PhonicsPage({ params }: { params: LocaleParams }) {
   const locale = initLocale((await params).locale);
   const Page = byLocale(locale, { en: PhonicsEn, fr: PhonicsFr, es: PhonicsEs, pt: PhonicsPt });
-  return <Page />;
+  const ad = <AdUnit slot={AD_SLOTS.learning} />;
+  return (
+    <>
+      <Page />
+      {ad}
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);

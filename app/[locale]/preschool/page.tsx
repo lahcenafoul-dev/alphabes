@@ -6,6 +6,8 @@ import { byLocale } from "@/lib/i18n/routes";
 import { initLocale, type LocaleParams } from "@/lib/i18n/server";
 import PreschoolEn, { preschoolMetadataEn } from "./preschool-en";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import AdUnit from "@/components/AdUnit";
+import { AD_SLOTS } from "@/lib/adsense";
 
 // /fr/maternelle and /es/preescolar: their own hubs (lib/ecole-fr.ts,
 // lib/escuela-es.ts), not translations.
@@ -16,10 +18,23 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
 
 export default async function PreschoolPage({ params }: { params: LocaleParams }) {
   const locale = initLocale((await params).locale);
-  if (locale === "fr") return <SchoolHubFr level="maternelle" />;
-  if (locale === "es") return <SchoolHubEs level="preescolar" />;
-  if (locale === "pt") return <SchoolHubPt level="educacao-infantil" />;
-  return <PreschoolEn />;
+  const ad = <AdUnit slot={AD_SLOTS.learning} />;
+  const content =
+    locale === "fr" ? (
+      <SchoolHubFr level="maternelle" />
+    ) : locale === "es" ? (
+      <SchoolHubEs level="preescolar" />
+    ) : locale === "pt" ? (
+      <SchoolHubPt level="educacao-infantil" />
+    ) : (
+      <PreschoolEn />
+    );
+  return (
+    <>
+      {content}
+      {ad}
+    </>
+  );
 }
 
 export const generateMetadata = withSocialMetadata(pageMetadata);
