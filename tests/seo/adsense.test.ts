@@ -15,13 +15,13 @@ const pageFiles = (dir: string) =>
 describe("AdSense", () => {
   it("authorizes Google as the only direct seller in ads.txt", () => {
     const lines = read("public/ads.txt").trim().split(/\r?\n/);
-    expect(lines).toEqual(["google.com, pub-9542065245953914, DIRECT, f08c47fec0942fa0"]);
-    expect(ADSENSE_CLIENT).toBe("ca-pub-9542065245953914");
+    expect(lines).toEqual(["google.com, pub-5056590036406866, DIRECT, f08c47fec0942fa0"]);
+    expect(ADSENSE_CLIENT).toBe("ca-pub-5056590036406866");
   });
 
   it("loads adsbygoogle.js with the publisher ID, through the Pro-aware loader", () => {
     expect(ADSENSE_SCRIPT_SRC).toBe(
-      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9542065245953914",
+      "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5056590036406866",
     );
     expect(read("components/AdsLoader.tsx")).toContain("adsAllowed()");
     expect(read("components/LocaleDocument.tsx")).toContain("<AdsLoader />");
@@ -79,7 +79,7 @@ describe("AdSense", () => {
   });
 
   it("uses the real ad-unit slots", () => {
-    expect(AD_SLOTS).toEqual({ learning: "7307290043", reading: "4681126704" });
+    expect(AD_SLOTS).toEqual({ learning: "2351310989", reading: "8262434016" });
     expect(Object.values(AD_SLOTS).every(isRealSlot)).toBe(true);
   });
 
