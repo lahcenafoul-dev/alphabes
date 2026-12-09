@@ -18,11 +18,11 @@ const urls = new Set(entries.map((e) => e.url));
 
 // docs/seo-audit.md: I2 (indexable pages missing), I3 (noindex pages listed), I4 (/privacy).
 describe("sitemap coverage", () => {
-  it("lists no on-screen letter tracer (noindexed, content-quality step 6), and the English tracing sheets", () => {
+  it("lists no on-screen letter tracer (noindexed, content-quality step 6), nor the English tracing sheets (single sheets, adsense-trim)", () => {
     // The English tracer 301s to /worksheets/letter-x-tracing (SEO phase 4).
     for (const letter of getAllLetterSlugs()) {
       expect(urls.has(absoluteUrl("en", "/alphabet/[letter]/worksheet", { letter })), letter).toBe(false);
-      expect(urls.has(`https://alphabes.com/worksheets/letter-${letter}-tracing`), letter).toBe(true);
+      expect(urls.has(`https://alphabes.com/worksheets/letter-${letter}-tracing`), letter).toBe(false);
     }
     for (const [locale, letters] of [
       ["fr", frenchLetters],

@@ -81,11 +81,12 @@ describe("sliding puzzles", () => {
     expect(localizedPath("fr", "/games/sliding-puzzle/[puzzle]", { puzzle: "jardin-ensoleille" })).toBe("/fr/jeux/taquin/jardin-ensoleille");
   });
 
-  it("lists the listing and every puzzle in the sitemap, in every language", async () => {
+  // The single puzzles are noindex (lib/seo/thin-pages.ts, adsense-trim 2026-12-09).
+  it("lists the listing in the sitemap in every language, but no single puzzle", async () => {
     const urls = new Set((await sitemapEntries()).map((e) => e.url));
     for (const l of LOCALES) {
       expect(urls).toContain(`https://alphabes.com${localizedPath(l, "/games/sliding-puzzle")}`);
-      for (const p of PUZZLES) expect(urls).toContain(`https://alphabes.com${localizedPath(l, "/games/sliding-puzzle/[puzzle]", { puzzle: p.slug[l] })}`);
+      for (const p of PUZZLES) expect(urls).not.toContain(`https://alphabes.com${localizedPath(l, "/games/sliding-puzzle/[puzzle]", { puzzle: p.slug[l] })}`);
     }
   });
 

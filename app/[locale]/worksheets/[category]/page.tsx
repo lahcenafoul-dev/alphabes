@@ -46,9 +46,9 @@ async function pageMetadata(props: Props): Promise<Metadata> {
   const { locale: param, category } = await props.params;
   const locale = initLocale(param);
   // The worksheet types of lib/sheets/catalog.ts; their slugs differ from the others.
-  if (isSheetSlug(locale, category)) return sheetMetadata(locale, category);
+  if (isSheetSlug(locale, category)) return withThinRobots(sheetMetadata(locale, category), isThinWorksheet(locale, category));
   const metadata = byLocale(locale, { en: categoryMetadataEn, fr: categoryMetadataFr, es: categoryMetadataEs, pt: categoryMetadataPt })(category);
-  // Single sheets whose text is a template are noindex, follow (lib/seo/thin-pages.ts).
+  // Single sheets are noindex, follow; hubs stay indexed (lib/seo/thin-pages.ts).
   return withThinRobots(metadata, isThinWorksheet(locale, category));
 }
 

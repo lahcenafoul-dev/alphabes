@@ -15,7 +15,7 @@ export const AREA_LASTMOD: Record<string, string> = {
   preschool: "2026-12-09",
   kindergarten: "2026-12-09",
   worksheets: "2026-12-09",
-  games: "2026-11-18",
+  games: "2026-12-09",
   stories: "2026-12-09",
   flashcards: "2026-12-09",
   activities: "2026-12-09",

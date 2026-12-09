@@ -12,14 +12,14 @@ import { PARENT_GUIDE } from "@/lib/parent-guide";
 import { ABOUT_MORE, CONTACT_MORE } from "@/lib/about-more";
 import { blocksText } from "@/lib/guide-blocks";
 import { isAvailable } from "@/lib/i18n/routes";
-import { DUPLICATE_TYPE_HUBS, isNoindexUrl, isThinBundle, isThinWorksheet } from "@/lib/seo/thin-pages";
+import { DUPLICATE_TYPE_HUBS, isNoindexUrl, isThinWorksheet } from "@/lib/seo/thin-pages";
 import { existsSync, readFileSync } from "fs";
 import { CATEGORY_GUIDES_EN } from "@/lib/category-guides-en";
 import { CATEGORY_GUIDES_FR } from "@/lib/category-guides-fr";
 import { CATEGORY_GUIDES_ES } from "@/lib/category-guides-es";
 import { CATEGORY_GUIDES_PT } from "@/lib/category-guides-pt";
 import { PHONICS_GUIDES_EN, TOPIC_GUIDES_EN } from "@/lib/topic-guides-en";
-import { FICHE_CATEGORIES } from "@/lib/fiches-fr";
+import { FICHE_CATEGORIES, fiches } from "@/lib/fiches-fr";
 import { FICHA_CATEGORIES } from "@/lib/fichas-es";
 import { ATIVIDADE_CATEGORIES } from "@/lib/atividades-pt";
 import { worksheetCategories } from "@/lib/worksheet-categories";
@@ -28,7 +28,13 @@ import { staticWorksheetCategories } from "@/lib/static-worksheet-categories";
 import { phonicsSkills } from "@/lib/phonics-data";
 import { preschoolTopics } from "@/lib/preschool-data";
 import { kindergartenTopics } from "@/lib/kindergarten-data";
-import { SITE_URL, matchPath } from "@/lib/i18n/routes";
+import { SITE_URL, absoluteUrl, matchPath } from "@/lib/i18n/routes";
+import { SHEETS, SHEET_KINDS } from "@/lib/sheets/catalog";
+import { PACKS } from "@/lib/sheets/packs";
+import { PUZZLES } from "@/lib/puzzles";
+import { worksheets } from "@/lib/worksheets-data";
+import { staticWorksheets } from "@/lib/static-worksheets-data";
+import { bundles } from "@/lib/worksheet-bundles";
 import { sitemapEntries } from "@/lib/sitemap";
 
 // content-quality branch (AdSense "low-value content", 2026-12-09).
@@ -95,10 +101,39 @@ describe("parent guide, About and Contact", () => {
 });
 
 describe("thin pages are noindexed and left out of the sitemap", () => {
-  it("marks single worksheets thin but keeps cursive sheets and letter packs", () => {
+  it("marks every single worksheet thin in every language, but no hub", () => {
     expect(isThinWorksheet("en", "number-0-tracing")).toBe(true);
-    expect(isThinWorksheet("en", "letter-a-cursive")).toBe(false);
-    expect(isThinBundle("fr", "pack-lettre-a")).toBe(false);
+    expect(isThinWorksheet("en", "letter-a-cursive")).toBe(true);
+    for (const s of SHEETS) for (const l of routing.locales) expect(isThinWorksheet(l, s.slug[l]), s.slug[l]).toBe(true);
+    for (const k of SHEET_KINDS) for (const l of routing.locales) expect(isThinWorksheet(l, k.slug[l]), k.slug[l]).toBe(false);
+    for (const w of worksheets) expect(isThinWorksheet("en", w.slug), w.slug).toBe(true);
+    for (const w of staticWorksheets) expect(isThinWorksheet("en", w.slug), w.slug).toBe(true);
+    for (const f of fiches) expect(isThinWorksheet("fr", f.slug), f.slug).toBe(true);
+    for (const c of FICHE_CATEGORIES) expect(isThinWorksheet("fr", c.slug), c.slug).toBe(false);
+    for (const c of FICHA_CATEGORIES) expect(isThinWorksheet("es", c.slug), c.slug).toBe(false);
+    for (const c of ATIVIDADE_CATEGORIES) expect(isThinWorksheet("pt", c.slug), c.slug).toBe(false);
+    for (const c of [...worksheetCategories.map((x) => x.slug), ...staticWorksheetCategories.map((x) => x.slug)]) expect(isThinWorksheet("en", c), c).toBe(false);
+  });
+
+  it("noindexes every single sliding puzzle and every pack page, but not their hubs", () => {
+    for (const locale of routing.locales) {
+      for (const p of PUZZLES) expect(isNoindexUrl(absoluteUrl(locale, "/games/sliding-puzzle/[puzzle]", { puzzle: p.slug[locale] }))).toBe(true);
+      for (const p of PACKS) expect(isNoindexUrl(absoluteUrl(locale, "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug[locale] }))).toBe(true);
+      expect(isNoindexUrl(absoluteUrl(locale, "/games/sliding-puzzle"))).toBe(false);
+      expect(isNoindexUrl(absoluteUrl(locale, "/worksheets/bundles"))).toBe(false);
+      expect(isNoindexUrl(absoluteUrl(locale, "/games"))).toBe(false);
+    }
+    expect(isNoindexUrl("https://alphabes.com/fr/fiches/packs/pack-lettre-a")).toBe(true);
+    expect(isNoindexUrl("https://alphabes.com/worksheets/bundles/" + bundles[0].slug)).toBe(true);
+  });
+
+  it("keeps only hubs and hand-written pages in the sitemap", async () => {
+    const entries = await sitemapEntries();
+    for (const e of entries) {
+      const m = matchPath(e.url.slice(SITE_URL.length) || "/")!;
+      expect(["/games/sliding-puzzle/[puzzle]", "/worksheets/bundles/[bundleSlug]"]).not.toContain(m.pathname);
+      if (m.pathname === "/worksheets/[category]") expect(isThinWorksheet(m.locale, m.params.category), e.url).toBe(false);
+    }
   });
 
   it("lists the parent guide but not the thin pages in the sitemap", async () => {

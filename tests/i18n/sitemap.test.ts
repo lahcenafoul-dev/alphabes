@@ -8,7 +8,9 @@ const { sitemapEntries: sitemap, sitemapEntriesFor, sitemapIndexXml, sitemapXml,
 describe("sitemap lastmod", () => {
   it("gives pages in the code their area's fixed date, and stories theirs (never the build time)", async () => {
     const entries = await sitemap();
-    expect(entries.length).toBeGreaterThan(3000); // 3340 since the thin single sheets and type packs left the sitemap (content-quality, 2026-12-09)
+    // 534 since every single sheet, puzzle and pack page left the sitemap (adsense-trim, 2026-12-09)
+    expect(entries.length).toBeGreaterThan(500);
+    expect(entries.length).toBeLessThan(700);
     for (const e of entries) {
       const area = areaOf(e.url);
       const expected = area === "stories" && /\/(stories|histoires|cuentos|historias)\/./.test(e.url) ? STORIES_UPDATED.slice(0, 10) : AREA_LASTMOD[area ?? "?"];
@@ -42,7 +44,7 @@ describe("sitemap index", () => {
     const parts = await Promise.all(routing.locales.map((l) => sitemapEntriesFor(l)));
     expect(parts.reduce((n, p) => n + p.length, 0)).toBe(all.length);
     routing.locales.forEach((l, i) => {
-      expect(parts[i].length).toBeGreaterThan(700);
+      expect(parts[i].length).toBeGreaterThan(120);
       for (const e of parts[i]) expect(localeOfUrl(e.url)).toBe(l);
     });
     expect(parts[1].find((e) => e.url === "https://alphabes.com/fr/alphabet/a")?.alternates?.languages).toMatchObject({

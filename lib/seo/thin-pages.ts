@@ -30,6 +30,17 @@
 //   for. They stay linked from the header and footer.
 // The category hubs, phonics topics and the other short pages were given
 // their own text instead (lib/category-guides-*.ts, lib/topic-guides-en.ts).
+// Third pass (adsense-trim branch, 2026-12-09), after AdSense said "low-value
+// content" again: a live scan found ~2,700 of the 3,242 sitemap URLs were
+// single printable pages built from one template (two missing-numbers sheets
+// share 87% of their text) and Search Console showed 0 impressions for them.
+// Now only hubs and hand-written pages are indexed:
+// - every single worksheet in every language (the catalog sheets of
+//   lib/sheets/catalog.ts, the English letter worksheets and cursive sheets
+//   included);
+// - every single sliding-puzzle page (the puzzle hub stays);
+// - every pack and bundle page (the packs hub stays).
+// They stay online and linked for visitors; only search engines skip them.
 import type { Metadata } from "next";
 import type { AppPathname, Locale } from "@/i18n/routing";
 import { SITE_URL, matchPath } from "@/lib/i18n/routes";
@@ -37,19 +48,19 @@ import { getFiche } from "@/lib/fiches-fr";
 import { getFicha } from "@/lib/fichas-es";
 import { getAtividade } from "@/lib/atividades-pt";
 import { getStaticWorksheetBySlug } from "@/lib/static-worksheets-data";
-import { getBundleBySlug } from "@/lib/worksheet-bundles";
-import { getPack } from "@/lib/sheets/packs";
+import { getWorksheetBySlug } from "@/lib/worksheets-data";
+import { getSheet } from "@/lib/sheets/catalog";
 
 export const NOINDEX_FOLLOW: NonNullable<Metadata["robots"]> = { index: false, follow: true };
 
-/** A single worksheet page whose text is a template (see above). */
+/** A single worksheet page (any language), or an English type hub that repeats a pillar hub. Hubs return false. */
 export function isThinWorksheet(locale: Locale, slug: string): boolean {
+  if (getSheet(locale, slug)) return true;
   if (locale === "fr") return !!getFiche(slug);
   if (locale === "es") return !!getFicha(slug);
   if (locale === "pt") return !!getAtividade(slug);
   if (DUPLICATE_TYPE_HUBS.has(slug)) return true;
-  const sheet = getStaticWorksheetBySlug(slug);
-  return !!sheet && sheet.categorySlug !== "letter-cursive";
+  return !!getStaticWorksheetBySlug(slug) || !!getWorksheetBySlug(slug);
 }
 
 /** English type hubs listing the same sheets as a pillar hub (type hub → pillar). */
@@ -65,6 +76,8 @@ export const DUPLICATE_TYPE_HUBS = new Map<string, string>([
 /** Whole routes that are noindexed in every language. */
 export const NOINDEX_PATHNAMES: ReadonlySet<AppPathname> = new Set<AppPathname>([
   "/alphabet/[letter]/worksheet",
+  "/games/sliding-puzzle/[puzzle]",
+  "/worksheets/bundles/[bundleSlug]",
   "/pricing",
   "/contact",
 ]);
@@ -75,24 +88,7 @@ export function isNoindexUrl(url: string): boolean {
   if (!m) return false;
   if (NOINDEX_PATHNAMES.has(m.pathname)) return true;
   if (m.pathname === "/worksheets/[category]") return isThinWorksheet(m.locale, m.params.category);
-  if (m.pathname === "/worksheets/bundles/[bundleSlug]") return isThinBundle(m.locale, m.params.bundleSlug);
   return false;
-}
-
-// The packs of one letter (pack-lettre-b, paquete-letra-b, pacote-letra-b, and
-// the Portuguese and Spanish "letra cursiva / bastão / de forma" packs) and
-// the complete alphabet packs.
-const KEPT_PACK = /^(pack-lettre-|paquete-letra-|pacote-letra-|pack-alphabet-complet$|paquete-abecedario-completo$|pacote-alfabeto-completo$)/;
-
-/** A pack or bundle page that only lists one type of sheet. */
-export function isThinBundle(locale: Locale, slug: string): boolean {
-  const pro = getPack(locale, slug);
-  if (pro) return pro.kind !== "mega";
-  if (locale === "en") {
-    const bundle = getBundleBySlug(slug);
-    return !!bundle && bundle.kind === "type";
-  }
-  return !KEPT_PACK.test(slug);
 }
 
 /** Adds noindex, follow to a page's metadata when the page is thin. */

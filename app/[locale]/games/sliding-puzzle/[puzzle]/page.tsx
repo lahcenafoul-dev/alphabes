@@ -10,6 +10,7 @@ import { PUZZLES, PUZZLE_TEXT, getPuzzle, puzzleImage } from "@/lib/puzzles";
 import { PUZZLE_PAGES } from "@/lib/puzzle-pages";
 import { routing } from "@/i18n/routing";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import { NOINDEX_FOLLOW } from "@/lib/seo/thin-pages";
 import GuideBlocks from "@/components/GuideBlocks";
 import { puzzleGuide } from "@/lib/puzzle-guide";
 
@@ -39,6 +40,8 @@ async function pageMetadata(props: Props): Promise<Metadata> {
     title: puzzle.title[locale],
     description: puzzle.description[locale],
     alternates: alternatesFor(locale, "/games/sliding-puzzle/[puzzle]", params),
+    // Single puzzles are noindex, follow; the puzzle hub stays indexed (lib/seo/thin-pages.ts).
+    robots: NOINDEX_FOLLOW,
     openGraph: {
       title: puzzle.title[locale],
       description: puzzle.description[locale],

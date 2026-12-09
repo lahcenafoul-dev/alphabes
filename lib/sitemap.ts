@@ -4,36 +4,31 @@ import { ACCENTS_SLUG, frenchLetters, isAccentLetter } from "@/lib/letters-fr";
 import { TILDE_SLUG } from "@/lib/letters-es";
 import { ACENTOS_SLUG as PT_ACENTOS_SLUG, CEDILHA_SLUG } from "@/lib/letters-pt";
 import { portugueseSyllablePages } from "@/lib/silabas-pt";
-import { atividadeCategoryParams, atividadePacks } from "@/lib/atividades-pt";
+import { atividadeCategoryParams } from "@/lib/atividades-pt";
 import { portugueseGames } from "@/lib/jogos-pt";
 import { schoolTopicsPt } from "@/lib/escola-pt";
 import { spanishSyllablePages } from "@/lib/silabas-es";
-import { fichaCategoryParams, fichaPacks } from "@/lib/fichas-es";
+import { fichaCategoryParams } from "@/lib/fichas-es";
 import { phonicsSkills } from "@/lib/phonics-data";
 import { games } from "@/lib/games-data";
 import { numberGames } from "@/lib/number-games";
 import { frenchSounds } from "@/lib/sons-fr";
-import { FICHE_CATEGORIES, fichePacks, fiches } from "@/lib/fiches-fr";
+import { FICHE_CATEGORIES } from "@/lib/fiches-fr";
 import { frenchGames } from "@/lib/games-fr";
 import { schoolTopics } from "@/lib/ecole-fr";
 import { spanishGames } from "@/lib/juegos-es";
-import { SHEETS, SHEET_KINDS } from "@/lib/sheets/catalog";
-import { PUZZLES } from "@/lib/puzzles";
+import { SHEET_KINDS } from "@/lib/sheets/catalog";
 import { schoolTopicsEs } from "@/lib/escuela-es";
 import { worksheetCategories } from "@/lib/worksheet-categories";
 import { WORKSHEET_TYPES } from "@/lib/worksheet-types";
-import { worksheets } from "@/lib/worksheets-data";
-import { bundles } from "@/lib/worksheet-bundles";
-import { isThinBundle, isThinWorksheet, isNoindexUrl } from "@/lib/seo/thin-pages";
+import { isThinWorksheet, isNoindexUrl } from "@/lib/seo/thin-pages";
 // The blog category pages are noindex (app/[locale]/blog/[slug]/page.tsx).
 import { blogPosts } from "@/lib/blog-data";
 import { staticWorksheetCategories } from "@/lib/static-worksheet-categories";
-import { staticWorksheets } from "@/lib/static-worksheets-data";
 import { preschoolTopics } from "@/lib/preschool-data";
 import { kindergartenTopics } from "@/lib/kindergarten-data";
 import { STORIES_UPDATED, storiesFor } from "@/lib/stories";
 import { lastmodFor } from "@/lib/sitemap-lastmod";
-import { PACKS } from "@/lib/sheets/packs";
 import { routing } from "@/i18n/routing";
 import {
   NOINDEX_PATHNAMES,
@@ -135,12 +130,11 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     priority: 0.6,
   }));
 
-  // The sliding puzzles and their listing; withTwins adds the other languages.
-  const puzzleRoutes = ["", ...PUZZLES.map((p) => `/${p.slug.en}`)].map((path) => ({
-    url: `${baseUrl}/games/sliding-puzzle${path}`,
-    changeFrequency: "monthly" as const,
-    priority: path ? 0.6 : 0.7,
-  }));
+  // The sliding-puzzle hub; withTwins adds the other languages. The single
+  // puzzles are noindex (lib/seo/thin-pages.ts).
+  const puzzleRoutes = [
+    { url: `${baseUrl}/games/sliding-puzzle`, changeFrequency: "monthly" as const, priority: 0.7 },
+  ];
 
   const phonicsRoutes = phonicsSkills.map((s) => ({
     url: `${baseUrl}/phonics/${s.slug}`,
@@ -160,32 +154,17 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const worksheetDetailRoutes = worksheets.map((w) => ({
-    url: `${baseUrl}/worksheets/${w.slug}`,
+  // The hubs of the worksheet types of lib/sheets/catalog.ts; withTwins adds
+  // the French, Spanish and Portuguese pages. Every single worksheet, in every
+  // language, is noindex (lib/seo/thin-pages.ts).
+  const sheetRoutes = SHEET_KINDS.map((k) => ({
+    url: `${baseUrl}/worksheets/${k.slug.en}`,
     changeFrequency: "monthly" as const,
-    priority: 0.6,
+    priority: 0.7,
   }));
 
-  // The worksheet types of lib/sheets/catalog.ts; withTwins adds the French,
-  // Spanish and Portuguese pages.
-  const sheetRoutes = [
-    ...SHEET_KINDS.map((k) => ({ slug: k.slug.en, priority: 0.7 })),
-    ...SHEETS.map((s) => ({ slug: s.slug.en, priority: 0.6 })),
-  ].map(({ slug, priority }) => ({
-    url: `${baseUrl}/worksheets/${slug}`,
-    changeFrequency: "monthly" as const,
-    priority,
-  }));
-
-  const bundleRoutes = [
-    { url: `${baseUrl}/worksheets/bundles`, changeFrequency: "weekly" as const, priority: 0.6 },
-    // Packs that only list one type of sheet are noindex (lib/seo/thin-pages.ts).
-    ...bundles.filter((b) => !isThinBundle("en", b.slug)).map((b) => ({
-      url: `${baseUrl}/worksheets/bundles/${b.slug}`,
-        changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
-  ];
+  // The packs hub; every pack and bundle page is noindex (lib/seo/thin-pages.ts).
+  const bundleRoutes = [{ url: `${baseUrl}/worksheets/bundles`, changeFrequency: "weekly" as const, priority: 0.6 }];
 
   const blogRoutes = blogPosts.map((p) => ({
     url: `${baseUrl}/blog/${p.slug}`,
@@ -197,13 +176,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     url: `${baseUrl}/worksheets/${c.slug}`,
     changeFrequency: "weekly" as const,
     priority: 0.7,
-  }));
-
-  // Only the cursive letters: the other single sheets are noindex (lib/seo/thin-pages.ts).
-  const staticWorksheetDetailRoutes = staticWorksheets.filter((w) => !isThinWorksheet("en", w.slug)).map((w) => ({
-    url: `${baseUrl}/worksheets/${w.slug}`,
-    changeFrequency: "monthly" as const,
-    priority: 0.6,
   }));
 
   const preschoolRoutes = preschoolTopics.map((t) => ({
@@ -227,12 +199,10 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...phonicsRoutes,
     ...worksheetCategoryRoutes,
     ...worksheetTypeCategoryRoutes,
-    ...worksheetDetailRoutes,
     ...sheetRoutes,
     ...bundleRoutes,
     ...blogRoutes,
     ...staticWorksheetCategoryRoutes,
-    ...staticWorksheetDetailRoutes,
     ...preschoolRoutes,
     ...kindergartenRoutes,
   ];
@@ -275,16 +245,11 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    // The single fiches are noindex (lib/seo/thin-pages.ts); their categories stay.
-    ...[...FICHE_CATEGORIES.map((c) => c.slug), ...fiches.map((f) => f.slug)].filter((c) => !isThinWorksheet("fr", c)).map((category) => ({
+    // Only the categories: the single fiches and the packs are noindex (lib/seo/thin-pages.ts).
+    ...FICHE_CATEGORIES.map((c) => c.slug).filter((c) => !isThinWorksheet("fr", c)).map((category) => ({
       url: absoluteUrl("fr", "/worksheets/[category]", { category }),
-        changeFrequency: "monthly" as const,
+      changeFrequency: "monthly" as const,
       priority: 0.6,
-    })),
-    ...fichePacks.filter((p) => !isThinBundle("fr", p.slug)).map((p) => ({
-      url: absoluteUrl("fr", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
-        changeFrequency: "monthly" as const,
-      priority: 0.5,
     })),
     ...schoolTopics
       .filter((t) => !t.en)
@@ -319,11 +284,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...fichaPacks.filter((p) => !isThinBundle("es", p.slug)).map((p) => ({
-      url: absoluteUrl("es", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
-        changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
     ...schoolTopicsEs
       .filter((t) => !t.en)
       .map((t) => ({
@@ -357,11 +317,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...atividadePacks.filter((p) => !isThinBundle("pt", p.slug)).map((p) => ({
-      url: absoluteUrl("pt", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
-        changeFrequency: "monthly" as const,
-      priority: 0.5,
-    })),
     ...schoolTopicsPt
       .filter((t) => !t.en)
       .map((t) => ({
@@ -370,15 +325,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         priority: 0.6,
       })),
   ];
-
-  // The Pro packs' pages, in every language (their slugs differ by language).
-  const packEntries = routing.locales.flatMap((locale) =>
-    PACKS.filter((p) => !isThinBundle(locale, p.slug[locale])).map((p) => ({
-      url: absoluteUrl(locale, "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug[locale] }),
-        changeFrequency: "monthly" as const,
-      priority: 0.6,
-    })),
-  );
 
   const codeEntries = [
     ...withTwins(englishEntries),
@@ -389,7 +335,6 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...frenchOnlyEntries,
     ...spanishOnlyEntries,
     ...portugueseOnlyEntries,
-    ...packEntries,
   ]
     .filter((e) => !isNoindexUrl(e.url))
     .map((e) => ({ ...e, lastModified: lastmodFor(e.url) }));
