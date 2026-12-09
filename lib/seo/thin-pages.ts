@@ -19,8 +19,20 @@
 // pack (300+ words each, with a guide), every category page, the worksheets
 // of lib/sheets/catalog.ts and the English letter worksheets (450+ words of
 // sheet-specific text).
+// Second pass (step 6, 2026-12-09), after a scan of every sitemap URL for
+// pages under 200 words:
+// - the English worksheet-type hubs that list the same 26 sheets as a pillar
+//   hub (/worksheets/letter-tracing is /worksheets/tracing again): the pillar
+//   carries the guide, the duplicate is noindexed;
+// - the French, Spanish and Portuguese on-screen tracers (one per letter,
+//   ~100 words, a drawing tool rather than a page to read);
+// - Pricing and Contact: needed by visitors, but not pages anyone searches
+//   for. They stay linked from the header and footer.
+// The category hubs, phonics topics and the other short pages were given
+// their own text instead (lib/category-guides-*.ts, lib/topic-guides-en.ts).
 import type { Metadata } from "next";
-import type { Locale } from "@/i18n/routing";
+import type { AppPathname, Locale } from "@/i18n/routing";
+import { SITE_URL, matchPath } from "@/lib/i18n/routes";
 import { getFiche } from "@/lib/fiches-fr";
 import { getFicha } from "@/lib/fichas-es";
 import { getAtividade } from "@/lib/atividades-pt";
@@ -35,8 +47,36 @@ export function isThinWorksheet(locale: Locale, slug: string): boolean {
   if (locale === "fr") return !!getFiche(slug);
   if (locale === "es") return !!getFicha(slug);
   if (locale === "pt") return !!getAtividade(slug);
+  if (DUPLICATE_TYPE_HUBS.has(slug)) return true;
   const sheet = getStaticWorksheetBySlug(slug);
   return !!sheet && sheet.categorySlug !== "letter-cursive";
+}
+
+/** English type hubs listing the same sheets as a pillar hub (type hub → pillar). */
+export const DUPLICATE_TYPE_HUBS = new Map<string, string>([
+  ["letter-tracing", "tracing"],
+  ["letter-recognition", "alphabet"],
+  ["beginning-sounds-practice", "beginning-sounds"],
+  ["letter-coloring", "coloring"],
+  ["letter-picture-matching", "phonics"],
+  ["alphabet-writing-practice", "handwriting"],
+]);
+
+/** Whole routes that are noindexed in every language. */
+export const NOINDEX_PATHNAMES: ReadonlySet<AppPathname> = new Set<AppPathname>([
+  "/alphabet/[letter]/worksheet",
+  "/pricing",
+  "/contact",
+]);
+
+/** True for a site URL that is noindexed by a rule of this file (the sitemap leaves these out). */
+export function isNoindexUrl(url: string): boolean {
+  const m = matchPath(url.slice(SITE_URL.length) || "/");
+  if (!m) return false;
+  if (NOINDEX_PATHNAMES.has(m.pathname)) return true;
+  if (m.pathname === "/worksheets/[category]") return isThinWorksheet(m.locale, m.params.category);
+  if (m.pathname === "/worksheets/bundles/[bundleSlug]") return isThinBundle(m.locale, m.params.bundleSlug);
+  return false;
 }
 
 // The packs of one letter (pack-lettre-b, paquete-letra-b, pacote-letra-b, and

@@ -22,6 +22,7 @@ import { letterHowTo, staticHowTo } from "@/lib/worksheet-howto";
 import { staticWorksheetCategories, getStaticWorksheetCategory } from "@/lib/static-worksheet-categories";
 import { getStaticWorksheetBySlug, getStaticWorksheetsByCategory, getAllStaticWorksheetSlugs } from "@/lib/static-worksheets-data";
 import GuideBlocks from "@/components/GuideBlocks";
+import { CATEGORY_GUIDES_EN } from "@/lib/category-guides-en";
 import { letterGuide, type GuideBlock, type Inline } from "@/lib/worksheet-letter-guide";
 
 const BASE_URL = "https://alphabes.com";
@@ -162,6 +163,7 @@ function CategoryExtras({ currentSlug }: { currentSlug: string }) {
 
   return (
     <>
+      <GuideBlocks blocks={CATEGORY_GUIDES_EN[currentSlug] ?? []} className="mt-12 max-w-3xl space-y-6 leading-relaxed print:hidden" />
       <section className="mt-12 print:hidden" aria-labelledby="related-categories-heading">
         <h2 id="related-categories-heading" className="text-xl font-bold">
           Explore More Worksheet Categories

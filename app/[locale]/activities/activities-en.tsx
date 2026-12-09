@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import { absoluteUrl, alternatesFor } from "@/lib/i18n/routes";
 import JsonLd from "@/components/JsonLd";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
+import GuideBlocks from "@/components/GuideBlocks";
+import { TOPIC_GUIDES_EN } from "@/lib/topic-guides-en";
 
 export const activitiesMetadataEn: Metadata = {
   title: "Activities",
@@ -49,6 +51,7 @@ export default function ActivitiesEn() {
       >
         Get Printable Versions
       </Link>
+      <GuideBlocks blocks={TOPIC_GUIDES_EN.activities} className="mt-12 max-w-3xl space-y-6 leading-relaxed" />
     </main>
   );
 }

@@ -22,7 +22,7 @@ export const preschoolTopics: PreschoolTopicContent[] = [
       "A big crayon or chunky pencil is easier to grip than a thin one.",
       "It's fine if the traced line wanders outside the dots at first.",
     ],
-    relatedHref: "/worksheets/letter-tracing",
+    relatedHref: "/worksheets/tracing",
     relatedLabel: "Letter Tracing Worksheets",
   },
   {
@@ -36,7 +36,7 @@ export const preschoolTopics: PreschoolTopicContent[] = [
       "A short coloring session is plenty; there's no need to finish the whole page.",
       "Talking about the letter or word on the page while coloring adds a language boost for free.",
     ],
-    relatedHref: "/worksheets/letter-coloring",
+    relatedHref: "/worksheets/coloring",
     relatedLabel: "Letter Coloring Worksheets",
     moreLinks: [
       { href: "/worksheets/coloring-pages", label: "Coloring Pages and Color by Number" },

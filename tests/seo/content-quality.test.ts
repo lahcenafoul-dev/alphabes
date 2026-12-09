@@ -12,7 +12,23 @@ import { PARENT_GUIDE } from "@/lib/parent-guide";
 import { ABOUT_MORE, CONTACT_MORE } from "@/lib/about-more";
 import { blocksText } from "@/lib/guide-blocks";
 import { isAvailable } from "@/lib/i18n/routes";
-import { isThinBundle, isThinWorksheet } from "@/lib/seo/thin-pages";
+import { DUPLICATE_TYPE_HUBS, isNoindexUrl, isThinBundle, isThinWorksheet } from "@/lib/seo/thin-pages";
+import { existsSync, readFileSync } from "fs";
+import { CATEGORY_GUIDES_EN } from "@/lib/category-guides-en";
+import { CATEGORY_GUIDES_FR } from "@/lib/category-guides-fr";
+import { CATEGORY_GUIDES_ES } from "@/lib/category-guides-es";
+import { CATEGORY_GUIDES_PT } from "@/lib/category-guides-pt";
+import { PHONICS_GUIDES_EN, TOPIC_GUIDES_EN } from "@/lib/topic-guides-en";
+import { FICHE_CATEGORIES } from "@/lib/fiches-fr";
+import { FICHA_CATEGORIES } from "@/lib/fichas-es";
+import { ATIVIDADE_CATEGORIES } from "@/lib/atividades-pt";
+import { worksheetCategories } from "@/lib/worksheet-categories";
+import { WORKSHEET_TYPES } from "@/lib/worksheet-types";
+import { staticWorksheetCategories } from "@/lib/static-worksheet-categories";
+import { phonicsSkills } from "@/lib/phonics-data";
+import { preschoolTopics } from "@/lib/preschool-data";
+import { kindergartenTopics } from "@/lib/kindergarten-data";
+import { SITE_URL, matchPath } from "@/lib/i18n/routes";
 import { sitemapEntries } from "@/lib/sitemap";
 
 // content-quality branch (AdSense "low-value content", 2026-12-09).
@@ -91,4 +107,79 @@ describe("thin pages are noindexed and left out of the sitemap", () => {
     expect(urls.has("https://alphabes.com/parent-guide")).toBe(true);
     expect(urls.has("https://alphabes.com/fr/guide-parents")).toBe(true);
   });
+});
+
+// Step 6 (2026-12-09): no indexable page under 200 words.
+describe("hub and topic pages carry their own teaching text", () => {
+  const guideWords = (blocks: Parameters<typeof blocksText>[0] | undefined) => words(blocksText(blocks ?? []));
+
+  it("has a guide of 200+ words for every indexable English worksheet hub", () => {
+    const hubs = [
+      ...worksheetCategories.map((c) => c.slug),
+      ...WORKSHEET_TYPES.map((t) => t.categorySlug),
+      ...staticWorksheetCategories.map((c) => c.slug).filter((s) => s !== "letter-cursive"),
+    ].filter((s) => !DUPLICATE_TYPE_HUBS.has(s));
+    expect(hubs.length).toBe(16);
+    for (const h of hubs) expect(guideWords(CATEGORY_GUIDES_EN[h]), h).toBeGreaterThanOrEqual(200);
+  });
+
+  it("noindexes the English type hubs that repeat a pillar hub", () => {
+    for (const [dup, pillar] of DUPLICATE_TYPE_HUBS) {
+      expect(isThinWorksheet("en", dup), dup).toBe(true);
+      expect(isThinWorksheet("en", pillar), pillar).toBe(false);
+    }
+  });
+
+  it.each([
+    ["fr", FICHE_CATEGORIES, CATEGORY_GUIDES_FR],
+    ["es", FICHA_CATEGORIES, CATEGORY_GUIDES_ES],
+    ["pt", ATIVIDADE_CATEGORIES, CATEGORY_GUIDES_PT],
+  ] as const)("has a guide of 200+ words for every %s category", (_l, categories, guides) => {
+    for (const c of categories) expect(guideWords(guides[c.slug]), c.slug).toBeGreaterThanOrEqual(200);
+  });
+
+  it("has guides for the English phonics, preschool and kindergarten topics, flashcards and activities", () => {
+    for (const s of phonicsSkills) expect(guideWords(PHONICS_GUIDES_EN[s.slug]), s.slug).toBeGreaterThanOrEqual(150);
+    for (const t of preschoolTopics) expect(guideWords(TOPIC_GUIDES_EN[`preschool/${t.slug}`]), t.slug).toBeGreaterThanOrEqual(150);
+    for (const t of kindergartenTopics) expect(guideWords(TOPIC_GUIDES_EN[`kindergarten/${t.slug}`]), t.slug).toBeGreaterThanOrEqual(150);
+    expect(guideWords(TOPIC_GUIDES_EN.flashcards)).toBeGreaterThanOrEqual(150);
+    expect(guideWords(TOPIC_GUIDES_EN.activities)).toBeGreaterThanOrEqual(150);
+  });
+});
+
+describe("noindex rule for whole routes", () => {
+  it("noindexes Pricing, Contact and the on-screen tracers, and keeps them out of the sitemap", async () => {
+    for (const url of ["https://alphabes.com/pricing", "https://alphabes.com/fr/contact", "https://alphabes.com/es/abecedario/a/ficha", "https://alphabes.com/worksheets/letter-tracing"]) {
+      const m = matchPath(url.slice(SITE_URL.length));
+      expect(m, url).not.toBeNull();
+      expect(isNoindexUrl(url), url).toBe(true);
+    }
+    expect(isNoindexUrl("https://alphabes.com/worksheets/tracing")).toBe(false);
+    const entries = await sitemapEntries();
+    expect(entries.filter((e) => isNoindexUrl(e.url)).map((e) => e.url)).toEqual([]);
+  });
+});
+
+// Runs only after `npm run build`: every sitemap URL, words inside <main> of the built HTML.
+const BUILT = ".next/server/app/en.html";
+describe.skipIf(!existsSync(BUILT))("built pages", () => {
+  it("has no indexable page under 200 words", async () => {
+    const mainWords = (html: string) => {
+      const m = html.match(/<main[\s\S]*?<\/main>/);
+      if (!m) return 0;
+      const t = m[0].replace(/<script[\s\S]*?<\/script>/g, " ").replace(/<!-- -->/g, "").replace(/<[^>]+>/g, " ").replace(/&[a-z#0-9]+;/g, " ");
+      return t.split(/\s+/).filter((w) => /[\p{L}\p{N}]/u.test(w)).length;
+    };
+    const short: string[] = [];
+    for (const e of await sitemapEntries()) {
+      const m = matchPath(e.url.slice(SITE_URL.length) || "/");
+      if (!m) continue;
+      const internal = m.pathname.replace(/\[(\w+)\]/g, (_, k: string) => m.params[k]);
+      const file = `.next/server/app/${m.locale}${internal === "/" ? "" : internal}.html`;
+      if (!existsSync(file)) continue;
+      const n = mainWords(readFileSync(file, "utf8"));
+      if (n < 200) short.push(`${n} ${e.url}`);
+    }
+    expect(short).toEqual([]);
+  }, 120_000);
 });

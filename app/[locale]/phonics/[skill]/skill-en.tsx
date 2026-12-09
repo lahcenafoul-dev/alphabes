@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { phonicsSkills, getPhonicsSkill } from "@/lib/phonics-data";
 import { buildBreadcrumbJsonLd, buildLearningResourceJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
+import GuideBlocks from "@/components/GuideBlocks";
+import { PHONICS_GUIDES_EN } from "@/lib/topic-guides-en";
 
 export function englishSkillParams(): string[] {
   return phonicsSkills.map((s) => s.slug);
@@ -79,6 +81,8 @@ export default function SkillEn({ slug }: { slug: string }) {
       >
         Practice with a Worksheet
       </Link>
+
+      <GuideBlocks blocks={PHONICS_GUIDES_EN[skill.slug] ?? []} className="mt-10 space-y-6 leading-relaxed" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceJsonLd) }} />

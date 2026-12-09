@@ -9,6 +9,7 @@ import { initLocale, type LocaleParams } from "@/lib/i18n/server";
 import ClientMessages from "@/components/ClientMessages";
 import CheckoutNotice from "./checkout-notice";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import { NOINDEX_FOLLOW } from "@/lib/seo/thin-pages";
 import { InlineIcon } from "@/components/UiIcon";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -18,6 +19,7 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
     title: t("title"),
     description: t("description"),
     alternates: alternatesFor(locale, "/pricing"),
+    robots: NOINDEX_FOLLOW,
   };
 }
 

@@ -34,7 +34,7 @@ export const kindergartenTopics: KindergartenTopicContent[] = [
       "Writing a child's own name is usually the most motivating first word to practice.",
       "Short, frequent writing practice builds more stamina than one long session.",
     ],
-    relatedHref: "/worksheets/alphabet-writing-practice",
+    relatedHref: "/worksheets/handwriting",
     relatedLabel: "Handwriting Worksheets",
   },
 ];

@@ -18,7 +18,7 @@ const urls = new Set(entries.map((e) => e.url));
 
 // docs/seo-audit.md: I2 (indexable pages missing), I3 (noindex pages listed), I4 (/privacy).
 describe("sitemap coverage", () => {
-  it("lists every letter tracer page in French, Spanish and Portuguese, and none in English", () => {
+  it("lists no on-screen letter tracer (noindexed, content-quality step 6), and the English tracing sheets", () => {
     // The English tracer 301s to /worksheets/letter-x-tracing (SEO phase 4).
     for (const letter of getAllLetterSlugs()) {
       expect(urls.has(absoluteUrl("en", "/alphabet/[letter]/worksheet", { letter })), letter).toBe(false);
@@ -30,7 +30,7 @@ describe("sitemap coverage", () => {
       ["pt", portugueseLetters],
     ] as const) {
       for (const { slug } of letters) {
-        expect(urls.has(absoluteUrl(locale, "/alphabet/[letter]/worksheet", { letter: slug })), `${locale} ${slug}`).toBe(true);
+        expect(urls.has(absoluteUrl(locale, "/alphabet/[letter]/worksheet", { letter: slug })), `${locale} ${slug}`).toBe(false);
       }
     }
   });

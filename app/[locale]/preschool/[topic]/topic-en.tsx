@@ -4,6 +4,8 @@ import type { Metadata } from "next";
 import { preschoolTopics, getPreschoolTopic } from "@/lib/preschool-data";
 import { buildBreadcrumbJsonLd, buildLearningResourceJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
+import GuideBlocks from "@/components/GuideBlocks";
+import { TOPIC_GUIDES_EN } from "@/lib/topic-guides-en";
 
 const BASE_URL = "https://alphabes.com";
 
@@ -85,6 +87,8 @@ export default function PreschoolTopicEn({ slug }: { slug: string }) {
           Back to the Preschool Learning Hub
         </Link>
       </p>
+
+      <GuideBlocks blocks={TOPIC_GUIDES_EN[`preschool/${topic.slug}`] ?? []} className="mt-10 space-y-6 leading-relaxed" />
 
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(learningResourceJsonLd) }} />

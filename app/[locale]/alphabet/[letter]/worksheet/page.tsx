@@ -8,6 +8,7 @@ import WorksheetFr, { worksheetMetadataFr } from "./worksheet-fr";
 import WorksheetEs, { worksheetMetadataEs } from "./worksheet-es";
 import WorksheetPt, { worksheetMetadataPt } from "./worksheet-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import { NOINDEX_FOLLOW } from "@/lib/seo/thin-pages";
 
 type Props = { params: Promise<{ locale: string; letter: string }> };
 
@@ -54,7 +55,7 @@ const pagesFor = (locale: string) => {
 async function pageMetadata(props: Props): Promise<Metadata> {
   const { locale: param, letter } = await props.params;
   const locale = initLocale(param);
-  return pagesFor(locale).metadata(letter);
+  return { ...pagesFor(locale).metadata(letter), robots: NOINDEX_FOLLOW };
 }
 
 export default async function LetterWorksheetPage(props: Props) {

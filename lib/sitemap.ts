@@ -24,7 +24,7 @@ import { worksheetCategories } from "@/lib/worksheet-categories";
 import { WORKSHEET_TYPES } from "@/lib/worksheet-types";
 import { worksheets } from "@/lib/worksheets-data";
 import { bundles } from "@/lib/worksheet-bundles";
-import { isThinBundle, isThinWorksheet } from "@/lib/seo/thin-pages";
+import { isThinBundle, isThinWorksheet, isNoindexUrl } from "@/lib/seo/thin-pages";
 // The blog category pages are noindex (app/[locale]/blog/[slug]/page.tsx).
 import { blogPosts } from "@/lib/blog-data";
 import { staticWorksheetCategories } from "@/lib/static-worksheet-categories";
@@ -390,7 +390,9 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...spanishOnlyEntries,
     ...portugueseOnlyEntries,
     ...packEntries,
-  ].map((e) => ({ ...e, lastModified: lastmodFor(e.url) }));
+  ]
+    .filter((e) => !isNoindexUrl(e.url))
+    .map((e) => ({ ...e, lastModified: lastmodFor(e.url) }));
 
   return [...codeEntries, ...getStoryRoutes()];
 }

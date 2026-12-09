@@ -9,6 +9,7 @@ import ContactForm from "./contact-form";
 import GuideBlocks from "@/components/GuideBlocks";
 import { CONTACT_MORE } from "@/lib/about-more";
 import { withSocialMetadata } from "@/lib/social-metadata";
+import { NOINDEX_FOLLOW } from "@/lib/seo/thin-pages";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
   const locale = initLocale((await params).locale);
@@ -17,6 +18,7 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
     title: t("title"),
     description: t("description"),
     alternates: alternatesFor(locale, "/contact"),
+    robots: NOINDEX_FOLLOW,
   };
 }
 

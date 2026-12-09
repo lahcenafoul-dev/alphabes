@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuideBlocks from "@/components/GuideBlocks";
+import { CATEGORY_GUIDES_ES } from "@/lib/category-guides-es";
 import { Link } from "@/i18n/navigation";
 import { FicheCard, FichePreview, PdfButtons } from "@/components/fiches/FicheParts";
 import {
@@ -94,6 +96,8 @@ function CategoryView({ category }: { category: FichaCategory }) {
           <FicheCard key={f.slug} fiche={f} locale="es" />
         ))}
       </ul>
+
+      <GuideBlocks blocks={CATEGORY_GUIDES_ES[category.slug] ?? []} className="mt-14 max-w-3xl space-y-6 leading-relaxed print:hidden" />
 
       <section className="mt-16" aria-labelledby="other-heading">
         <h2 id="other-heading" className="text-2xl font-bold">

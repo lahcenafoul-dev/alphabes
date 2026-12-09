@@ -149,8 +149,8 @@ export const blogPosts: BlogPost[] = [
     relatedArticleSlugs: ["how-to-choose-the-right-alphabet-worksheets", "fun-abc-games-for-kids"],
     relatedLinks: [
       { label: "Browse all worksheets", href: "/worksheets" },
-      { label: "Letter recognition worksheets", href: "/worksheets/letter-recognition" },
-      { label: "Alphabet writing practice worksheets", href: "/worksheets/alphabet-writing-practice" },
+      { label: "Letter recognition worksheets", href: "/worksheets/alphabet" },
+      { label: "Alphabet writing practice worksheets", href: "/worksheets/handwriting" },
       { label: "Kindergarten Learning Hub", href: "/kindergarten" },
     ],
   },
@@ -180,13 +180,19 @@ export const blogPosts: BlogPost[] = [
           "Keep an eye on frustration levels. Phonics can be genuinely difficult for young children, and short, low-pressure sessions tend to build more confidence than longer ones that end in tears.",
         ],
       },
+      {
+        heading: "A Simple Weekly Rhythm",
+        paragraphs: [
+          "If you want a little structure, choose one letter sound for the week. On the first day, say the sound and find three things around the house that start with it. Later in the week, play an \"I spy\" game with that sound, trace the letter once, and point it out when you read together. On the last day, mix it in with the sounds from earlier weeks. Ten minutes a day is plenty, and missing a day doesn't matter.",
+        ],
+      },
     ],
     faq: [],
     relatedArticleSlugs: ["when-should-kids-learn-letter-sounds", "cvc-words-for-beginners"],
     relatedLinks: [
       { label: "Beginning Sounds practice", href: "/phonics/beginning-sounds" },
       { label: "Blending lessons", href: "/phonics/blending" },
-      { label: "Beginning sounds worksheets", href: "/worksheets/beginning-sounds-practice" },
+      { label: "Beginning sounds worksheets", href: "/worksheets/beginning-sounds" },
     ],
   },
   {
@@ -220,7 +226,7 @@ export const blogPosts: BlogPost[] = [
     relatedArticleSlugs: ["how-to-teach-the-alphabet-to-preschoolers", "how-to-choose-the-right-alphabet-worksheets"],
     relatedLinks: [
       { label: "Find the Letter game", href: "/games/find-the-letter" },
-      { label: "Letter recognition worksheets", href: "/worksheets/letter-recognition" },
+      { label: "Letter recognition worksheets", href: "/worksheets/alphabet" },
       { label: "Uppercase letter worksheets", href: "/worksheets/uppercase-letters" },
     ],
   },
@@ -295,6 +301,12 @@ export const blogPosts: BlogPost[] = [
           "Rotating between a few different games, rather than playing the same one every time, keeps practice feeling fresh and gives a child multiple ways to encounter the same letters and sounds.",
         ],
       },
+      {
+        heading: "Match the Game to the Age",
+        paragraphs: [
+          "For three-year-olds, keep games about finding and naming: spot the first letter of their name on signs, or sort letter magnets by color. From four, add sounds: ask for a toy that starts with /b/. From five, games can involve spelling short words, like building \"cat\" from letter cards and then changing one letter to make \"hat\". Whatever the age, stop while your child still wants one more round.",
+        ],
+      },
     ],
     faq: [],
     relatedArticleSlugs: ["alphabet-activities-for-kindergarten", "how-to-teach-the-alphabet-to-preschoolers"],
@@ -344,8 +356,8 @@ export const blogPosts: BlogPost[] = [
     relatedArticleSlugs: ["best-ways-to-teach-letter-recognition", "alphabet-activities-for-kindergarten"],
     relatedLinks: [
       { label: "Browse All Worksheets", href: "/worksheets" },
-      { label: "Letter Tracing Worksheets", href: "/worksheets/letter-tracing" },
-      { label: "Letter Recognition Worksheets", href: "/worksheets/letter-recognition" },
+      { label: "Letter Tracing Worksheets", href: "/worksheets/tracing" },
+      { label: "Letter Recognition Worksheets", href: "/worksheets/alphabet" },
     ],
   },
   {

@@ -7,6 +7,8 @@ import JsonLd from "@/components/JsonLd";
 import { buildCollectionPageJsonLd } from "@/lib/json-ld";
 import { getSheetKind } from "@/lib/sheets/catalog";
 import WordIllustration from "@/components/WordIllustration";
+import GuideBlocks from "@/components/GuideBlocks";
+import { TOPIC_GUIDES_EN } from "@/lib/topic-guides-en";
 
 export const flashcardsMetadataEn: Metadata = {
   title: "Flashcards",
@@ -63,6 +65,7 @@ export default function FlashcardsEn() {
           </div>
         ))}
       </div>
+      <GuideBlocks blocks={TOPIC_GUIDES_EN.flashcards} className="mt-12 max-w-3xl space-y-6 leading-relaxed" />
     </main>
   );
 }
