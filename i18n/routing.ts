@@ -67,6 +67,7 @@ export const routing = defineRouting({
     },
     "/login": { en: "/login", fr: "/connexion", es: "/iniciar-sesion", pt: "/entrar" },
     "/numbers": { en: "/numbers", fr: "/nombres", es: "/numeros", pt: "/numeros" },
+    "/parent-guide": { en: "/parent-guide", fr: "/guide-parents", es: "/guia-para-familias", pt: "/guia-para-familias" },
     "/phonics": { en: "/phonics", fr: "/sons", es: "/silabas", pt: "/silabas" },
     "/phonics/[skill]": { en: "/phonics/[skill]", fr: "/sons/[skill]", es: "/silabas/[skill]", pt: "/silabas/[skill]" },
     "/preschool": { en: "/preschool", fr: "/maternelle", es: "/preescolar", pt: "/educacao-infantil" },

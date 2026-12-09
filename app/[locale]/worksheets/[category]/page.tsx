@@ -14,6 +14,7 @@ import SheetPage, { isSheetSlug, sheetMetadata } from "@/components/sheets/Sheet
 import { sheetCategoryParams } from "@/lib/sheets/catalog";
 import AdUnit from "@/components/AdUnit";
 import { AD_SLOTS } from "@/lib/adsense";
+import { isThinWorksheet, withThinRobots } from "@/lib/seo/thin-pages";
 
 type Props = { params: Promise<{ locale: string; category: string }> };
 
@@ -46,7 +47,9 @@ async function pageMetadata(props: Props): Promise<Metadata> {
   const locale = initLocale(param);
   // The worksheet types of lib/sheets/catalog.ts; their slugs differ from the others.
   if (isSheetSlug(locale, category)) return sheetMetadata(locale, category);
-  return byLocale(locale, { en: categoryMetadataEn, fr: categoryMetadataFr, es: categoryMetadataEs, pt: categoryMetadataPt })(category);
+  const metadata = byLocale(locale, { en: categoryMetadataEn, fr: categoryMetadataFr, es: categoryMetadataEs, pt: categoryMetadataPt })(category);
+  // Single sheets whose text is a template are noindex, follow (lib/seo/thin-pages.ts).
+  return withThinRobots(metadata, isThinWorksheet(locale, category));
 }
 
 export default async function WorksheetCategoryPage(props: Props) {

@@ -6,6 +6,8 @@ import { buildAboutOrContactPageJsonLd } from "@/lib/json-ld";
 import { initLocale, type LocaleParams } from "@/lib/i18n/server";
 import ClientMessages from "@/components/ClientMessages";
 import ContactForm from "./contact-form";
+import GuideBlocks from "@/components/GuideBlocks";
+import { CONTACT_MORE } from "@/lib/about-more";
 import { withSocialMetadata } from "@/lib/social-metadata";
 
 async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metadata> {
@@ -38,6 +40,7 @@ export default async function ContactPage({ params }: { params: LocaleParams }) 
           <ContactForm />
         </ClientMessages>
       </div>
+      <GuideBlocks blocks={CONTACT_MORE[locale]} className="mt-10 space-y-6 leading-relaxed" />
     </main>
   );
 }

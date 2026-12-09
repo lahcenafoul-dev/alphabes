@@ -11,6 +11,7 @@ import PackPt, { packMetadataPt } from "./pack-pt";
 import { withSocialMetadata } from "@/lib/social-metadata";
 import ProPackPage, { isPackSlug, packMetadata, packParams } from "@/components/sheets/ProPacks";
 import type { SheetLocale } from "@/lib/sheets/types";
+import { isThinBundle, withThinRobots } from "@/lib/seo/thin-pages";
 
 type Props = { params: Promise<{ locale: string; bundleSlug: string }> };
 
@@ -37,8 +38,11 @@ export function generateStaticParams({ params }: { params: { locale: string } })
 async function pageMetadata(props: Props): Promise<Metadata> {
   const { locale: param, bundleSlug } = await props.params;
   const locale = initLocale(param);
-  if (isPackSlug(locale, bundleSlug)) return packMetadata(locale, bundleSlug);
-  return byLocale(locale, { en: bundleMetadataEn, fr: packMetadataFr, es: packMetadataEs, pt: packMetadataPt })(bundleSlug);
+  const metadata = isPackSlug(locale, bundleSlug)
+    ? packMetadata(locale, bundleSlug)
+    : byLocale(locale, { en: bundleMetadataEn, fr: packMetadataFr, es: packMetadataEs, pt: packMetadataPt })(bundleSlug);
+  // Packs that only list one type of sheet are noindex, follow (lib/seo/thin-pages.ts).
+  return withThinRobots(metadata, isThinBundle(locale, bundleSlug));
 }
 
 export default async function BundleDetailPage(props: Props) {

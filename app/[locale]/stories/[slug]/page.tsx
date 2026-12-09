@@ -86,7 +86,14 @@ export default async function StoryPage(props: Props) {
 
       <StoryReader story={story} locale={locale} alt={extras?.alt} questions={extras?.questions} />
       <WholeStory locale={locale} pages={story.pages} alt={extras?.alt ?? []} />
-      <ForParents locale={locale} teaches={extras?.teaches ?? ""} questions={extras?.questions ?? []} words={extras?.words ?? []} />
+      <ForParents
+        locale={locale}
+        summary={extras?.summary}
+        teaches={extras?.teaches ?? ""}
+        activity={extras?.activity}
+        questions={extras?.questions ?? []}
+        words={extras?.words ?? []}
+      />
     </main>
   );
 }

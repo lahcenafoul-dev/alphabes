@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import LetterTeachingSection from "@/components/LetterTeachingSection";
+import { LETTER_TEACHING_ES } from "@/lib/letter-teaching";
 import { Link } from "@/i18n/navigation";
 import ListenButton from "@/components/ListenButton";
 import { FicheCard } from "@/components/fiches/FicheParts";
@@ -210,6 +212,8 @@ export default function LetterEs({ letter }: { letter: string }) {
         </h2>
         <p className="mt-2 text-chalkboard/80">{l.tip}</p>
       </section>
+
+      <LetterTeachingSection locale="es" upper={l.upper} lower={l.lower} teach={LETTER_TEACHING_ES[l.slug]} />
 
       <section className="mt-10" aria-labelledby="practice-heading">
         <h2 id="practice-heading" className="text-2xl font-bold">

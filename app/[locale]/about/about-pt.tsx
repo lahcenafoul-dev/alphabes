@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import GuideBlocks from "@/components/GuideBlocks";
+import { ABOUT_MORE } from "@/lib/about-more";
 import { alternatesFor } from "@/lib/i18n/routes";
 
 export const aboutMetadataPt: Metadata = {
@@ -35,6 +37,7 @@ export default function AboutPt() {
           que um adulto a ajudou a começar.
         </p>
       </div>
+      <GuideBlocks blocks={ABOUT_MORE.pt} className="mt-10 space-y-8 leading-relaxed" />
     </main>
   );
 }

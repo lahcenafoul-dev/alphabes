@@ -24,6 +24,7 @@ import { worksheetCategories } from "@/lib/worksheet-categories";
 import { WORKSHEET_TYPES } from "@/lib/worksheet-types";
 import { worksheets } from "@/lib/worksheets-data";
 import { bundles } from "@/lib/worksheet-bundles";
+import { isThinBundle, isThinWorksheet } from "@/lib/seo/thin-pages";
 // The blog category pages are noindex (app/[locale]/blog/[slug]/page.tsx).
 import { blogPosts } from "@/lib/blog-data";
 import { staticWorksheetCategories } from "@/lib/static-worksheet-categories";
@@ -86,6 +87,7 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     "/activities",
     "/pricing",
     "/blog",
+    "/parent-guide",
     "/about",
     "/contact",
     "/privacy-policy",
@@ -177,7 +179,8 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
 
   const bundleRoutes = [
     { url: `${baseUrl}/worksheets/bundles`, changeFrequency: "weekly" as const, priority: 0.6 },
-    ...bundles.map((b) => ({
+    // Packs that only list one type of sheet are noindex (lib/seo/thin-pages.ts).
+    ...bundles.filter((b) => !isThinBundle("en", b.slug)).map((b) => ({
       url: `${baseUrl}/worksheets/bundles/${b.slug}`,
         changeFrequency: "monthly" as const,
       priority: 0.5,
@@ -196,7 +199,8 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  const staticWorksheetDetailRoutes = staticWorksheets.map((w) => ({
+  // Only the cursive letters: the other single sheets are noindex (lib/seo/thin-pages.ts).
+  const staticWorksheetDetailRoutes = staticWorksheets.filter((w) => !isThinWorksheet("en", w.slug)).map((w) => ({
     url: `${baseUrl}/worksheets/${w.slug}`,
     changeFrequency: "monthly" as const,
     priority: 0.6,
@@ -271,12 +275,13 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...[...FICHE_CATEGORIES.map((c) => c.slug), ...fiches.map((f) => f.slug)].map((category) => ({
+    // The single fiches are noindex (lib/seo/thin-pages.ts); their categories stay.
+    ...[...FICHE_CATEGORIES.map((c) => c.slug), ...fiches.map((f) => f.slug)].filter((c) => !isThinWorksheet("fr", c)).map((category) => ({
       url: absoluteUrl("fr", "/worksheets/[category]", { category }),
         changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...fichePacks.map((p) => ({
+    ...fichePacks.filter((p) => !isThinBundle("fr", p.slug)).map((p) => ({
       url: absoluteUrl("fr", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
         changeFrequency: "monthly" as const,
       priority: 0.5,
@@ -309,12 +314,12 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...fichaCategoryParams().map((category) => ({
+    ...fichaCategoryParams().filter((c) => !isThinWorksheet("es", c)).map((category) => ({
       url: absoluteUrl("es", "/worksheets/[category]", { category }),
         changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...fichaPacks.map((p) => ({
+    ...fichaPacks.filter((p) => !isThinBundle("es", p.slug)).map((p) => ({
       url: absoluteUrl("es", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
         changeFrequency: "monthly" as const,
       priority: 0.5,
@@ -347,12 +352,12 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
-    ...atividadeCategoryParams().map((category) => ({
+    ...atividadeCategoryParams().filter((c) => !isThinWorksheet("pt", c)).map((category) => ({
       url: absoluteUrl("pt", "/worksheets/[category]", { category }),
         changeFrequency: "monthly" as const,
       priority: 0.6,
     })),
-    ...atividadePacks.map((p) => ({
+    ...atividadePacks.filter((p) => !isThinBundle("pt", p.slug)).map((p) => ({
       url: absoluteUrl("pt", "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug }),
         changeFrequency: "monthly" as const,
       priority: 0.5,
@@ -368,7 +373,7 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
 
   // The Pro packs' pages, in every language (their slugs differ by language).
   const packEntries = routing.locales.flatMap((locale) =>
-    PACKS.map((p) => ({
+    PACKS.filter((p) => !isThinBundle(locale, p.slug[locale])).map((p) => ({
       url: absoluteUrl(locale, "/worksheets/bundles/[bundleSlug]", { bundleSlug: p.slug[locale] }),
         changeFrequency: "monthly" as const,
       priority: 0.6,

@@ -7,6 +7,8 @@ import { alternatesFor } from "@/lib/i18n/routes";
 import { getWorksheetsByLetter } from "@/lib/worksheets-data";
 import { getCursiveWorksheetForLetter } from "@/lib/static-worksheets-data";
 import WordIllustration from "@/components/WordIllustration";
+import { HOW_TO_WRITE, SOUND_WORDS, VOWELS, lookAlikeFor } from "@/lib/letter-writing";
+import { LETTER_TEACHING_EN } from "@/lib/letter-teaching-en";
 
 /** English letter params: every letter, "A" as well as "a" (lookups lowercase). */
 export function englishLetterParams(): string[] {
@@ -99,13 +101,13 @@ export default function LetterEn({ letter }: { letter: string }) {
       </header>
 
       <p className="mt-4 text-chalkboard/80 max-w-2xl">
-        Letter {content.uppercase}{content.lowercase} is one of the first letters children learn
-        to recognize, trace, and sound out
-        {content.phonicsSound ? `, using its ${content.phonicsSound.toLowerCase()} sound` : ""}.
+        {content.uppercase} is {VOWELS.includes(content.slug) ? "a vowel" : "a consonant"}. Children
+        learn three things about it: its name, the sound it makes ({content.ipa}), and how to write
+        it in uppercase and lowercase.
         {content.exampleWords.length > 0 &&
-          ` It appears at the start of everyday words like ${content.exampleWords
+          ` You can hear its sound at the start of ${content.exampleWords
             .slice(0, 2)
-            .map((w) => w.word)
+            .map((w) => w.word.toLowerCase())
             .join(" and ")}.`}
       </p>
 
@@ -133,6 +135,8 @@ export default function LetterEn({ letter }: { letter: string }) {
           </ul>
         </section>
       )}
+
+      <TeachLetter slug={content.slug} upper={content.uppercase} lower={content.lowercase} />
 
       <section className="mt-10" aria-labelledby="activities-heading">
         <h2 id="activities-heading" className="text-2xl font-bold">
@@ -238,6 +242,64 @@ export default function LetterEn({ letter }: { letter: string }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       )}
     </main>
+  );
+}
+
+/**
+ * "How to teach the letter X": the sound (lib/letter-teaching-en.ts), how to
+ * write it and the letters it gets mixed up with (lib/letter-writing.ts, the
+ * same texts as the worksheet pages), and an activity to do at home.
+ */
+function TeachLetter({ slug, upper, lower }: { slug: string; upper: string; lower: string }) {
+  const teach = LETTER_TEACHING_EN[slug];
+  const write = HOW_TO_WRITE[slug];
+  const sound = SOUND_WORDS[slug];
+  const lookAlikes = [lookAlikeFor(lower), lookAlikeFor(upper)].filter(
+    (g, i, all): g is NonNullable<typeof g> => !!g && all.findIndex((o) => o?.id === g.id) === i,
+  );
+  if (!teach || !write) return null;
+  return (
+    <section className="mt-10 rounded-block bg-crayon-yellow/15 p-6" aria-labelledby="teach-heading">
+      <h2 id="teach-heading" className="text-2xl font-bold">
+        How to teach the letter {upper}
+      </h2>
+      <ol className="mt-4 space-y-5 text-chalkboard/80">
+        <li>
+          <h3 className="font-display font-bold text-chalkboard">1. Say the sound together</h3>
+          <p className="mt-1">{teach.say}</p>
+          {sound && (
+            <p className="mt-2">
+              Words that start with this sound: {sound.words.join(", ")}.
+              {sound.name && ` In ${sound.name.join(" and ")}, ${upper} says its name instead.`}
+              {sound.note && ` ${sound.note}`}
+            </p>
+          )}
+        </li>
+        <li>
+          <h3 className="font-display font-bold text-chalkboard">2. Show how to write it</h3>
+          <p className="mt-1">
+            <strong>Uppercase {upper}:</strong> {write.upper}
+          </p>
+          <p className="mt-1">
+            <strong>Lowercase {lower}:</strong> {write.lower}
+          </p>
+          <p className="mt-2">
+            Write it big first, in the air, in sand or with a finger on the table, then on paper. Say
+            the steps out loud while your child copies them.
+          </p>
+        </li>
+        <li>
+          <h3 className="font-display font-bold text-chalkboard">3. Play with it at home</h3>
+          <p className="mt-1">{teach.play}</p>
+        </li>
+        {lookAlikes.map((g) => (
+          <li key={g.id}>
+            <h3 className="font-display font-bold text-chalkboard">Watch out for {g.title}</h3>
+            <p className="mt-1">{g.tip}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }
 

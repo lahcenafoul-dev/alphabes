@@ -17,7 +17,9 @@ const LABELS = {
     whole: "Read the whole story",
     page: "Page",
     parents: "For parents",
+    summary: "What happens in the story",
     teaches: "What this story teaches",
+    activity: "After reading",
     questions: "Questions to talk about",
     words: "Words to practice",
     letter: (l: string) => `The letter ${l}`,
@@ -26,7 +28,9 @@ const LABELS = {
     whole: "Lire toute l'histoire",
     page: "Page",
     parents: "Pour les parents",
+    summary: "Ce qui se passe dans l'histoire",
     teaches: "Ce que cette histoire apprend",
+    activity: "Après la lecture",
     questions: "Des questions pour en parler",
     words: "Des mots à travailler",
     letter: (l: string) => `La lettre ${l}`,
@@ -35,7 +39,9 @@ const LABELS = {
     whole: "Leer todo el cuento",
     page: "Página",
     parents: "Para las familias",
+    summary: "De qué trata el cuento",
     teaches: "Lo que enseña este cuento",
+    activity: "Después de leer",
     questions: "Preguntas para conversar",
     words: "Palabras para practicar",
     letter: (l: string) => `La letra ${l}`,
@@ -44,7 +50,9 @@ const LABELS = {
     whole: "Ler a história inteira",
     page: "Página",
     parents: "Para as famílias",
+    summary: "O que acontece na história",
     teaches: "O que esta história ensina",
+    activity: "Depois da leitura",
     questions: "Perguntas para conversar",
     words: "Palavras para praticar",
     letter: (l: string) => `A letra ${l}`,
@@ -110,17 +118,37 @@ export function WholeStory({ locale, pages, alt }: { locale: Locale; pages: Stor
   );
 }
 
-export function ForParents({ locale, teaches, questions, words }: { locale: Locale; teaches: string; questions: string[]; words: string[] }) {
+export function ForParents({
+  locale,
+  summary = "",
+  teaches,
+  activity = "",
+  questions,
+  words,
+}: {
+  locale: Locale;
+  summary?: string;
+  teaches: string;
+  activity?: string;
+  questions: string[];
+  words: string[];
+}) {
   const t = LABELS[locale];
-  if (!teaches && questions.length === 0 && words.length === 0) return null;
+  if (!summary && !teaches && questions.length === 0 && words.length === 0) return null;
   return (
     <section aria-labelledby="for-parents" className="mt-8 rounded-3xl bg-owl-cream p-6 sm:p-8">
       <h2 id="for-parents" className="font-display text-2xl font-extrabold">
         {t.parents}
       </h2>
+      {summary && (
+        <>
+          <h3 className="mt-4 text-lg font-extrabold">{t.summary}</h3>
+          <p className="mt-1 text-lg">{summary}</p>
+        </>
+      )}
       {teaches && (
         <>
-          <h3 className="mt-4 text-lg font-extrabold">{t.teaches}</h3>
+          <h3 className="mt-5 text-lg font-extrabold">{t.teaches}</h3>
           <p className="mt-1 text-lg">{teaches}</p>
         </>
       )}
@@ -132,6 +160,12 @@ export function ForParents({ locale, teaches, questions, words }: { locale: Loca
               <li key={q}>{q}</li>
             ))}
           </ul>
+        </>
+      )}
+      {activity && (
+        <>
+          <h3 className="mt-5 text-lg font-extrabold">{t.activity}</h3>
+          <p className="mt-1 text-lg">{activity}</p>
         </>
       )}
       {words.length > 0 && (
