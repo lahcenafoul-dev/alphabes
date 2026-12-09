@@ -115,8 +115,25 @@ describe("middleware routing", () => {
     expect(rewrite(await middleware(request("/fr/alphabet/b/fiche")))).toBe("/fr/alphabet/b/worksheet");
   });
 
-  it("lets real pages through, including /alphabet/A", async () => {
-    for (const path of ["/alphabet/A", "/games/find-the-letter", "/worksheets/letter-a-tracing", "/worksheets/sight-words", "/stories/the-little-apple"]) {
+  it("301s an uppercase letter URL to the lowercase one, in every language (only lowercase is built)", async () => {
+    const cases: [string, string][] = [
+      ["/alphabet/A", "/alphabet/a"],
+      ["/fr/alphabet/S", "/fr/alphabet/s"],
+      ["/fr/alphabet/J/fiche", "/fr/alphabet/j/fiche"],
+      ["/es/abecedario/B", "/es/abecedario/b"],
+      ["/es/abecedario/B/ficha", "/es/abecedario/b/ficha"],
+      ["/pt/alfabeto/T", "/pt/alfabeto/t"],
+      ["/pt/alfabeto/T/atividade", "/pt/alfabeto/t/atividade"],
+    ];
+    for (const [from, to] of cases) {
+      const res = await middleware(request(from));
+      expect(res.status, from).toBe(301);
+      expect(redirect(res), from).toBe(to);
+    }
+  });
+
+  it("lets real pages through", async () => {
+    for (const path of ["/alphabet/a", "/games/find-the-letter", "/worksheets/letter-a-tracing", "/worksheets/sight-words", "/stories/the-little-apple"]) {
       expect(rewrite(await middleware(request(path))), path).toBe(`/en${path}`);
     }
   });

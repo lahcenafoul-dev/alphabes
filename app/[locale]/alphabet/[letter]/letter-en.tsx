@@ -10,9 +10,12 @@ import WordIllustration from "@/components/WordIllustration";
 import { HOW_TO_WRITE, SOUND_WORDS, VOWELS, lookAlikeFor } from "@/lib/letter-writing";
 import { LETTER_TEACHING_EN } from "@/lib/letter-teaching-en";
 
-/** English letter params: every letter, "A" as well as "a" (lookups lowercase). */
+// Lowercase only: "A" and "a" would be the same file on a case-insensitive disk (Windows), and the
+// build then kept one of them at random, so the other 404ed on Cloudflare (2026-12-09). The
+// middleware 301s an uppercase letter URL to the lowercase one.
+/** English letter params: every letter, lowercase. */
 export function englishLetterParams(): string[] {
-  return getAllLetterSlugs().flatMap((letter) => [letter, letter.toUpperCase()]);
+  return getAllLetterSlugs().map((letter) => letter.toLowerCase());
 }
 
 export function letterMetadataEn(letter: string): Metadata {

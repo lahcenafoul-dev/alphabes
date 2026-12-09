@@ -559,9 +559,12 @@ export function getPortugueseLetter(param: string): PortugueseLetter | undefined
   return bySlug.get(param.length === 1 ? param.toLowerCase() : param);
 }
 
-/** The letter params with a page: each single letter as "a" and "A", plus "c-cedilha". */
+// Lowercase only: "A" and "a" would be the same file on a case-insensitive disk (Windows), and the
+// build then kept one of them at random, so the other 404ed on Cloudflare (2026-12-09). The
+// middleware 301s an uppercase letter URL to the lowercase one.
+/** The letter params with a page: each letter lowercase, plus "c-cedilha". */
 export function portugueseLetterParams(): string[] {
-  return portugueseLetters.flatMap((l) => (l.slug.length > 1 ? [l.slug] : [l.slug, l.upper]));
+  return portugueseLetters.map((l) => l.slug);
 }
 
 /** The 26 letters of the alphabet, without Ç. */

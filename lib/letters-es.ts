@@ -557,9 +557,12 @@ export function getSpanishLetter(param: string): SpanishLetter | undefined {
   return bySlug.get(param) ?? (param.length === 1 ? bySlug.get(param.toLowerCase()) : undefined);
 }
 
-/** Params for /es/abecedario/[letter] and its ficha: every letter, "A" as well as "a" ("enie" only in lowercase). */
+// Lowercase only: "A" and "a" would be the same file on a case-insensitive disk (Windows), and the
+// build then kept one of them at random, so the other 404ed on Cloudflare (2026-12-09). The
+// middleware 301s an uppercase letter URL to the lowercase one.
+/** Params for /es/abecedario/[letter] and its ficha: every letter, lowercase ("enie" for ñ). */
 export function spanishLetterParams(): string[] {
-  return spanishLetters.flatMap((l) => (l.slug.length > 1 ? [l.slug] : [l.slug, l.upper]));
+  return spanishLetters.map((l) => l.slug);
 }
 
 /** Previous/next letter, in the order a…n, ñ, o…z (wrapping around). */

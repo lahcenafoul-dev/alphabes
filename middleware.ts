@@ -81,6 +81,18 @@ export async function middleware(req: NextRequest) {
 
   const match = matchPath(pathname);
 
+  // A letter page asked for in uppercase ("/fr/alphabet/A"): 301 to the
+  // lowercase URL, the only one that is built (see frenchLetterParams).
+  if (
+    match &&
+    (match.pathname === "/alphabet/[letter]" || match.pathname === "/alphabet/[letter]/worksheet") &&
+    /^[A-Z]$/.test(match.params.letter ?? "")
+  ) {
+    const url = req.nextUrl.clone();
+    url.pathname = localizedPath(match.locale, match.pathname, { ...match.params, letter: match.params.letter.toLowerCase() });
+    return NextResponse.redirect(url, 301);
+  }
+
   // Unknown URLs, unknown letters/games/worksheets, and French, Spanish or
   // Portuguese pages that haven't been written yet get the 404 page in the
   // right language (never English content under a French URL).

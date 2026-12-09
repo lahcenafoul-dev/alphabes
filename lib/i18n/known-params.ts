@@ -46,7 +46,7 @@ const isSheetParam = (slug: string, locale: "en" | "fr" | "es" | "pt") => !!(get
 
 type Validator = (params: RouteParams, locale: Locale) => boolean;
 
-// French letters: the 26 (as "a" or "A"), then é, è, ê, ç by slug.
+// French letters: the 26 (lowercase; the middleware 301s "A" to "a"), then é, è, ê, ç by slug.
 const FRENCH_LETTERS = new Set(frenchLetterParams());
 
 const VALIDATORS: Partial<Record<AppPathname, Validator>> = {

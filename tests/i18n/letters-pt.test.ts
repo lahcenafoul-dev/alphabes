@@ -92,12 +92,12 @@ describe("Portuguese letter data", () => {
     }
   });
 
-  it("finds letters by param, uppercase included, ç only as c-cedilha", () => {
+  it("finds letters by param, uppercase included, ç only as c-cedilha; params are lowercase", () => {
     expect(getPortugueseLetter("A")?.slug).toBe("a");
     expect(getPortugueseLetter(CEDILHA_SLUG)?.lower).toBe("ç");
     expect(getPortugueseLetter("ç")).toBeUndefined();
     expect(getPortugueseLetter("Ç")).toBeUndefined();
-    expect(portugueseLetterParams()).toHaveLength(26 * 2 + 1);
+    expect(portugueseLetterParams()).toHaveLength(26 + 1); // lowercase only (uppercase URLs 301)
   });
 
   it("walks through the letters in a loop, with Ç between C and D", () => {

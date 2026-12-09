@@ -686,9 +686,12 @@ export function getFrenchLetter(param: string): FrenchLetter | undefined {
 
 export const isAccentLetter = (letter: FrenchLetter) => letter.slug.length > 1;
 
-/** Params for /fr/alphabet/[letter]/fiche: every letter, "A" as well as "a". */
+// Lowercase only: "A" and "a" would be the same file on a case-insensitive disk (Windows), and the
+// build then kept one of them at random, so the other 404ed on Cloudflare (2026-12-09). The
+// middleware 301s an uppercase letter URL to the lowercase one.
+/** Params for /fr/alphabet/[letter] and its fiche: every letter, lowercase ("a", then é, è, ê, ç by slug). */
 export function frenchLetterParams(): string[] {
-  return frenchLetters.flatMap((l) => (isAccentLetter(l) ? [l.slug] : [l.slug, l.upper]));
+  return frenchLetters.map((l) => l.slug);
 }
 
 /** Previous/next letter, in the order a…z, é, è, ê, ç (wrapping around). */

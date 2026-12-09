@@ -71,12 +71,12 @@ describe("Spanish letter data", () => {
     }
   });
 
-  it("finds letters by param, uppercase included, ñ only as enie", () => {
+  it("finds letters by param, uppercase included, ñ only as enie; params are lowercase", () => {
     expect(getSpanishLetter("A")?.slug).toBe("a");
     expect(getSpanishLetter("enie")?.lower).toBe("ñ");
     expect(getSpanishLetter("ñ")).toBeUndefined();
     expect(getSpanishLetter("ENIE")).toBeUndefined();
-    expect(spanishLetterParams()).toHaveLength(26 * 2 + 1);
+    expect(spanishLetterParams()).toHaveLength(26 + 1); // lowercase only (uppercase URLs 301)
   });
 
   it("walks through the letters in a loop, with ñ after n", () => {
