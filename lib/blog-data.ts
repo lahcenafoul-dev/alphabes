@@ -3,11 +3,30 @@
 // content is a typed, in-repo data array, not markdown/MDX or a CMS --
 // see the ADMIN NOTE at the bottom for how to add a new article.
 
+import { parentGuidePosts } from "@/lib/blog-posts-parents";
+
 export type RelatedLink = { label: string; href: string };
 
 export type BlogFaqItem = { question: string; answer: string };
 
-export type BlogSection = { heading: string; paragraphs: string[] };
+// Paragraphs and list items may hold inline links written as
+// [label](/path): the article page renders them as <Link>s.
+export type BlogSubsection = {
+  heading: string; // rendered as an H3
+  paragraphs: string[];
+  list?: string[]; // rendered after the paragraphs
+  ordered?: boolean;
+  after?: string[]; // paragraphs after the list
+};
+
+export type BlogSection = {
+  heading: string; // rendered as an H2
+  paragraphs: string[];
+  list?: string[];
+  ordered?: boolean;
+  after?: string[];
+  subsections?: BlogSubsection[];
+};
 
 export type BlogCategory = {
   slug: string;
@@ -41,7 +60,7 @@ export type BlogPost = {
   canonicalUrl?: string;
 };
 
-export const blogPosts: BlogPost[] = [
+const earlierPosts: BlogPost[] = [
   {
     slug: "how-to-teach-the-alphabet-to-preschoolers",
     title: "How to Teach the Alphabet to Preschoolers",
@@ -439,6 +458,8 @@ export const blogPosts: BlogPost[] = [
     ],
   },
 ];
+
+export const blogPosts: BlogPost[] = [...earlierPosts, ...parentGuidePosts];
 
 // Fails fast at build/dev time if a future article or category slug
 // collides with the other set, since both live under /blog/{slug}.

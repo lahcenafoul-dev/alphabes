@@ -20,7 +20,7 @@ export const AREA_LASTMOD: Record<string, string> = {
   flashcards: "2026-12-09",
   activities: "2026-12-09",
   pricing: "2026-11-18",
-  blog: "2026-12-09",
+  blog: "2026-12-10",
   about: "2026-12-09",
   "parent-guide": "2026-12-09",
   contact: "2026-12-09",

@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -10,6 +11,7 @@ import {
   getRelatedPosts,
   type BlogCategory,
   type BlogPost,
+  type BlogSubsection,
 } from "@/lib/blog-data";
 import { buildBreadcrumbJsonLd, buildArticleJsonLd } from "@/lib/json-ld";
 import RelatedArticles from "@/components/blog/RelatedArticles";
@@ -100,6 +102,47 @@ function slugifyHeading(heading: string): string {
 
 function formatDate(iso: string): string {
   return new Date(iso).toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric" });
+}
+
+// Inline links in article text are written [label](/path).
+const INLINE_LINK = /\[([^\]]+)\]\((\/[^)\s]*)\)/g;
+
+function RichText({ text }: { text: string }) {
+  const parts: ReactNode[] = [];
+  let last = 0;
+  for (const m of text.matchAll(INLINE_LINK)) {
+    const i = m.index ?? 0;
+    if (i > last) parts.push(text.slice(last, i));
+    parts.push(
+      <Link key={i} href={m[2]} className="font-bold text-crayon-blue hover:underline">
+        {m[1]}
+      </Link>
+    );
+    last = i + m[0].length;
+  }
+  if (last < text.length) parts.push(text.slice(last));
+  return <>{parts}</>;
+}
+
+function BlockBody({ block }: { block: BlogSubsection }) {
+  const ListTag = block.ordered ? "ol" : "ul";
+  return (
+    <>
+      {block.paragraphs.map((para, i) => (
+        <p key={i} className="mt-2"><RichText text={para} /></p>
+      ))}
+      {block.list && block.list.length > 0 && (
+        <ListTag className={`mt-2 space-y-1 pl-6 ${block.ordered ? "list-decimal" : "list-disc"}`}>
+          {block.list.map((item, i) => (
+            <li key={i}><RichText text={item} /></li>
+          ))}
+        </ListTag>
+      )}
+      {block.after?.map((para, i) => (
+        <p key={`after-${i}`} className="mt-2"><RichText text={para} /></p>
+      ))}
+    </>
+  );
 }
 
 // ---------- Category view ----------
@@ -243,8 +286,12 @@ function ArticleView({ post }: { post: BlogPost }) {
             <h2 id={slugifyHeading(section.heading)} className="text-xl font-bold text-chalkboard">
               {section.heading}
             </h2>
-            {section.paragraphs.map((para, i) => (
-              <p key={i} className="mt-2">{para}</p>
+            <BlockBody block={section} />
+            {section.subsections?.map((sub) => (
+              <div key={sub.heading} className="mt-4">
+                <h3 className="text-lg font-bold text-chalkboard">{sub.heading}</h3>
+                <BlockBody block={sub} />
+              </div>
             ))}
           </section>
         ))}
