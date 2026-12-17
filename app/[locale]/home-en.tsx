@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import OwlHome, { type HomeCopy } from "@/components/home/OwlHome";
 import { getAllLetterSlugs } from "@/lib/letters-data";
+import { games } from "@/lib/games-data";
 import { alternatesFor } from "@/lib/i18n/routes";
 
 const title = "Free Alphabet Worksheets & Activities for Kids | AlphaBes";
@@ -230,19 +231,14 @@ export default function HomeEn() {
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16">
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Fun Learning Games</h2>
           <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-5 gap-4">
-            {[
-              "Find the Letter",
-              "Match Letter and Picture",
-              "Beginning Sound",
-              "Letter Tracing",
-              "Alphabet Quiz",
-            ].map((title) => (
-              <div
-                key={title}
+            {games.map((g) => (
+              <Link
+                key={g.slug}
+                href={`/games/${g.slug}`}
                 className="owl-card text-center"
               >
-                {title}
-              </div>
+                {g.title}
+              </Link>
             ))}
           </div>
           <Link
@@ -334,7 +330,15 @@ export default function HomeEn() {
           </Link>
         </div>
         <div className="rounded-3xl bg-owl-ink text-white p-6">
-          <p className="font-display font-bold text-lg">This week</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-display font-bold text-lg">This week</p>
+            <span
+              className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+              title="Example figures, not real data"
+            >
+              Example
+            </span>
+          </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
             <li>12 lessons completed</li>
             <li>Alphabet: 18 / 26 letters</li>

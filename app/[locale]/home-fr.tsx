@@ -331,7 +331,15 @@ export default function HomeFr() {
           </Link>
         </div>
         <div className="rounded-3xl bg-owl-ink text-white p-6">
-          <p className="font-display font-bold text-lg">Cette semaine</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-display font-bold text-lg">Cette semaine</p>
+            <span
+              className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+              title="Exemple, pas de vraies données"
+            >
+              Exemple
+            </span>
+          </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
             <li>12 leçons terminées</li>
             <li>Alphabet : 18 lettres sur 26</li>

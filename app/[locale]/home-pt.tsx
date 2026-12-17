@@ -353,7 +353,15 @@ export default function HomePt() {
           </Link>
         </div>
         <div className="rounded-3xl bg-owl-ink text-white p-6">
-          <p className="font-display font-bold text-lg">Nesta semana</p>
+          <div className="flex items-center justify-between gap-3">
+            <p className="font-display font-bold text-lg">Nesta semana</p>
+            <span
+              className="rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wide text-white"
+              title="Exemplo, não são dados reais"
+            >
+              Exemplo
+            </span>
+          </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
             <li>12 lições concluídas</li>
             <li>Alfabeto: 18 de 26 letras</li>
