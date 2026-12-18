@@ -3,7 +3,8 @@ export type GameSlug =
   | "match-letter-picture"
   | "beginning-sound"
   | "letter-tracing"
-  | "alphabet-quiz";
+  | "alphabet-quiz"
+  | "match-the-sign";
 
 export type GameContent = {
   slug: GameSlug;
@@ -61,6 +62,16 @@ export const games: GameContent[] = [
     howToPlay:
       "Ten multiple-choice questions, each with four letters to choose from: which letter comes next in the alphabet, which letter makes a sound, or which letter a picture's name starts with. Your score shows at the end.",
     practices: "What your child already knows: alphabet order, letter sounds and first letters.",
+  },
+  {
+    // English only: no twin in lib/games-fr.ts, juegos-es.ts or jogos-pt.ts.
+    slug: "match-the-sign",
+    title: "Match the Sign",
+    description: "Look at an ASL handshape and tap its letter, or find the hand for a letter. Free, and no sound needed.",
+    isPremium: false,
+    howToPlay:
+      "Each round shows an ASL handshape and three letters: tap the letter it spells. In the other mode it shows a letter and three hands: tap the right hand. A right answer earns a star, a wrong tap shakes and you choose again. After 10 rounds, confetti and your stars.",
+    practices: "Reading the ASL fingerspelling handshapes A to Z, and linking each one to its written letter.",
   },
 ];
 

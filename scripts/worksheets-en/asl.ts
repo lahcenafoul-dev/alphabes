@@ -64,6 +64,16 @@ async function render(page: Page, html: string, title: string, slug: string) {
     return body.scrollHeight > body.clientHeight + 1 || [...p.querySelectorAll("*")].some((el) => el.getBoundingClientRect().bottom > p.getBoundingClientRect().bottom + 1);
   });
   if (overflow) throw new Error(`${slug}: content runs off the page`);
+  // The hollow letters of a coloring sheet must stay inside their box, side to side
+  // (getBBox's height is the font's line box, not the ink, so only x is checked).
+  const clipped = await page.evaluate(() =>
+    [...document.querySelectorAll("text.asl-hollow")].some((t) => {
+      const b = (t as SVGTextElement).getBBox();
+      const vb = ((t as SVGTextElement).ownerSVGElement as SVGSVGElement).viewBox.baseVal;
+      return b.x < 1.5 || b.x + b.width > vb.width - 1.5;
+    }),
+  );
+  if (clipped) throw new Error(`${slug}: the hollow letters don't fit their box`);
   mkdirSync(dirname(pdfFile), { recursive: true });
   await page.pdf({ path: pdfFile, preferCSSPageSize: true, printBackground: true });
   if (withPng) await page.locator(".page").first().screenshot({ path: pdfFile.replace(/\.pdf$/, ".png") });

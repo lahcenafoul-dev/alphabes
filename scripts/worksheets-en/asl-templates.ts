@@ -172,13 +172,14 @@ export function letterPage(l: SignLetter): string {
 export const coloringTitle = (l: SignLetter) => `Color the Sign: ASL ${l.upper}`;
 
 /** The letter pair as hollow outlines, to colour in. */
-// Drawn twice: a thick ink stroke, then the same letters filled white on top,
-// so only the outside of the stroke shows and the font's overlapping
-// contours leave no lines inside the letters.
+// Like the French, Spanish and Portuguese coloring sheets: one text, filled
+// white with paint-order="stroke", so the fill covers the inner half of the
+// stroke and the font's overlapping contours. (Two stacked texts looked right
+// in Chromium but came out faint and doubled in the PDF.)
 function hollowPair(l: SignLetter): string {
-  const text = (attrs: string) =>
-    `<text x="42" y="40" text-anchor="middle" font-family="display" font-weight="800" font-size="44" stroke-linejoin="round" ${attrs}>${l.upper}${l.slug}</text>`;
-  return `<svg width="84mm" height="56mm" viewBox="0 0 84 56">${text(`fill="none" stroke="${INK}" stroke-width="1.5"`)}${text(`fill="#fff"`)}</svg>`;
+  // M and W are the widest pairs; asl.ts fails a sheet whose letters leave the box.
+  const size = /[mw]/.test(l.slug) ? 44 : 50;
+  return `<svg width="100mm" height="56mm" viewBox="0 0 100 56"><text class="asl-hollow" x="50" y="40" text-anchor="middle" font-family="script" font-weight="700" font-size="${size}" fill="#fff" paint-order="stroke" stroke="${INK}" stroke-width="2.2" stroke-linejoin="round">${l.upper}${l.slug}</text></svg>`;
 }
 
 export function coloringPage(l: SignLetter): string {

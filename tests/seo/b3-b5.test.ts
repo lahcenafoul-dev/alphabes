@@ -38,7 +38,7 @@ const ROUTES: AppPathname[] = [
   "/games/sliding-puzzle/[puzzle]",
   "/alphabet/[letter]",
 ];
-const STATIC: AppPathname[] = ["/alphabet", "/numbers", "/games", "/games/sliding-puzzle"];
+const STATIC: AppPathname[] = ["/alphabet", "/numbers", "/games", "/games/sliding-puzzle", "/sign-language"];
 
 /** True when href is a page that exists in that language. */
 function exists(locale: Locale, href: string): boolean {
@@ -130,8 +130,9 @@ describe("B5: game pages", () => {
     { l, name: "sliding-puzzle", blocks: puzzleHubGuide(l), full: true },
   ]);
 
-  it("covers the 46 pages", () => {
-    expect(LOCALES.map((l) => pages.filter((p) => p.l === l).length)).toEqual([11, 11, 12, 12]);
+  it("covers the 47 pages", () => {
+    // English has Match the Sign (ASL), which has no twin in the other languages.
+    expect(LOCALES.map((l) => pages.filter((p) => p.l === l).length)).toEqual([12, 11, 12, 12]);
   });
 
   it("follows the template, with 3 questions in FAQPage JSON-LD and links that exist", () => {

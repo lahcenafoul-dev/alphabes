@@ -230,7 +230,7 @@ export default function HomeEn() {
       <section className="bg-owl-cream">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16">
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Fun Learning Games</h2>
-          <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-5 gap-4">
+          <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
             {games.map((g) => (
               <Link
                 key={g.slug}

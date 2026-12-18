@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { games, getGame } from "@/lib/games-data";
 import FindTheLetterGame from "@/components/games/FindTheLetterGame";
 import MatchLetterPictureGame from "@/components/games/MatchLetterPictureGame";
+import MatchTheSignGame from "@/components/games/MatchTheSignGame";
 import ClientOnly from "@/components/games/ClientOnly";
 import { gameAreaMinHeight } from "@/components/games/game-area";
 import PremiumGameTeaser from "@/components/billing/PremiumGameTeaser";
@@ -54,7 +55,7 @@ export default function GameEn({ slug }: { slug: string }) {
       {game.isPremium ? (
         <PremiumGameTeaser locale="en" slug={game.slug} />
       ) : (
-        <div className={`mt-8 rounded-block border border-chalkboard/10 p-6 shadow-block ${gameAreaMinHeight(game.slug)}`}>
+        <div className={`mt-8 rounded-block border border-chalkboard/10 shadow-block ${game.slug === "match-the-sign" ? "p-3 sm:p-6" : "p-6"} ${gameAreaMinHeight(game.slug)}`}>
           <ClientOnly fallback={<p className="text-chalkboard/50">Loading game…</p>}>
             <GameBody slug={game.slug} />
           </ClientOnly>
@@ -75,6 +76,8 @@ function GameBody({ slug }: { slug: string }) {
       return <FindTheLetterGame />;
     case "match-letter-picture":
       return <MatchLetterPictureGame />;
+    case "match-the-sign":
+      return <MatchTheSignGame />;
     default:
       return notFound();
   }

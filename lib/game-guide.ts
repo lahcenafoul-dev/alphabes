@@ -17,13 +17,15 @@ import { PUZZLES } from "./puzzles";
 type Link = { href: string; text: string };
 type GameText = { how: string; learns: string; age: string; faq: [string, string][]; more: Link[] };
 
-type LetterKey = "find" | "match" | "sound" | "trace" | "quiz" | "clap";
+type LetterKey = "find" | "match" | "sound" | "trace" | "quiz" | "clap" | "sign";
 const EN_KEY: Record<string, LetterKey> = {
   "find-the-letter": "find",
   "match-letter-picture": "match",
   "beginning-sound": "sound",
   "letter-tracing": "trace",
   "alphabet-quiz": "quiz",
+  // English only (no French, Spanish or Portuguese twin).
+  "match-the-sign": "sign",
 };
 
 const HEADINGS: Record<Locale, [string, string, string, string, string]> = {
@@ -185,6 +187,24 @@ function english(key: LetterKey | NumberGameKey | "puzzles"): GameText | null {
           ["Is it free? Does it need an account?", "Yes, the 24 puzzles are free, with no account and nothing to install."],
         ],
         more: [puzzle(L, 0), puzzle(L, 1), puzzle(L, 2), { href: localizedPath(L, "/games"), text: "All the games" }],
+      };
+    case "sign":
+      return {
+        how: "Pick a mode at the top. In “Hand → Letter”, a big ASL handshape appears with three letters: tap the one it spells. In “Letter → Hand”, a big letter appears with three handshapes: tap the hand that makes it. A right answer earns a gold star; a wrong tap shakes and fades, and the child picks again. After 10 rounds: confetti, the stars, and Play again.",
+        learns:
+          "Reading the 26 handshapes of the ASL fingerspelling alphabet and linking each one to its written letter, in both directions. J and Z move in the air, so their pictures show the movement with an arrow. Some differ by one finger or the thumb (M, N, S, T), so looking closely is part of the game.",
+        age: "Ages 3 to 8. Everything is visual: there is no sound to turn on and nothing to say out loud, so Deaf & Hard of Hearing and non-speaking children play it on their own. For an easier game, keep the ASL chart nearby; for a harder one, make each sign before tapping.",
+        faq: [
+          ["Does the game need sound?", "No. Match the Sign is fully visual: every answer is shown with stars, colors and movement, and the child never has to listen or speak."],
+          ["Is this ASL or another sign language?", "American Sign Language (ASL) fingerspelling, the one-hand alphabet used in the United States and Canada. Other sign languages, like BSL, use other alphabets."],
+          ["Does it save my child's progress?", "Yes, if you're signed in: choose your child next to the mode buttons, and each score shows on their dashboard. Without an account nothing is saved."],
+        ],
+        more: [
+          { href: localizedPath(L, "/sign-language"), text: "The ASL alphabet, A to Z" },
+          sheets(L, "sign-language", "Free ASL worksheets"),
+          gameLink(L, "match"),
+          gameLink(L, "find"),
+        ],
       };
     default:
       return null;

@@ -208,3 +208,13 @@ body:has([data-owl-home]) [data-site-footer] {
 @media (prefers-reduced-motion: reduce) {
   .asl-trace-j, .asl-trace-z { animation: none; }
 }
+
+/* /worksheets/sign-language on phones: each long grid shows its first 6
+   cards and a "Show all" button. Every card stays in the HTML (crawlable);
+   the button is a checkbox + label, no script. Desktop shows everything. */
+.asl-more-btn { display: none; }
+@media (max-width: 639px) {
+  .asl-more-toggle:not(:checked) ~ .asl-more-list > li:nth-child(n + 7) { display: none; }
+  .asl-more-toggle:not(:checked) ~ .asl-more-btn { display: flex; }
+  .asl-more-toggle:focus-visible ~ .asl-more-btn { outline: 3px solid #5b3fd9; outline-offset: 2px; }
+}

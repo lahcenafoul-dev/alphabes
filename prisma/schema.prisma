@@ -195,6 +195,7 @@ enum GameType {
   BEGINNING_SOUND
   LETTER_TRACING
   ALPHABET_QUIZ
+  MATCH_THE_SIGN
 }
 
 model Game {

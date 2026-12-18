@@ -11,7 +11,7 @@ import { InlineIcon } from "@/components/UiIcon";
 
 export const gamesMetadataEn: Metadata = {
   title: "Learning Games",
-  description: "Five simple educational games for practicing letters and sounds: Find the Letter, Match Letter and Picture, Beginning Sound, Letter Tracing, and Alphabet Quiz.",
+  description: "Six simple educational games for practicing letters, sounds and signs: Find the Letter, Match Letter and Picture, Beginning Sound, Letter Tracing, Alphabet Quiz, and Match the Sign (ASL).",
   alternates: alternatesFor("en", "/games"),
 };
 
@@ -31,7 +31,7 @@ export default function GamesEn() {
       <JsonLd data={jsonLd} />
       <h1 className="text-4xl font-extrabold">Alphabet Games for Kids</h1>
       <p className="mt-2 text-chalkboard/70 max-w-2xl">
-        Five games that work on desktop and mobile, built to reinforce letter recognition and phonics.
+        Six games that work on desktop and mobile, built to reinforce letter recognition and phonics, and the ASL alphabet.
       </p>
       <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-5">
         {games.map((g) => (

@@ -124,18 +124,36 @@ export default async function SignLanguagePage({ params }: { params: LocaleParam
           <SignCardGrid />
         </section>
 
-        <section aria-labelledby="more-heading" className="mt-12 rounded-block bg-owl-lilac/60 p-6">
-          <h2 id="more-heading" className="text-2xl font-extrabold">Print and practice</h2>
-          <p className="mt-2 max-w-2xl">
-            Free ASL worksheets: the whole chart on one page, a tracing sheet and a coloring page for every letter, and
-            matching pages where your child draws a line from each hand to its letter.
-          </p>
-          <Link
-            href="/worksheets/sign-language"
-            className="mt-4 inline-block rounded-block bg-owl-purple px-5 py-3 font-display font-bold text-white shadow-block hover:shadow-blockHover"
-          >
-            See the ASL worksheets
-          </Link>
+        <section aria-labelledby="more-heading" className="mt-12">
+          <h2 id="more-heading" className="text-2xl font-extrabold">Games &amp; Worksheets</h2>
+          <div className="mt-4 grid gap-5 md:grid-cols-2">
+            <div className="rounded-block bg-owl-lilac/60 p-6">
+              <h3 className="text-xl font-extrabold">Play: Match the Sign</h3>
+              <p className="mt-2">
+                See a handshape and tap its letter, or see a letter and find its hand. Stars and confetti, big buttons,
+                and no sound at all.
+              </p>
+              <Link
+                href="/games/match-the-sign"
+                className="mt-4 inline-block rounded-block bg-owl-purple px-5 py-3 font-display font-bold text-white shadow-block hover:shadow-blockHover"
+              >
+                Play Match the Sign
+              </Link>
+            </div>
+            <div className="rounded-block bg-owl-lilac/60 p-6">
+              <h3 className="text-xl font-extrabold">Print and practice</h3>
+              <p className="mt-2">
+                Free ASL worksheets: the whole chart on one page, a tracing sheet and a coloring page for every letter,
+                and matching pages where your child draws a line from each hand to its letter.
+              </p>
+              <Link
+                href="/worksheets/sign-language"
+                className="mt-4 inline-block rounded-block bg-owl-purple px-5 py-3 font-display font-bold text-white shadow-block hover:shadow-blockHover"
+              >
+                See the ASL worksheets
+              </Link>
+            </div>
+          </div>
         </section>
 
         <section aria-labelledby="parents-heading" className="mt-14 max-w-3xl leading-relaxed">

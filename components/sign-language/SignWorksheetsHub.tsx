@@ -18,6 +18,23 @@ export const SIGN_WORKSHEETS_TITLE = "ASL Worksheets for Kids: Free Printable PD
 export const SIGN_WORKSHEETS_DESCRIPTION =
   "Free ASL worksheets for kids: a fingerspelling chart, a tracing sheet and a coloring page for every letter, and matching pages. No sound needed.";
 
+/** A grid that shows 6 cards on phones until "Show all" is pressed. */
+function MoreGrid({ id, items, className }: { id: string; items: StaticWorksheetRecord[]; className: string }) {
+  if (items.length <= 6) return <ul className={className}>{items.map((w) => <Card key={w.slug} w={w} />)}</ul>;
+  return (
+    <div>
+      <input type="checkbox" id={id} className="asl-more-toggle sr-only" />
+      <ul className={`asl-more-list ${className}`}>{items.map((w) => <Card key={w.slug} w={w} />)}</ul>
+      <label
+        htmlFor={id}
+        className="asl-more-btn mx-auto mt-5 min-h-[48px] w-full max-w-xs cursor-pointer items-center justify-center rounded-full bg-owl-purple px-6 font-display text-lg font-bold text-white shadow-block"
+      >
+        Show all {items.length}
+      </label>
+    </div>
+  );
+}
+
 function Card({ w, big }: { w: StaticWorksheetRecord; big?: boolean }) {
   const src = pdfPreview(w.pdfPath);
   return (
@@ -98,7 +115,8 @@ export default function SignWorksheetsHub() {
         <p className="mt-3">
           New to the handshapes? Start with the{" "}
           <Link href="/sign-language" className="font-bold text-owl-purple-dark underline">ASL alphabet A–Z</Link>,
-          where each letter opens up close with how to make it.
+          where each letter opens up close with how to make it. To practice on screen, play{" "}
+          <Link href="/games/match-the-sign" className="font-bold text-owl-purple-dark underline">Match the Sign</Link>.
         </p>
       </header>
 
@@ -116,7 +134,7 @@ export default function SignWorksheetsHub() {
           The big handshape, &quot;A is for Apple&quot; with its picture, how to make the sign, and rows to trace the letter
           and the word.
         </p>
-        <ul className={grid}>{letters.map((w) => <Card key={w.slug} w={w} />)}</ul>
+        <MoreGrid id="more-letters" items={letters} className={grid} />
       </section>
 
       <section aria-labelledby="coloring-heading" className="mt-12">
@@ -125,7 +143,7 @@ export default function SignWorksheetsHub() {
           The handshapes are black line art, so each one is a coloring page: the hand, hollow letters to fill in and the
           word&apos;s picture.
         </p>
-        <ul className={grid}>{coloring.map((w) => <Card key={w.slug} w={w} />)}</ul>
+        <MoreGrid id="more-coloring" items={coloring} className={grid} />
       </section>
 
       <section aria-labelledby="matching-heading" className="mt-12">
@@ -134,7 +152,7 @@ export default function SignWorksheetsHub() {
           Five handshapes and five letters per page: draw a line from each hand to its letter. The last page mixes Z
           with the fist letters (M, N, S, T) that are easiest to confuse.
         </p>
-        <ul className={grid}>{matching.map((w) => <Card key={w.slug} w={w} />)}</ul>
+        <MoreGrid id="more-matching" items={matching} className={grid} />
       </section>
 
       <GuideBlocks blocks={CATEGORY_GUIDES_EN["sign-language"]} className="mt-14 max-w-3xl space-y-6 leading-relaxed print:hidden" />
