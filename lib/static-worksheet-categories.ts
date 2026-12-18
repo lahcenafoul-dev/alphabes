@@ -46,6 +46,12 @@ export const staticWorksheetCategories: StaticWorksheetCategory[] = [
     name: "CVC Words",
     description: "Simple consonant-vowel-consonant word practice pages.",
   },
+  {
+    // English only (ASL); its hub has its own view (components/sign-language/SignWorksheetsHub.tsx).
+    slug: "sign-language",
+    name: "Sign Language (ASL)",
+    description: "Free ASL alphabet worksheets: a fingerspelling chart, a sheet and a coloring page for every letter, and matching pages. No sound needed.",
+  },
 ];
 
 export function getStaticWorksheetCategory(slug: string): StaticWorksheetCategory | null {

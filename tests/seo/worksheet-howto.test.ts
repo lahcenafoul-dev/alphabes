@@ -21,7 +21,8 @@ describe("English worksheet pages", () => {
 
   it("have a preview and a thumbnail for every PDF (npm run previews:en)", () => {
     const pdfs = [...Object.values(STATIC_PDF_OVERRIDES), ...staticWorksheets.map((w) => w.pdfPath)];
-    expect(pdfs).toHaveLength(242);
+    // 242 + the 59 ASL sheets (lib/sign-language.ts).
+    expect(pdfs).toHaveLength(301);
     for (const pdf of pdfs) {
       expect(existsSync(join("public", pdf)), pdf).toBe(true);
       expect(existsSync(join("public", pdfPreview(pdf))), pdfPreview(pdf)).toBe(true);

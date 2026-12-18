@@ -16,6 +16,7 @@ import WordIllustration from "@/components/WordIllustration";
 import PdfDownloadButton from "@/components/worksheets/PdfDownloadButton";
 import PrintButton from "@/components/worksheets/PrintButton";
 import StaticWorksheetButtons from "@/components/worksheets/StaticWorksheetButtons";
+import SignWorksheetsHub, { SIGN_WORKSHEETS_DESCRIPTION, SIGN_WORKSHEETS_TITLE } from "@/components/sign-language/SignWorksheetsHub";
 import { getStaticPdfOverride } from "@/lib/static-pdf-overrides";
 import { THUMB_WIDTH, pdfPreview, previewThumb } from "@/lib/preview-thumb";
 import { letterHowTo, staticHowTo } from "@/lib/worksheet-howto";
@@ -74,6 +75,16 @@ export function categoryMetadataEn(slug: string): Metadata {
     };
   }
 
+  // The ASL hub (English only) has its own title and view.
+  if (slug === "sign-language") {
+    return {
+      title: SIGN_WORKSHEETS_TITLE,
+      description: SIGN_WORKSHEETS_DESCRIPTION,
+      alternates: { canonical: `${BASE_URL}/worksheets/sign-language` },
+      openGraph: { title: SIGN_WORKSHEETS_TITLE, description: SIGN_WORKSHEETS_DESCRIPTION, url: `${BASE_URL}/worksheets/sign-language` },
+    };
+  }
+
   const staticCategory = getStaticWorksheetCategory(slug);
   if (staticCategory) {
     return {
@@ -112,6 +123,7 @@ export default function CategoryEn({ slug }: { slug: string }) {
   const worksheet = getWorksheetBySlug(slug);
   if (worksheet) return <WorksheetDetailView slug={slug} />;
 
+  if (slug === "sign-language") return <SignWorksheetsHub />;
   const staticCategory = getStaticWorksheetCategory(slug);
   if (staticCategory) return <StaticCategoryView category={staticCategory} />;
 

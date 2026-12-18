@@ -85,3 +85,25 @@ export const SIGN_CREDITS = {
   source: "https://commons.wikimedia.org/wiki/File:Sign_language_A.svg",
   original: "http://www.wpclipart.com/sign_language/American_ABCs/index.html",
 } as const;
+
+// ------------------------------------------------------------------ worksheets
+// The printable ASL sheets (Phase 2): /worksheets/sign-language and one page
+// per sheet, PDFs in public/worksheets-pdf/sign-language/ made by
+// `npm run worksheets:asl` (scripts/worksheets-en/asl.ts).
+
+/** Five letters per matching sheet. Z, the 26th, goes on a last "challenge" sheet with the fist letters children mix up most. */
+export const ASL_MATCHING_GROUPS: { slug: string; label: string; letters: string[] }[] = [
+  { slug: "a-e", label: "A–E", letters: ["a", "b", "c", "d", "e"] },
+  { slug: "f-j", label: "F–J", letters: ["f", "g", "h", "i", "j"] },
+  { slug: "k-o", label: "K–O", letters: ["k", "l", "m", "n", "o"] },
+  { slug: "p-t", label: "P–T", letters: ["p", "q", "r", "s", "t"] },
+  { slug: "u-y", label: "U–Y", letters: ["u", "v", "w", "x", "y"] },
+  { slug: "z-challenge", label: "Z + Challenge", letters: ["z", "m", "n", "s", "t"] },
+];
+
+export const ASL_PDF_DIR = "/worksheets-pdf/sign-language";
+
+export const aslChartSlug = "asl-alphabet-chart";
+export const aslLetterSlug = (l: string) => `asl-letter-${l}`;
+export const aslColoringSlug = (l: string) => `asl-letter-${l}-coloring`;
+export const aslMatchingSlug = (group: string) => `asl-matching-${group}`;

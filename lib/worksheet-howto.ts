@@ -51,6 +51,19 @@ export function letterHowTo(letter: string): string | null {
 
 /** For the number, shape, color, sight word and CVC word worksheets, by slug. */
 export function staticHowTo(slug: string): string | null {
+  // ASL sheets (English only, lib/sign-language.ts): nothing asks the child to speak.
+  if (slug === "asl-alphabet-chart")
+    return "Hang the chart where your child can see it every day. Point to a letter and make its handshape together, then let your child pick one and show you. Start with the letters of their name. J and Z move: the arrow shows the path the hand draws.";
+  let a = slug.match(/^asl-letter-([a-z])(-coloring)?$/);
+  if (a) {
+    const U = a[1].toUpperCase();
+    return a[2]
+      ? `Make the sign for ${U} together before your child starts coloring, then once more when the page is done. Any colors are fine. Hollow letters are a gentle fine-motor exercise: coloring inside the lines builds the hand control that writing needs.`
+      : `Look at the handshape for ${U} and make it together, side by side, so your child can copy your hand. Then trace the letters and the word with a finger first, then a pencil. Finish by making the sign once more and coloring a star.`;
+  }
+  a = slug.match(/^asl-matching-/);
+  if (a)
+    return "Make each handshape together before drawing any line. Then your child joins each hand to its letter. If a line lands on the wrong letter, make both signs side by side and look at what is different: which fingers are up, where the thumb goes.";
   let m = slug.match(/^letter-([a-z])-cursive$/);
   if (m) return letterHowTo(m[1]);
   m = slug.match(/^number-(\d)-(tracing|cursive)$/);

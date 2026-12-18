@@ -154,7 +154,8 @@ describe("hub and topic pages carry their own teaching text", () => {
       ...WORKSHEET_TYPES.map((t) => t.categorySlug),
       ...staticWorksheetCategories.map((c) => c.slug).filter((s) => s !== "letter-cursive"),
     ].filter((s) => !DUPLICATE_TYPE_HUBS.has(s));
-    expect(hubs.length).toBe(16);
+    // 17 with the ASL hub (sign-language, English only).
+    expect(hubs.length).toBe(17);
     for (const h of hubs) expect(guideWords(CATEGORY_GUIDES_EN[h]), h).toBeGreaterThanOrEqual(200);
   });
 

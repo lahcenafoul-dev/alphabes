@@ -57,10 +57,12 @@ export default async function WorksheetCategoryPage(props: Props) {
   const locale = initLocale(param);
   if (isSheetSlug(locale, category)) return <SheetPage locale={locale} slug={category} />;
   const Page = byLocale(locale, { en: CategoryEn, fr: CategoryFr, es: CategoryEs, pt: CategoryPt });
+  // No ads on the ASL section (English only, lib/sign-language.ts) for now.
+  const noAds = locale === "en" && (category === "sign-language" || category.startsWith("asl-"));
   return (
     <>
       <Page slug={category} />
-      <AdUnit slot={AD_SLOTS.learning} />
+      {!noAds && <AdUnit slot={AD_SLOTS.learning} />}
     </>
   );
 }

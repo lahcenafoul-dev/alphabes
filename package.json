@@ -18,6 +18,7 @@
     "fichas:es": "tsx scripts/fichas-es/generate.ts",
     "atividades:pt": "tsx scripts/atividades-pt/generate.ts",
     "worksheets:en": "tsx scripts/worksheets-en/generate.ts",
+    "worksheets:asl": "tsx scripts/worksheets-en/asl.ts",
     "numbers:en": "tsx scripts/numbers/generate.ts",
     "stories:prompts": "tsx scripts/stories/prompts.ts",
     "stories:images": "tsx scripts/stories/images.ts",

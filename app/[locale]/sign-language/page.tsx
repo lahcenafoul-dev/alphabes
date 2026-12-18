@@ -15,7 +15,9 @@ import { withSocialMetadata } from "@/lib/social-metadata";
 const BASE_URL = "https://alphabes.com";
 const URL = `${BASE_URL}/sign-language`;
 
-const title = "ASL Alphabet for Kids – Free Fingerspelling Chart, Games & Worksheets | AlphaBes";
+const title = "ASL Alphabet for Kids: Free Fingerspelling Chart | AlphaBes";
+// Social cards have room for the longer title.
+const ogTitle = "ASL Alphabet for Kids – Free Fingerspelling Chart, Games & Worksheets | AlphaBes";
 const description =
   "Free ASL alphabet chart for kids: learn fingerspelling A–Z with each handshape, its letter and a picture word. No sound needed.";
 
@@ -26,7 +28,7 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
     description,
     alternates: alternatesFor("en", "/sign-language"),
     openGraph: {
-      title,
+      title: ogTitle,
       description,
       url: URL,
     },
@@ -120,6 +122,20 @@ export default async function SignLanguagePage({ params }: { params: LocaleParam
         <section aria-labelledby="chart-heading" className="mt-10">
           <h2 id="chart-heading" className="text-2xl font-extrabold">The ASL fingerspelling chart</h2>
           <SignCardGrid />
+        </section>
+
+        <section aria-labelledby="more-heading" className="mt-12 rounded-block bg-owl-lilac/60 p-6">
+          <h2 id="more-heading" className="text-2xl font-extrabold">Print and practice</h2>
+          <p className="mt-2 max-w-2xl">
+            Free ASL worksheets: the whole chart on one page, a tracing sheet and a coloring page for every letter, and
+            matching pages where your child draws a line from each hand to its letter.
+          </p>
+          <Link
+            href="/worksheets/sign-language"
+            className="mt-4 inline-block rounded-block bg-owl-purple px-5 py-3 font-display font-bold text-white shadow-block hover:shadow-blockHover"
+          >
+            See the ASL worksheets
+          </Link>
         </section>
 
         <section aria-labelledby="parents-heading" className="mt-14 max-w-3xl leading-relaxed">

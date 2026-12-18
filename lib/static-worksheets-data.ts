@@ -4,6 +4,15 @@
 // client-side generation fallback for these (unlike lib/worksheets-data.ts),
 // since a real file already exists for every one of them.
 import { getAllLetterSlugs, getLetterContent } from "./letters-data";
+import {
+  ASL_MATCHING_GROUPS,
+  ASL_PDF_DIR,
+  SIGN_LETTERS,
+  aslChartSlug,
+  aslColoringSlug,
+  aslLetterSlug,
+  aslMatchingSlug,
+} from "./sign-language";
 
 export type StaticWorksheetRecord = {
   slug: string;
@@ -159,6 +168,71 @@ function buildCvcWordWorksheets(): StaticWorksheetRecord[] {
   });
 }
 
+// The ASL sheets (English only, /worksheets/sign-language): the chart, one
+// letter sheet and one "Color the sign" sheet per letter, and matching sheets
+// of five letters. PDFs from `npm run worksheets:asl`.
+function buildSignLanguageWorksheets(): StaticWorksheetRecord[] {
+  const base = {
+    categorySlug: "sign-language",
+    ageLevelLabel: "Ages 3–8",
+    difficulty: "beginner" as const,
+  };
+  const pdf = (slug: string) => `${ASL_PDF_DIR}/${slug}.pdf`;
+  const chart: StaticWorksheetRecord = {
+    ...base,
+    slug: aslChartSlug,
+    title: "ASL Alphabet Chart",
+    description: "A one-page ASL fingerspelling chart with the handshape and the letter for A to Z, to print and keep on the fridge or the classroom wall.",
+    seoTitle: "ASL Alphabet Chart for Kids | Free Printable PDF",
+    pdfPath: pdf(aslChartSlug),
+    previewLabel: "Chart",
+    skills: ["ASL fingerspelling", "Letter recognition"],
+  };
+  const letters = SIGN_LETTERS.map((l): StaticWorksheetRecord => {
+    const title = `ASL Letter ${l.upper} Worksheet`;
+    return {
+      ...base,
+      slug: aslLetterSlug(l.slug),
+      title,
+      description: `The ASL handshape for ${l.upper}, "${l.upper} is for ${l.word}" with a picture, and rows to trace ${l.upper}, ${l.slug} and the word. No sound needed.`,
+      seoTitle: `${title} | Free Printable PDF`,
+      pdfPath: pdf(aslLetterSlug(l.slug)),
+      previewLabel: `Letter ${l.upper}`,
+      skills: ["ASL fingerspelling", "Letter tracing"],
+    };
+  });
+  const coloring = SIGN_LETTERS.map((l): StaticWorksheetRecord => {
+    const title = `Color the Sign: ASL Letter ${l.upper}`;
+    return {
+      ...base,
+      slug: aslColoringSlug(l.slug),
+      title,
+      description: `A coloring page with the big ASL handshape for ${l.upper}, hollow letters ${l.upper}${l.slug} to color and a picture of a ${l.word.toLowerCase()}.`,
+      seoTitle: `${title} | Free Printable PDF`,
+      pdfPath: pdf(aslColoringSlug(l.slug)),
+      previewLabel: `Color ${l.upper}`,
+      skills: ["ASL fingerspelling", "Fine motor skills"],
+    };
+  });
+  const matching = ASL_MATCHING_GROUPS.map((g): StaticWorksheetRecord => {
+    const title = `ASL Matching Worksheet: ${g.label}`;
+    return {
+      ...base,
+      slug: aslMatchingSlug(g.slug),
+      title,
+      description:
+        g.slug === "z-challenge"
+          ? "Draw a line from each ASL handshape to its letter: Z, plus M, N, S and T, the fist letters children mix up most."
+          : `Draw a line from each ASL handshape to its letter, for the letters ${g.label}. Five big pictures, no reading or sound needed.`,
+      seoTitle: `${title} | Free Printable PDF`,
+      pdfPath: pdf(aslMatchingSlug(g.slug)),
+      previewLabel: `Match ${g.label}`,
+      skills: ["ASL fingerspelling", "Visual matching"],
+    };
+  });
+  return [chart, ...letters, ...coloring, ...matching];
+}
+
 export const staticWorksheets: StaticWorksheetRecord[] = [
   ...buildCursiveWorksheets(),
   ...buildNumberWorksheets(),
@@ -167,6 +241,7 @@ export const staticWorksheets: StaticWorksheetRecord[] = [
   ...buildColorWorksheets(),
   ...buildSightWordWorksheets(),
   ...buildCvcWordWorksheets(),
+  ...buildSignLanguageWorksheets(),
 ];
 
 export function getStaticWorksheetBySlug(slug: string): StaticWorksheetRecord | null {

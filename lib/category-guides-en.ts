@@ -489,4 +489,35 @@ export const CATEGORY_GUIDES_EN: Record<string, Block[]> = {
       paragraphs: [["Practice the same skill with the ", { href: "/phonics/cvc-words", text: "CVC words lesson" }, " and ", { href: "/phonics/blending", text: "blending" }, ", then change one letter at a time with ", { href: "/phonics/word-families", text: "word families" }, " (cat, hat, mat)."]],
     },
   ],
+  // English only (ASL, lib/sign-language.ts). Nothing here asks a child to speak.
+  "sign-language": [
+    {
+      id: "what",
+      heading: "What the ASL worksheets practice",
+      paragraphs: [
+        ["Fingerspelling is spelling with one hand, a handshape for each letter of the alphabet. For a young child, each handshape is one more way to meet a letter, next to its printed shape and a picture, and none of it depends on hearing or speaking. That makes these sheets a good fit for Deaf & Hard of Hearing children, non-speaking children, and any child who learns best by looking and doing."],
+        ["Most children enjoy copying handshapes from about 3, and small hands get steadier between 4 and 6. Go at your child's pace: a shape that isn't perfect yet is fine."],
+      ],
+    },
+    {
+      id: "routine",
+      heading: "How to use them",
+      list: [
+        [{ strong: "Start with the chart." }, " Keep it where your child can see it, and point to letters as they come up: on a cereal box, in a name, on a sign."],
+        [{ strong: "One letter sheet a day is plenty." }, " Make the sign together first, side by side, then trace the letter and the word. The last row asks your child to make the sign and color a star."],
+        [{ strong: "Color the sign" }, " on a calm day or as a reward. While they color, ask your child to show you the handshape now and then."],
+        [{ strong: "Matching pages come last" }, ", once five letters feel familiar. If a line goes to the wrong letter, make both signs and look at what is different: which fingers are up, where the thumb goes."],
+      ],
+    },
+    {
+      id: "mistakes",
+      heading: "Common mix-ups",
+      paragraphs: [["The fist letters A, S, M, N and T look alike: the difference is where the thumb goes. U and V differ only by the gap between two fingers, and K and P are the same shape pointing up or down. Show the two letters side by side rather than correcting from memory. Children who sign with their left hand see the pictures mirrored, and that's correct."]],
+    },
+    {
+      id: "next",
+      heading: "What comes next",
+      paragraphs: [["See every handshape up close on the ", { href: "/sign-language", text: "ASL alphabet A–Z" }, " page, then spell your child's name together once a day. To learn ASL as a language, look for Deaf ASL teachers and family sign classes near you: these sheets are practice for letters, not a whole course."]],
+    },
+  ],
 };
