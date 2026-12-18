@@ -79,6 +79,7 @@ export async function sitemapEntries(): Promise<MetadataRoute.Sitemap> {
     "/games",
     "/stories",
     "/flashcards",
+    "/sign-language",
     "/activities",
     "/pricing",
     "/blog",

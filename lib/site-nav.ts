@@ -51,6 +51,8 @@ export function alphabetLinks(locale: Locale, t: Translate): NavLink[] {
     { href: sheetPath(locale, LETTER_TRACING[locale]), label: t("letterTracing") },
     { href: path("/games"), label: t("alphabetGames") },
     { href: path("/flashcards"), label: t("flashcards") },
+    // The ASL section is English only (lib/sign-language.ts), so it has no translated label.
+    ...(locale === "en" ? [{ href: "/sign-language", label: "Sign Language (ASL)" }] : []),
   ];
 }
 

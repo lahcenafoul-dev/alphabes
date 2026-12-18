@@ -188,3 +188,23 @@ body:has([data-owl-home]) [data-site-footer] {
   [data-in-view="false"] .owl-grow { width: 0; }
   [data-in-view="true"] .owl-grow { animation: owl-grow 2.4s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.3s; }
 }
+
+/* ASL moving letters J and Z (components/sign-language/SignCardGrid.tsx):
+   the picture already has the motion arrow; the hand gently traces the
+   letter's path. Still when reduced motion is asked for. */
+.asl-trace-j { animation: asl-trace-j 2.6s ease-in-out infinite; }
+.asl-trace-z { animation: asl-trace-z 2.6s ease-in-out infinite; }
+@keyframes asl-trace-j {
+  0%, 15%, 100% { transform: translate(0, 0) rotate(0); }
+  45% { transform: translate(0, 6%) rotate(0); }
+  70% { transform: translate(-5%, 4%) rotate(-12deg); }
+}
+@keyframes asl-trace-z {
+  0%, 10%, 100% { transform: translate(0, 0); }
+  30% { transform: translate(6%, 0); }
+  55% { transform: translate(-2%, 6%); }
+  80% { transform: translate(6%, 6%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .asl-trace-j, .asl-trace-z { animation: none; }
+}

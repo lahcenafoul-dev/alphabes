@@ -14,6 +14,9 @@ const columns = [
       { href: "/worksheets", label: "worksheets" },
       { href: "/games", label: "games" },
       { href: "/flashcards", label: "flashcards" },
+      // English only: isAvailable drops it from the other languages, and it
+      // has no Footer message (fixed text, see lib/sign-language.ts).
+      { href: "/sign-language", label: "signLanguage", text: "Sign Language (ASL)" },
       { href: "/activities", label: "activities" },
       { href: "/preschool", label: "preschool" },
       { href: "/kindergarten", label: "kindergarten" },
@@ -73,7 +76,7 @@ export default async function Footer({ locale }: { locale: Locale }) {
                       rel={link.href === "/dashboard" ? "nofollow" : undefined}
                       className="text-paper/80 hover:text-paper text-sm"
                     >
-                      {t(link.label)}
+                      {"text" in link ? link.text : t(link.label)}
                     </Link>
                   </li>
                 ))}
