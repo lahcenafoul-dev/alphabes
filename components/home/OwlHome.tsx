@@ -8,6 +8,7 @@ import { homeQuizRounds } from "@/lib/home-quiz";
 import { siteNav } from "@/lib/site-nav";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
 import MobileMenu from "@/components/MobileMenu";
+import NoSoundToggle from "@/components/NoSoundToggle";
 import LanguageLinks from "./LanguageLinks";
 import { OwlMark } from "./Owl";
 import OwlQuiz, { type QuizCopy } from "./OwlQuiz";
@@ -138,6 +139,7 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
                 </li>
               </ul>
             </nav>
+            {locale === "en" && <NoSoundToggle variant="owl" />}
             <LanguageSwitcher variant="owl" />
             <MobileMenu
               items={nav

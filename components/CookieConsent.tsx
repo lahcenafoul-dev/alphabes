@@ -11,7 +11,7 @@
 // localStorage only after mount (never during the server render) so there
 // is nothing for the client to hydration-mismatch against -- the same
 // pattern used for the games' random starting state earlier this session.
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Script from "next/script";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
@@ -60,6 +60,24 @@ export default function CookieConsent() {
   const loadAnalytics = google?.applies ? google.analytics === true : google !== null && consent === "accepted";
   const showBanner = mounted && google !== null && !google.applies && consent === null;
 
+  // While the banner shows, the page gets the same space at the bottom
+  // (--cookie-banner-h, app/globals.css), so the banner never hides the last
+  // buttons, such as a game's answers on a phone.
+  const bannerRef = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const el = bannerRef.current;
+    if (!showBanner || !el) return;
+    const root = document.documentElement;
+    const update = () => root.style.setProperty("--cookie-banner-h", `${el.offsetHeight}px`);
+    update();
+    const observer = typeof ResizeObserver === "undefined" ? null : new ResizeObserver(update);
+    observer?.observe(el);
+    return () => {
+      observer?.disconnect();
+      root.style.removeProperty("--cookie-banner-h");
+    };
+  }, [showBanner]);
+
   return (
     <>
       {loadAnalytics && (
@@ -78,6 +96,7 @@ export default function CookieConsent() {
 
       {showBanner && (
         <div
+          ref={bannerRef}
           role="region"
           aria-label={t("region")}
           className="fixed inset-x-0 bottom-0 z-50 bg-chalkboard text-paper print:hidden"

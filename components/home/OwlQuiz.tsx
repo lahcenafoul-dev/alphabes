@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { Locale } from "@/i18n/routing";
 import type { QuizRound } from "@/lib/home-quiz";
 import { speakIn, warmUpVoices } from "@/lib/speech";
+import { flashLook, useNoSound } from "@/lib/no-sound";
 import Owl, { type OwlMood } from "./Owl";
 
 /** The quiz's words in one language; {n}, {total}, {letter} and {word} are filled in. */
@@ -36,7 +37,17 @@ const CONFETTI = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((ro
 
 // Six rounds of "which picture starts with this letter?" with the owl
 // reacting. A star only for a right answer on the first try.
-export default function OwlQuiz({ locale, rounds, copy }: { locale: Locale; rounds: QuizRound[]; copy: QuizCopy }) {
+// "No sound needed" mode (English home page only): the letter glows instead of
+// being said, and the words never ask the child to listen.
+const NO_SOUND_COPY: Partial<QuizCopy> = {
+  hearLetter: "The letter {letter}",
+  hint: "Look at the letter, then pick a picture that starts with it.",
+  wrong: "Almost! Look again and try another one.",
+};
+
+export default function OwlQuiz({ locale, rounds, copy: soundCopy }: { locale: Locale; rounds: QuizRound[]; copy: QuizCopy }) {
+  const [noSound] = useNoSound(locale);
+  const copy: QuizCopy = noSound ? { ...soundCopy, ...NO_SOUND_COPY } : soundCopy;
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -131,7 +142,7 @@ export default function OwlQuiz({ locale, rounds, copy }: { locale: Locale; roun
               <p className="m-0 font-display text-[22px] font-bold leading-[1.15] sm:text-[28px]">{copy.question}</p>
               <button
                 type="button"
-                onClick={() => say(current.spoken)}
+                onClick={(e) => (noSound ? flashLook([e.currentTarget]) : say(current.spoken))}
                 aria-label={fill(copy.hearLetter, { letter: current.letter })}
                 className="h-[76px] w-[76px] flex-none rounded-[24px] bg-owl-purple font-display text-[48px] font-extrabold leading-none text-white shadow-[0_6px_0_#4428C9] transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-[3px] sm:h-[92px] sm:w-[92px] sm:rounded-[28px] sm:text-[60px]"
               >

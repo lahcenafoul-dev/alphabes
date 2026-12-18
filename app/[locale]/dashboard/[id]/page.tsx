@@ -12,6 +12,7 @@ import { isAvailable, localizedPath } from "@/lib/i18n/routes";
 import { initLocale } from "@/lib/i18n/server";
 import ClientMessages from "@/components/ClientMessages";
 import ChildActions from "./child-actions";
+import NoSoundSwitch from "./no-sound-switch";
 import { withSocialMetadata } from "@/lib/social-metadata";
 import { InlineIcon, type UiIconName } from "@/components/UiIcon";
 
@@ -95,6 +96,9 @@ export default async function ChildDashboardPage(props: Props) {
             </NextLink>
           ))}
       </div>
+
+      {/* "No sound needed" mode is English only (lib/no-sound.ts). */}
+      {locale === "en" && <NoSoundSwitch childId={child.id} firstName={child.firstName} initial={child.noSound} />}
 
       {/* Progress overview */}
       <div className="mt-8 grid gap-4 sm:grid-cols-3">

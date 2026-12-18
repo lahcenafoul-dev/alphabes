@@ -1,7 +1,7 @@
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
-import MatchTheSignGame, { buildRounds } from "@/components/games/MatchTheSignGame";
+import MatchTheSignGame, { HARD_FROM, buildRounds, lookAlikes } from "@/components/games/MatchTheSignGame";
 import { getGame } from "@/lib/games-data";
 import { paramsExist } from "@/lib/i18n/known-params";
 import { isPremiumGame } from "@/lib/billing/premium";
@@ -20,6 +20,29 @@ describe("Match the Sign", () => {
         expect(r.choices.map((c) => c.slug)).toContain(r.answer.slug);
       }
     }
+  });
+
+  it("knows the look-alike handshapes", () => {
+    expect(lookAlikes("m")).toEqual(["n"]);
+    expect(lookAlikes("u").sort()).toEqual(["r", "v"]);
+    expect(lookAlikes("a").sort()).toEqual(["e", "s", "t"]);
+    expect(lookAlikes("h")).toEqual(["g"]);
+    expect(lookAlikes("b")).toEqual([]);
+  });
+
+  it("adds one look-alike from round 6 on, never in rounds 1-5 on purpose", () => {
+    let hardWithLookAlike = 0;
+    for (let n = 0; n < 200; n++) {
+      buildRounds().forEach((r, i) => {
+        const similar = lookAlikes(r.answer.slug);
+        const tricky = r.choices.filter((c) => similar.includes(c.slug)).length;
+        if (i + 1 >= HARD_FROM && similar.length) {
+          expect(tricky).toBeGreaterThanOrEqual(1);
+          hardWithLookAlike++;
+        }
+      });
+    }
+    expect(hardWithLookAlike).toBeGreaterThan(0);
   });
 
   it("is a free English game, with no French, Spanish or Portuguese page", () => {

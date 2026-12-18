@@ -14,6 +14,7 @@ import { Confetti, bigButton } from "@/components/number-games/GameFrame";
 import { SIGN_LETTERS, signImage, type SignLetter } from "@/lib/sign-language";
 import { pickDistractors, shuffle } from "@/lib/games/utils";
 import { loadGameChildren, saveGameScore, type GameChild } from "@/lib/games/child-progress";
+import { setNoSound } from "@/lib/no-sound";
 
 const SLUG = "match-the-sign";
 const ROUNDS = 10;
@@ -22,10 +23,32 @@ const CHOICES = 3;
 export type SignMode = "hand-to-letter" | "letter-to-hand";
 type Round = { answer: SignLetter; choices: SignLetter[] };
 
-/** Ten different letters, each with two other letters to choose from. */
+// Handshapes that are easy to mix up: M/N, U/V, K/P, A/S/T/E, R/U, G/H.
+const LOOK_ALIKE_GROUPS = ["mn", "uv", "kp", "aste", "ru", "gh"];
+/** The letters whose handshape looks like this one's ("u" → v and r). */
+export function lookAlikes(slug: string): string[] {
+  const found = LOOK_ALIKE_GROUPS.filter((g) => g.includes(slug)).flatMap((g) => g.split(""));
+  return [...new Set(found)].filter((s) => s !== slug);
+}
+/** Rounds from this one on (1-based) are harder: one choice looks like the answer. */
+export const HARD_FROM = 6;
+
+/**
+ * Ten different letters, each with two other letters to choose from. Rounds
+ * 1–5 get random ones; from round 6, one of the two looks like the answer
+ * (M/N, U/V…) when the letter has a look-alike.
+ */
 export function buildRounds(): Round[] {
   const order = shuffle(SIGN_LETTERS).slice(0, ROUNDS);
-  return order.map((answer) => ({ answer, choices: shuffle([answer, ...pickDistractors(SIGN_LETTERS, answer, CHOICES - 1)]) }));
+  return order.map((answer, i) => {
+    const similar = i + 1 >= HARD_FROM ? shuffle(lookAlikes(answer.slug))[0] : undefined;
+    const tricky = similar ? SIGN_LETTERS.find((l) => l.slug === similar) : undefined;
+    const others = SIGN_LETTERS.filter((l) => l !== tricky);
+    const distractors = tricky
+      ? [tricky, ...pickDistractors(others, answer, CHOICES - 2)]
+      : pickDistractors(SIGN_LETTERS, answer, CHOICES - 1);
+    return { answer, choices: shuffle([answer, ...distractors]) };
+  });
 }
 
 const STAR = "M12 2l2.6 6.6L21 9.3l-5 4.4 1.6 6.8L12 17l-5.6 3.5L8 13.7 3 9.3l6.4-.7z";
@@ -79,6 +102,10 @@ export default function MatchTheSignGame() {
       live = false;
     };
   }, []);
+  // A child whose profile says "No sound needed" turns the mode on (the game has no sound, the rest of the site follows).
+  useEffect(() => {
+    if (children.find((c) => c.id === childId)?.noSound) setNoSound(true);
+  }, [children, childId]);
   // Keyboard players land on "Next" once the round is solved.
   useEffect(() => {
     if (status === "right") nextRef.current?.focus();
@@ -175,8 +202,11 @@ export default function MatchTheSignGame() {
         )}
       </div>
 
-      <div className="relative mt-3 pt-[70px] sm:pt-[86px]">
-        <div className="absolute right-4 top-0 z-10 w-[110px] sm:right-10 sm:w-[140px]">
+      {/* Phones (< 640 px): no big owl during the rounds, so the question and all
+          three choices fit on one screen (375 × 667); a small owl shows with the
+          feedback instead, and the big one comes back on the end screen. */}
+      <div className={`relative mt-3 ${finished ? "pt-[70px]" : ""} sm:pt-[86px]`}>
+        <div className={`absolute right-4 top-0 z-10 w-[110px] sm:right-10 sm:block sm:w-[140px] ${finished ? "" : "hidden"}`}>
           <Owl key={`${mood}-${reaction}`} mood={finished ? "happy" : mood} />
         </div>
         <section
@@ -184,7 +214,7 @@ export default function MatchTheSignGame() {
           className="relative rounded-[28px] bg-white p-4 text-owl-ink shadow-[0_40px_80px_-30px_rgba(29,24,70,.35),0_0_0_1px_rgba(29,24,70,.06)] sm:rounded-[36px] sm:p-7"
         >
           {/* Progress: one star per round, gold when right on the first try */}
-          <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
+          <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 sm:mb-4">
             <span className="whitespace-nowrap text-sm font-extrabold text-owl-muted">
               {finished ? "All done!" : `Round ${roundNum} of ${ROUNDS}`}
             </span>
@@ -228,19 +258,19 @@ export default function MatchTheSignGame() {
             </div>
           ) : (
             <div key={`${mode}-${roundNum}`} className="owl-slide-in">
-              <p className="m-0 mb-3 font-display text-[22px] font-bold leading-[1.15] sm:text-[28px]">
+              <p className="m-0 mb-3 font-display text-[21px] font-bold leading-[1.15] sm:text-[28px]">
                 {handToLetter ? "Which letter is this sign?" : "Which hand shows this letter?"}
               </p>
 
               {/* The question: a big hand, or a big letter */}
-              <div className="mb-4 flex justify-center sm:mb-5">
+              <div className="mb-3 flex justify-center sm:mb-5">
                 {handToLetter ? (
-                  <div className="flex h-44 w-44 items-center justify-center rounded-[24px] bg-owl-cream p-2 sm:h-56 sm:w-56">
+                  <div className="flex h-40 w-40 items-center justify-center rounded-[24px] bg-owl-cream p-2 sm:h-56 sm:w-56">
                     <Hand letter={round.answer} alt="An ASL handshape. Which letter is it?" className="h-full w-full" moving />
                   </div>
                 ) : (
                   <div
-                    className="flex h-32 w-32 items-center justify-center rounded-[24px] bg-owl-purple font-display text-[88px] font-extrabold leading-none text-white shadow-[0_6px_0_#4428C9] sm:h-40 sm:w-40 sm:text-[110px]"
+                    className="flex h-20 w-20 items-center justify-center rounded-[20px] bg-owl-purple font-display text-[56px] font-extrabold leading-none text-white shadow-[0_5px_0_#4428C9] sm:h-40 sm:w-40 sm:rounded-[24px] sm:text-[110px] sm:shadow-[0_6px_0_#4428C9]"
                     aria-label={`The letter ${round.answer.upper}`}
                     role="img"
                   >
@@ -288,7 +318,12 @@ export default function MatchTheSignGame() {
                 })}
               </div>
 
-              <div className="mt-4 flex min-h-[72px] items-center justify-center text-center sm:mt-5" aria-live="polite">
+              <div className="mt-3 flex min-h-[72px] items-center justify-center gap-2 text-center sm:mt-5" aria-live="polite">
+                {status !== "idle" && (
+                  <div className="w-14 flex-none sm:hidden" aria-hidden="true">
+                    <Owl key={`${mood}-${reaction}`} mood={mood} />
+                  </div>
+                )}
                 {status === "right" && (
                   <div className="owl-pop flex flex-wrap items-center justify-center gap-3.5" data-testid="round-right">
                     <span className="font-display text-xl font-bold text-owl-green-dark sm:text-2xl">

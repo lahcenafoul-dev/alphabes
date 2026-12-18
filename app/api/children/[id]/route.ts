@@ -8,6 +8,8 @@ const updateSchema = z.object({
   firstName: z.string().min(1).max(50).optional(),
   ageBand: z.enum(["3-4", "5-6", "7-8"]).optional(),
   language: z.enum(["EN", "FR", "ES", "PT"]).optional(),
+  // "No sound needed" mode (lib/no-sound.ts), set on the English child page.
+  noSound: z.boolean().optional(),
 });
 
 async function getOwnedChild(childId: string, email: string) {

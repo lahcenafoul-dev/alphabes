@@ -44,6 +44,7 @@ export default function FlashcardsEn() {
         {alphabetData.map(({ letter, word }) => (
           <div
             key={letter}
+            data-look
             className="letter-block bg-crayon-yellow aspect-[3/4] flex-col gap-1 p-2 text-center"
           >
             <Link
@@ -60,6 +61,7 @@ export default function FlashcardsEn() {
             <SpeakButton
               text={`${letter.toUpperCase()}. ${word}.`}
               ariaLabel={`Listen to letter ${letter.toUpperCase()} and the word ${word}`}
+              lookLabel={`Look at letter ${letter.toUpperCase()} and the ${word}, and point to them`}
               className="mt-1 text-xs underline underline-offset-2"
             />
           </div>

@@ -81,6 +81,7 @@ model ChildProfile {
   ageBand     String   // e.g. "3-4", "5-6", "7-8"
   avatarKey   String?  // key into a fixed set of illustrated avatars, not a photo
   language    Locale   @default(EN) // language the child learns in
+  noSound     Boolean  @default(false) // "No sound needed" mode on the English site (lib/no-sound.ts)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 

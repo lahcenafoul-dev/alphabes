@@ -218,3 +218,28 @@ body:has([data-owl-home]) [data-site-footer] {
   .asl-more-toggle:not(:checked) ~ .asl-more-btn { display: flex; }
   .asl-more-toggle:focus-visible ~ .asl-more-btn { outline: 3px solid #5b3fd9; outline-offset: 2px; }
 }
+
+/* Space for the cookie banner while it shows (components/CookieConsent.tsx
+   sets the variable to the banner's height), so it never covers the end of
+   the page, such as a game's answers on a phone. */
+body { padding-bottom: var(--cookie-banner-h, 0px); }
+html { scroll-padding-bottom: var(--cookie-banner-h, 0px); }
+
+/* "No sound needed" mode (lib/no-sound.ts): the visual cue that stands in for
+   a sound. "Look & Point" makes the thing to look at glow; with reduced
+   motion it gets a still outline for the same time instead. */
+.look-flash {
+  outline: 4px solid #6A4CFF;
+  outline-offset: 4px;
+  border-radius: 18px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .look-flash { animation: look-flash 0.6s ease-in-out 3; }
+  @keyframes look-flash {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(106, 76, 255, 0); transform: scale(1); }
+    50% { box-shadow: 0 0 0 10px rgba(106, 76, 255, 0.3); transform: scale(1.06); }
+  }
+}
+/* Stories in that mode: the word being read is marked. */
+.story-word { border-radius: 8px; padding: 0 2px; transition: background-color 0.15s, color 0.15s; }
+.story-word-on { background: #FFE08A; color: #1D1846; }

@@ -4,17 +4,18 @@
 // saving, and the game plays the same. Same rules as the story reader
 // (app/[locale]/stories/[slug]/story-reader.tsx).
 
-export type GameChild = { id: string; firstName: string };
+/** `noSound`: the profile has "No sound needed" on (only set when true). */
+export type GameChild = { id: string; firstName: string; noSound?: true };
 
 /** The parent's children, those who learn in English first. Never throws. */
 export async function loadGameChildren(fetcher: typeof fetch = fetch): Promise<GameChild[]> {
   try {
     const res = await fetcher("/api/children", { credentials: "same-origin" });
     if (!res.ok) return [];
-    const data = (await res.json()) as { children?: (GameChild & { language?: string })[] };
+    const data = (await res.json()) as { children?: { id: string; firstName: string; language?: string; noSound?: boolean }[] };
     const all = data.children ?? [];
     const ordered = [...all.filter((c) => c.language === "EN"), ...all.filter((c) => c.language !== "EN")];
-    return ordered.map(({ id, firstName }) => ({ id, firstName }));
+    return ordered.map(({ id, firstName, noSound }) => ({ id, firstName, ...(noSound && { noSound: true as const }) }));
   } catch {
     return [];
   }

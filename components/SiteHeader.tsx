@@ -6,6 +6,7 @@ import { siteNav } from "@/lib/site-nav";
 import { OwlMark } from "./home/Owl";
 import LanguageSwitcher from "./LanguageSwitcher";
 import MobileMenu from "./MobileMenu";
+import NoSoundToggle from "./NoSoundToggle";
 
 // Site-wide header: logo, main sections (lib/site-nav.ts, shared with the home
 // page header), parent account link, language switch.
@@ -30,7 +31,8 @@ export default async function SiteHeader({ locale }: { locale: Locale }) {
         </Link>
 
         <nav aria-label={t("mainNav")} className="hidden lg:block">
-          <ul className="flex items-center gap-5 xl:gap-7 font-display font-bold">
+          {/* English has one more button (No sound needed), so its links sit a little closer from 1024 px. */}
+          <ul className={`flex items-center ${locale === "en" ? "gap-3.5 xl:gap-5" : "gap-5 xl:gap-7"} font-display font-bold`}>
             {items.map((item) =>
               item.children ? (
                 // Opens on hover and while any of its links has focus, so it
@@ -76,6 +78,8 @@ export default async function SiteHeader({ locale }: { locale: Locale }) {
           >
             {t("account")}
           </Link>
+          {/* "No sound needed" mode is English only (lib/no-sound.ts). */}
+          {locale === "en" && <NoSoundToggle />}
           <LanguageSwitcher />
           <MobileMenu
             items={items

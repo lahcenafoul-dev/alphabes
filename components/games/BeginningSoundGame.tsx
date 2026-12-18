@@ -4,6 +4,7 @@ import { useState } from "react";
 import { getAllLetterSlugs, getLetterContent } from "@/lib/letters-data";
 import { shuffle, pickDistractors } from "@/lib/games/utils";
 import { speak } from "@/lib/speech";
+import { useNoSound } from "@/lib/no-sound";
 import { InlineIcon } from "@/components/UiIcon";
 
 const LETTERS = getAllLetterSlugs();
@@ -25,9 +26,14 @@ export default function BeginningSoundGame() {
   const [score, setScore] = useState(0);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [finished, setFinished] = useState(false);
+  // The letter just tapped, so it can flash green or shake.
+  const [picked, setPicked] = useState<string | null>(null);
+  // "No sound needed" mode (lib/no-sound.ts): no Listen button; the word is on screen.
+  const [noSound] = useNoSound("en");
 
   function handlePick(letter: string) {
     if (feedback) return;
+    setPicked(letter);
     if (letter === round.correctLetter) {
       setScore((s) => s + 1);
       setFeedback("correct");
@@ -39,10 +45,14 @@ export default function BeginningSoundGame() {
           setRound(buildRound());
         }
         setFeedback(null);
+        setPicked(null);
       }, 600);
     } else {
       setFeedback("wrong");
-      setTimeout(() => setFeedback(null), 500);
+      setTimeout(() => {
+        setFeedback(null);
+        setPicked(null);
+      }, 500);
     }
   }
 
@@ -80,14 +90,14 @@ export default function BeginningSoundGame() {
 
       <div className="mt-4 text-center">
         <p className="text-3xl font-display font-bold">{round.word}</p>
-        <button
+        {!noSound && <button
           type="button"
           onClick={() => speak(round.word, 0.8)}
           className="mt-3 rounded-block bg-crayon-blue text-white px-5 py-2.5 font-bold"
         >
           <InlineIcon name="listen" />
           Listen
-        </button>
+        </button>}
       </div>
 
       <p className="mt-4 text-center text-chalkboard/70">Which letter does this word start with?</p>
@@ -118,7 +128,9 @@ export default function BeginningSoundGame() {
             type="button"
             onClick={() => handlePick(letter)}
             aria-label={`Letter ${letter.toUpperCase()}`}
-            className="letter-block bg-wood aspect-square text-2xl w-full"
+            className={`letter-block bg-wood aspect-square text-2xl w-full ${
+              picked === letter && feedback === "correct" ? "owl-win ring-4 ring-crayon-green" : picked === letter && feedback === "wrong" ? "owl-shake ring-4 ring-crayon-red" : ""
+            }`}
           >
             {letter.toUpperCase()}
           </button>

@@ -2,6 +2,8 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { getAllLetterSlugs, getLetterContent } from "@/lib/letters-data";
 import SpeakButton from "@/components/SpeakButton";
+import NoSoundSwap from "@/components/NoSoundSwap";
+import { signImage } from "@/lib/sign-language";
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
 import { getWorksheetsByLetter } from "@/lib/worksheets-data";
@@ -88,7 +90,7 @@ export default function LetterEn({ letter }: { letter: string }) {
       </nav>
 
       <header className="mt-6 flex items-center gap-6">
-        <div className="letter-block bg-crayon-blue w-24 h-24 text-5xl shrink-0">
+        <div data-look="letter" className="letter-block bg-crayon-blue w-24 h-24 text-5xl shrink-0">
           {content.uppercase}
         </div>
         <div>
@@ -107,17 +109,36 @@ export default function LetterEn({ letter }: { letter: string }) {
         {content.uppercase} is {VOWELS.includes(content.slug) ? "a vowel" : "a consonant"}. Children
         learn three things about it: its name, the sound it makes ({content.ipa}), and how to write
         it in uppercase and lowercase.
-        {content.exampleWords.length > 0 &&
-          ` You can hear its sound at the start of ${content.exampleWords
-            .slice(0, 2)
-            .map((w) => w.word.toLowerCase())
-            .join(" and ")}.`}
+        {content.exampleWords.length > 0 && (
+          <NoSoundSwap
+            sound={` You can hear its sound at the start of ${content.exampleWords
+              .slice(0, 2)
+              .map((w) => w.word.toLowerCase())
+              .join(" and ")}.`}
+            noSound={` You can see it at the start of ${content.exampleWords
+              .slice(0, 2)
+              .map((w) => w.word.toLowerCase())
+              .join(" and ")}.`}
+          />
+        )}
       </p>
 
       <SpeakButton
         text={content.uppercase}
         className="mt-6 inline-flex items-center gap-2 rounded-block bg-crayon-blue text-paper px-5 py-2.5 font-display font-bold shadow-block hover:shadow-blockHover transition"
         ariaLabel={`Listen and repeat the letter ${content.uppercase}`}
+        lookLabel={`Look at the letter ${content.uppercase} and point to it`}
+        look='[data-look="letter"]'
+        lookExtra={
+          <div className="mt-4 flex max-w-md items-center gap-4 rounded-block bg-owl-lilac p-3">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={signImage(content.slug)} alt={`The ASL handshape for the letter ${content.uppercase}`} width={96} height={96} className="h-24 w-24 flex-none rounded-block bg-white object-contain p-1" />
+            <p className="text-sm text-chalkboard/80">
+              Point to {content.uppercase} and to the pictures below. This is {content.uppercase} in ASL fingerspelling: can you make it with your hand?{" "}
+              <Link href="/sign-language" className="font-bold text-crayon-blue underline">ASL alphabet</Link>
+            </p>
+          </div>
+        }
       />
 
       {content.exampleWords.length > 0 && (
@@ -129,6 +150,7 @@ export default function LetterEn({ letter }: { letter: string }) {
             {content.exampleWords.map((w) => (
               <li
                 key={w.word}
+                data-look="letter"
                 className="flex flex-col items-center rounded-block border border-chalkboard/10 bg-white p-3 text-center shadow-[0_2px_12px_rgba(31,42,68,0.08)] sm:p-4"
               >
                 <WordIllustration word={w.word} title={w.imageAlt} className="block h-auto w-full max-w-[9rem]" />
@@ -158,7 +180,12 @@ export default function LetterEn({ letter }: { letter: string }) {
           />
           <ActivityCard
             title="Beginning Sound"
-            description={`Listen and pick the pictures that start with ${content.phonicsSound}.`}
+            description={
+              <NoSoundSwap
+                sound={`Listen and pick the pictures that start with ${content.phonicsSound}.`}
+                noSound={`Look at the word and pick the letter it starts with.`}
+              />
+            }
             href="/games/beginning-sound"
           />
           <ActivityCard
@@ -268,8 +295,23 @@ function TeachLetter({ slug, upper, lower }: { slug: string; upper: string; lowe
       </h2>
       <ol className="mt-4 space-y-5 text-chalkboard/80">
         <li>
-          <h3 className="font-display font-bold text-chalkboard">1. Say the sound together</h3>
-          <p className="mt-1">{teach.say}</p>
+          <NoSoundSwap
+            sound={
+              <>
+                <h3 className="font-display font-bold text-chalkboard">1. Say the sound together</h3>
+                <p className="mt-1">{teach.say}</p>
+              </>
+            }
+            noSound={
+              <>
+                <h3 className="font-display font-bold text-chalkboard">1. Look at the letter together</h3>
+                <p className="mt-1">
+                  Point to {upper} and to the pictures that start with it, and show its ASL handshape for your child
+                  to copy. Nothing needs to be said out loud.
+                </p>
+              </>
+            }
+          />
           {sound && (
             <p className="mt-2">
               Words that start with this sound: {sound.words.join(", ")}.
@@ -287,8 +329,11 @@ function TeachLetter({ slug, upper, lower }: { slug: string; upper: string; lowe
             <strong>Lowercase {lower}:</strong> {write.lower}
           </p>
           <p className="mt-2">
-            Write it big first, in the air, in sand or with a finger on the table, then on paper. Say
-            the steps out loud while your child copies them.
+            Write it big first, in the air, in sand or with a finger on the table, then on paper.{" "}
+            <NoSoundSwap
+              sound="Say the steps out loud while your child copies them."
+              noSound="Show each step slowly while your child copies them."
+            />
           </p>
         </li>
         <li>
@@ -312,7 +357,7 @@ function ActivityCard({
   href,
 }: {
   title: string;
-  description: string;
+  description: React.ReactNode;
   href?: string;
 }) {
   const content = (

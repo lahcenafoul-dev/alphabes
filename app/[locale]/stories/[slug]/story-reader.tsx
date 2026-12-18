@@ -3,6 +3,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import StoryPicture from "@/components/stories/StoryPicture";
 import StoryAudio, { type NarrationPart } from "@/components/StoryAudio";
+import ReadAlong from "@/components/stories/ReadAlong";
+import { setNoSound, useNoSound } from "@/lib/no-sound";
 import { storyAudioPath } from "@/lib/story-audio";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/i18n/routes";
@@ -83,7 +85,8 @@ type Story = {
   pages: Page[];
 };
 
-type Child = { id: string; firstName: string };
+/** `noSound`: the child's profile has "No sound needed" on (only sent when true). */
+type Child = { id: string; firstName: string; noSound?: true };
 
 type Props = {
   story: Story;
@@ -104,11 +107,11 @@ export async function loadReader(locale: Locale, fetcher: typeof fetch = fetch):
   try {
     const res = await fetcher("/api/children", { credentials: "same-origin" });
     if (!res.ok) return { loggedIn: false, children: [] };
-    const data = (await res.json()) as { children?: (Child & { language?: string })[] };
+    const data = (await res.json()) as { children?: { id: string; firstName: string; language?: string; noSound?: boolean }[] };
     const all = data.children ?? [];
     const lang = locale.toUpperCase();
     const ordered = [...all.filter((c) => c.language === lang), ...all.filter((c) => c.language !== lang)];
-    return { loggedIn: true, children: ordered.map(({ id, firstName }) => ({ id, firstName })) };
+    return { loggedIn: true, children: ordered.map(({ id, firstName, noSound }) => ({ id, firstName, ...(noSound && { noSound: true as const }) })) };
   } catch {
     return { loggedIn: false, children: [] };
   }
@@ -200,6 +203,7 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
   const [childProfiles, setChildProfiles] = useState<Child[]>([]);
   const [loggedIn, setLoggedIn] = useState(false);
   const [selectedChild, setSelectedChild] = useState("");
+  const [noSound] = useNoSound(locale);
 
   useEffect(() => {
     let live = true;
@@ -213,6 +217,12 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
       live = false;
     };
   }, [locale]);
+
+  // A child whose profile says "No sound needed" turns the mode on here
+  // (English stories only; it is never turned off for them).
+  useEffect(() => {
+    if (locale === "en" && childProfiles.find((c) => c.id === selectedChild)?.noSound) setNoSound(true);
+  }, [locale, childProfiles, selectedChild]);
 
   const page = story.pages[pageIndex];
   const isLast = pageIndex === story.pages.length - 1;
@@ -279,16 +289,24 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
           endLabel={t.endLabel}
         />
         <div className="p-6 text-center sm:p-8">
-          <p className="font-display text-2xl leading-snug sm:text-[28px]">{page.text}</p>
-          <div className="mt-4 flex justify-center">
-            <StoryAudio parts={narration(story, page, locale)} locale={locale} />
-          </div>
+          {noSound ? (
+            // "No sound needed" mode: the words are marked one by one, no audio.
+            <ReadAlong text={page.text} className="font-display text-2xl leading-snug sm:text-[28px]" />
+          ) : (
+            <>
+              <p className="font-display text-2xl leading-snug sm:text-[28px]">{page.text}</p>
+              <div className="mt-4 flex justify-center">
+                <StoryAudio parts={narration(story, page, locale)} locale={locale} />
+              </div>
+            </>
+          )}
         </div>
       </div>
 
       {isLast && questions.length > 0 && (
         <section className="mt-6 rounded-3xl bg-owl-mint p-6 sm:p-8">
-          <h2 className="font-display text-xl font-extrabold">{t.talk}</h2>
+          <h2 className="font-display text-xl font-extrabold">{noSound ? "Think about it" : t.talk}</h2>
+          {noSound && <p className="mt-1 text-chalkboard/70">Your child can answer by pointing, signing or drawing.</p>}
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg">
             {questions.map((q) => (
               <li key={q}>{q}</li>

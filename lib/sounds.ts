@@ -2,9 +2,13 @@
 // puzzle's chime when it's solved, and the number games' chime and balloon
 // pop. There is deliberately no "wrong" sound: a mistake only gets kind words.
 
+import { isNoSoundActive } from "@/lib/no-sound";
+
 type Note = { freq: number; at: number; length: number; gain: number; type?: OscillatorType; slideTo?: number };
 
 function play(notes: Note[]) {
+  // "No sound needed" mode: the games show a flash, a shake or stars instead.
+  if (isNoSoundActive()) return;
   try {
     const Ctx = window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
     const ctx = new Ctx();

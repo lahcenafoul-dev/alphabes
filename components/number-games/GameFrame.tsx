@@ -4,7 +4,8 @@
 // (components/home/OwlQuiz.tsx): the owl reacting above the card, the round
 // and a progress bar, the stars, and the end screen with confetti and
 // "Play again". No timer anywhere: children play at their own pace.
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { useNoSound } from "@/lib/no-sound";
 import Owl, { type OwlMood } from "@/components/home/Owl";
 
 const CONFETTI = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((rot, i) => ({
@@ -102,13 +103,18 @@ export function EndScreen({ title, score, total, onAgain }: { title: string; sco
   );
 }
 
-/** The round's question with a big "listen" button that reads it aloud. */
+/**
+ * The round's question with a big "listen" button that reads it aloud. In
+ * "No sound needed" mode (English pages, lib/no-sound.ts) there is no button:
+ * the question is on screen, and the game's answers flash and shake.
+ */
 export function Question({ text, onListen }: { text: string; onListen: () => void }) {
   const t = useTranslations("NumberGames");
+  const [noSound] = useNoSound(useLocale());
   return (
-    <div className="mb-4 flex items-center justify-between gap-3 sm:mb-5">
+    <div className="mb-4 flex min-h-[56px] items-center justify-between gap-3 sm:mb-5 sm:min-h-[64px]">
       <p className="m-0 font-display text-[22px] font-bold leading-[1.15] sm:text-[28px]">{text}</p>
-      <button
+      {!noSound && <button
         type="button"
         onClick={onListen}
         aria-label={t("listenAgain")}
@@ -119,7 +125,7 @@ export function Question({ text, onListen }: { text: string; onListen: () => voi
           <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
           <path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-      </button>
+      </button>}
     </div>
   );
 }

@@ -8,8 +8,9 @@ const FIND_THE_LETTER = "min-h-[540px] sm:min-h-[496px]";
 const MATCH_LETTER_PICTURE = "min-h-[440px] sm:min-h-[266px]";
 const CLAP_THE_SYLLABLES = "min-h-[480px] sm:min-h-[500px]";
 // Measured locally (not yet on production) at 360, 412, 640, 768 and 1280 px:
-// 671 px on phones, 792 px from 640 px up, signed out (no child picker).
-const MATCH_THE_SIGN = "min-h-[670px] sm:min-h-[790px]";
+// 572 px on phones (no big owl during the rounds there), 792 px from 640 px
+// up, signed out (no child picker).
+const MATCH_THE_SIGN = "min-h-[570px] sm:min-h-[790px]";
 
 const MIN_HEIGHT: Record<string, string> = {
   "find-the-letter": FIND_THE_LETTER,

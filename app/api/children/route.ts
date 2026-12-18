@@ -52,7 +52,7 @@ export async function GET() {
   }
   const user = await getPrisma().user.findUnique({
     where: { email: session.user.email },
-    select: { children: { select: { id: true, firstName: true, language: true }, orderBy: { createdAt: "asc" } } },
+    select: { children: { select: { id: true, firstName: true, language: true, noSound: true }, orderBy: { createdAt: "asc" } } },
   });
   return NextResponse.json({ children: user?.children ?? [] }, { headers: noStore });
 }

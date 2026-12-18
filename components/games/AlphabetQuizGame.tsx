@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { useNoSound } from "@/lib/no-sound";
 import { getAllLetterSlugs, getLetterContent } from "@/lib/letters-data";
 import { shuffle, pickDistractors } from "@/lib/games/utils";
 import WordIllustration from "@/components/WordIllustration";
@@ -14,6 +15,8 @@ type Question = {
   choices: string[];
   correctChoice: string;
   icon?: string;
+  /** "sound" questions are left out in "No sound needed" mode. */
+  kind?: "sound";
 };
 
 function neighbor(letter: string, dir: -1 | 1): string {
@@ -42,6 +45,7 @@ function buildSoundQuestion(letter: string): Question {
     prompt: `Which letter makes this sound: "${content.phonicsSound}"?`,
     choices,
     correctChoice: answer,
+    kind: "sound",
   };
 }
 
@@ -61,9 +65,11 @@ function buildWordQuestion(letter: string): Question {
 
 const BUILDERS = [buildSequenceQuestion, buildSoundQuestion, buildWordQuestion];
 
-function buildQuestion(): Question {
+/** A random question; with `noSound`, never one about a letter's sound. */
+export function buildQuestion(noSound = false): Question {
   const letter = LETTERS[Math.floor(Math.random() * LETTERS.length)];
-  const builder = BUILDERS[Math.floor(Math.random() * BUILDERS.length)];
+  const builders = noSound ? BUILDERS.filter((b) => b !== buildSoundQuestion) : BUILDERS;
+  const builder = builders[Math.floor(Math.random() * builders.length)];
   return builder(letter);
 }
 
@@ -73,20 +79,28 @@ export default function AlphabetQuizGame() {
   const [score, setScore] = useState(0);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
   const [finished, setFinished] = useState(false);
+  const [picked, setPicked] = useState<string | null>(null);
+  // "No sound needed" mode (lib/no-sound.ts): no questions about sounds.
+  const [noSound] = useNoSound("en");
+  useEffect(() => {
+    if (noSound) setQuestion((q) => (q.kind === "sound" ? buildQuestion(true) : q));
+  }, [noSound]);
 
   function handlePick(choice: string) {
     if (feedback) return;
     const isCorrect = choice === question.correctChoice;
     if (isCorrect) setScore((s) => s + 1);
+    setPicked(choice);
     setFeedback(isCorrect ? "correct" : "wrong");
     setTimeout(() => {
       if (questionNum >= TOTAL_QUESTIONS) {
         setFinished(true);
       } else {
         setQuestionNum((n) => n + 1);
-        setQuestion(buildQuestion());
+        setQuestion(buildQuestion(noSound));
       }
       setFeedback(null);
+      setPicked(null);
     }, 700);
   }
 
@@ -94,7 +108,7 @@ export default function AlphabetQuizGame() {
     setQuestionNum(1);
     setScore(0);
     setFinished(false);
-    setQuestion(buildQuestion());
+    setQuestion(buildQuestion(noSound));
   }
 
   if (finished) {
@@ -153,7 +167,9 @@ export default function AlphabetQuizGame() {
             key={choice}
             type="button"
             onClick={() => handlePick(choice)}
-            className="letter-block bg-wood aspect-square text-2xl w-full"
+            className={`letter-block bg-wood aspect-square text-2xl w-full ${
+              feedback && choice === question.correctChoice ? "owl-win ring-4 ring-crayon-green" : feedback === "wrong" && choice === picked ? "owl-shake ring-4 ring-crayon-red" : ""
+            }`}
           >
             {choice}
           </button>

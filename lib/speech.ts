@@ -1,8 +1,9 @@
 import type { Locale } from "@/i18n/routing";
+import { isNoSoundActive } from "@/lib/no-sound";
 
 /** English text read aloud with the browser's default en-US voice. */
 export function speak(text: string, rate = 0.8) {
-  if (typeof window === "undefined" || !window.speechSynthesis) return;
+  if (typeof window === "undefined" || !window.speechSynthesis || isNoSoundActive()) return;
   window.speechSynthesis.cancel();
   const utterance = new SpeechSynthesisUtterance(text);
   utterance.lang = "en-US";
@@ -97,6 +98,11 @@ export async function speakIn(
   rate = 0.85,
   onEnd?: () => void,
 ): Promise<SpeakResult> {
+  // "No sound needed" mode (English pages): say nothing, and tell no one a voice is missing.
+  if (isNoSoundActive()) {
+    if (onEnd) setTimeout(onEnd, 0);
+    return "ok";
+  }
   if (typeof window === "undefined" || !window.speechSynthesis) return "unsupported";
   const synth = window.speechSynthesis;
   // When the voices are already known, speak synchronously: iOS only allows
