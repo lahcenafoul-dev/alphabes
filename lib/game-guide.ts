@@ -644,12 +644,17 @@ function portuguese(key: LetterKey | NumberGameKey | "puzzles"): GameText | null
 
 const TEXTS: Record<Locale, (key: LetterKey | NumberGameKey | "puzzles") => GameText | null> = { en: english, fr: french, es: spanish, pt: portuguese };
 
-function blocks(locale: Locale, t: GameText, how: string, learns: string): Block[] {
+// The English games with a listen button: their age tip ends with this line
+// ("No sound needed" mode, lib/no-sound.ts, is English only).
+const NO_SOUND_LINE = "In No sound needed mode, the listen button is hidden.";
+
+function blocks(locale: Locale, t: GameText, how: string, learns: string, hasListen = false): Block[] {
   const [h1, h2, h3, h4, h5] = HEADINGS[locale];
+  const age = locale === "en" && hasListen ? `${t.age} ${NO_SOUND_LINE}` : t.age;
   return [
     { id: "how", heading: h1, paragraphs: [[how]] },
     { id: "learns", heading: h2, paragraphs: [[learns]] },
-    { id: "age", heading: h3, paragraphs: [[t.age]] },
+    { id: "age", heading: h3, paragraphs: [[age]] },
     { id: "faq", heading: h4, faq: t.faq.map(([q, a]) => ({ q, a: [a] })) },
     { id: "more", heading: h5, list: t.more.map((l): Inline[] => [l]) },
   ];
@@ -659,7 +664,7 @@ function blocks(locale: Locale, t: GameText, how: string, learns: string): Block
 export function letterGameGuide(locale: Locale, slug: string): Block[] {
   const g = letterGames(locale).find((x) => x.slug === slug);
   const t = g && TEXTS[locale](g.key);
-  return t ? blocks(locale, t, t.how, t.learns) : [];
+  return t ? blocks(locale, t, t.how, t.learns, g.key === "sound") : [];
 }
 
 /**
@@ -670,7 +675,8 @@ export function letterGameGuide(locale: Locale, slug: string): Block[] {
 export function numberGameGuide(locale: Locale, key: NumberGameKey): Block[] {
   // Number Match shares its key with the letter game "match", so its text is in NUMBER_MATCH.
   const t = key === "match" ? NUMBER_MATCH[locale] : TEXTS[locale](key);
-  return t ? blocks(locale, t, "", "").slice(2) : [];
+  // Every number game has a listen button.
+  return t ? blocks(locale, t, "", "", true).slice(2) : [];
 }
 
 /** The blocks under the sliding puzzle listing. */

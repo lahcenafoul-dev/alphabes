@@ -4,7 +4,7 @@ import { useState } from "react";
 import { getAllLetterSlugs, getLetterContent } from "@/lib/letters-data";
 import { shuffle, pickDistractors } from "@/lib/games/utils";
 import { speak } from "@/lib/speech";
-import { useNoSound } from "@/lib/no-sound";
+import BeginningSoundNote from "@/components/games/BeginningSoundNote";
 import { InlineIcon } from "@/components/UiIcon";
 
 const LETTERS = getAllLetterSlugs();
@@ -28,8 +28,6 @@ export default function BeginningSoundGame() {
   const [finished, setFinished] = useState(false);
   // The letter just tapped, so it can flash green or shake.
   const [picked, setPicked] = useState<string | null>(null);
-  // "No sound needed" mode (lib/no-sound.ts): no Listen button; the word is on screen.
-  const [noSound] = useNoSound("en");
 
   function handlePick(letter: string) {
     if (feedback) return;
@@ -88,16 +86,18 @@ export default function BeginningSoundGame() {
         </p>
       </div>
 
+      <BeginningSoundNote className="mx-auto mt-3" />
       <div className="mt-4 text-center">
         <p className="text-3xl font-display font-bold">{round.word}</p>
-        {!noSound && <button
+        {/* Hidden in "No sound needed" mode (app/globals.css); the word is on screen. */}
+        <button
           type="button"
           onClick={() => speak(round.word, 0.8)}
-          className="mt-3 rounded-block bg-crayon-blue text-white px-5 py-2.5 font-bold"
+          className="sound-only mt-3 rounded-block bg-crayon-blue text-white px-5 py-2.5 font-bold"
         >
           <InlineIcon name="listen" />
           Listen
-        </button>}
+        </button>
       </div>
 
       <p className="mt-4 text-center text-chalkboard/70">Which letter does this word start with?</p>

@@ -2,7 +2,9 @@ import { readFileSync } from "fs";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { NO_SOUND_STORAGE_KEY, isNoSoundActive, isNoSoundOn, setNoSound } from "@/lib/no-sound";
+import { CURRENT_CHILD_STORAGE_KEY, NO_SOUND_CLASS, NO_SOUND_STORAGE_KEY, applyChildSetting, isNoSoundActive, isNoSoundOn, setCurrentChild, setNoSound } from "@/lib/no-sound";
+import { NO_SOUND_HEAD_SCRIPT } from "@/lib/no-sound-head";
+import { letterGameGuide, numberGameGuide } from "@/lib/game-guide";
 import { speak, speakIn } from "@/lib/speech";
 import { chime } from "@/lib/sounds";
 import { splitWords, wordMs } from "@/components/stories/ReadAlong";
@@ -28,11 +30,21 @@ function fakeBrowser(lang: string) {
     addEventListener: vi.fn(),
     removeEventListener: vi.fn(),
   });
-  vi.stubGlobal("document", { documentElement: { lang } });
+  const classes = new Set<string>();
+  vi.stubGlobal("document", {
+    documentElement: {
+      lang,
+      classList: {
+        add: (c: string) => void classes.add(c),
+        contains: (c: string) => classes.has(c),
+        toggle: (c: string, force: boolean) => void (force ? classes.add(c) : classes.delete(c)),
+      },
+    },
+  });
   vi.stubGlobal("SpeechSynthesisUtterance", class {
     constructor(public text: string) {}
   });
-  return { store, synth, audioContext };
+  return { store, synth, audioContext, classes };
 }
 
 afterEach(() => {
@@ -79,10 +91,58 @@ describe("No sound needed mode", () => {
     expect(synth.speak).toHaveBeenCalledTimes(1);
   });
 
-  it("server-renders the sound version (the swap happens in the browser)", () => {
+  it("server-renders both versions, the no-sound one hidden by CSS until html.no-sound", () => {
     const html = renderToStaticMarkup(createElement(SpeakButton, { text: "A", lookLabel: "Look at A" }));
-    expect(html).toContain("Listen &amp; Repeat");
-    expect(html).not.toContain("Look &amp; Point");
+    expect(html).toMatch(/<span class="sound-only contents"><button[^>]*>.*Listen &amp; Repeat/);
+    expect(html).toMatch(/<span class="no-sound-only"><button[^>]*data-look-point[^>]*>.*Look &amp; Point/);
+    const css = readFileSync("app/globals.css", "utf8");
+    expect(css).toContain("html.no-sound .sound-only { display: none !important; }");
+    expect(css).toContain(".no-sound-only { display: none !important; }");
+  });
+
+  it("sets the html class before the first paint, with the same key and class", () => {
+    const { classes } = fakeBrowser("en");
+    new Function(NO_SOUND_HEAD_SCRIPT)();
+    expect(classes.has(NO_SOUND_CLASS)).toBe(false);
+    localStorage.setItem(NO_SOUND_STORAGE_KEY, "1");
+    new Function(NO_SOUND_HEAD_SCRIPT)();
+    expect(classes.has(NO_SOUND_CLASS)).toBe(true);
+    // Toggling keeps the class in step.
+    setNoSound(false);
+    expect(classes.has(NO_SOUND_CLASS)).toBe(false);
+    setNoSound(true);
+    expect(classes.has(NO_SOUND_CLASS)).toBe(true);
+    const layout = readFileSync("components/LocaleDocument.tsx", "utf8");
+    expect(layout).toMatch(/<head>\s*\{\/\*[\s\S]*?\*\/\}\s*<script dangerouslySetInnerHTML=\{\{ __html: NO_SOUND_HEAD_SCRIPT \}\} \/>\s*<\/head>/);
+  });
+
+  it("never sets the html class on French pages", () => {
+    const { classes } = fakeBrowser("fr");
+    setNoSound(true);
+    expect(classes.has(NO_SOUND_CLASS)).toBe(false);
+  });
+
+  it("child page switch: on turns the device on; off only for the current child", () => {
+    const { store } = fakeBrowser("en");
+    applyChildSetting("sam", true);
+    expect(isNoSoundOn()).toBe(true);
+    setCurrentChild("lea");
+    applyChildSetting("sam", false);
+    expect(isNoSoundOn()).toBe(true);
+    setCurrentChild("sam");
+    expect(store.get(CURRENT_CHILD_STORAGE_KEY)).toBe("sam");
+    applyChildSetting("sam", false);
+    expect(isNoSoundOn()).toBe(false);
+    setCurrentChild("");
+    expect(store.has(CURRENT_CHILD_STORAGE_KEY)).toBe(false);
+  });
+
+  it("tells parents of the sound games that the listen button is hidden in the mode", () => {
+    const line = "In No sound needed mode, the listen button is hidden.";
+    expect(JSON.stringify(letterGameGuide("en", "beginning-sound"))).toContain(line);
+    for (const k of ["count", "missing", "match", "compare", "balloons"] as const) expect(JSON.stringify(numberGameGuide("en", k))).toContain(line);
+    for (const slug of ["find-the-letter", "match-letter-picture", "match-the-sign", "letter-tracing"]) expect(JSON.stringify(letterGameGuide("en", slug))).not.toContain(line);
+    expect(JSON.stringify(numberGameGuide("fr", "count"))).not.toContain(line);
   });
 
   it("marks story words at a child's pace", () => {

@@ -17,6 +17,8 @@ type Props = {
   sectionLabel: string;
   /** "owl": the home page's look (components/home/OwlHome.tsx). */
   variant?: "site" | "owl";
+  /** A last row before the account link (English: the "No sound needed" switch). */
+  extra?: React.ReactNode;
 };
 
 const STYLES = {
@@ -39,7 +41,7 @@ const STYLES = {
   },
 };
 
-export default function MobileMenu({ items, account, menuLabel, closeLabel, navLabel, sectionLabel, variant = "site" }: Props) {
+export default function MobileMenu({ items, account, menuLabel, closeLabel, navLabel, sectionLabel, variant = "site", extra }: Props) {
   const style = STYLES[variant];
   const [open, setOpen] = useState(false);
   // The sections whose links are showing; all closed each time the menu opens.
@@ -113,6 +115,7 @@ export default function MobileMenu({ items, account, menuLabel, closeLabel, navL
                 </li>
               );
             })}
+            {extra && <li className="border-t border-chalkboard/10 pt-2">{extra}</li>}
             <li className="pt-2">
               <Link href={account.href} className={style.account}>
                 {account.label}

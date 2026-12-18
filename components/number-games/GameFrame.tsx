@@ -5,7 +5,6 @@
 // and a progress bar, the stars, and the end screen with confetti and
 // "Play again". No timer anywhere: children play at their own pace.
 import { useLocale, useTranslations } from "next-intl";
-import { useNoSound } from "@/lib/no-sound";
 import Owl, { type OwlMood } from "@/components/home/Owl";
 
 const CONFETTI = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((rot, i) => ({
@@ -105,27 +104,31 @@ export function EndScreen({ title, score, total, onAgain }: { title: string; sco
 
 /**
  * The round's question with a big "listen" button that reads it aloud. In
- * "No sound needed" mode (English pages, lib/no-sound.ts) there is no button:
- * the question is on screen, and the game's answers flash and shake.
+ * "No sound needed" mode (English pages, lib/no-sound.ts) the button is
+ * hidden (.sound-only, app/globals.css): the question is on screen, and the
+ * game's answers flash and shake.
  */
 export function Question({ text, onListen }: { text: string; onListen: () => void }) {
   const t = useTranslations("NumberGames");
-  const [noSound] = useNoSound(useLocale());
+  // English only: the French, Spanish and Portuguese pages keep their markup as it was.
+  const en = useLocale() === "en";
+  const soundOnly = en ? "sound-only " : "";
   return (
-    <div className="mb-4 flex min-h-[56px] items-center justify-between gap-3 sm:mb-5 sm:min-h-[64px]">
+    // English keeps the row's height when the button is hidden.
+    <div className={`mb-4 flex ${en ? "min-h-[56px] sm:min-h-[64px] " : ""}items-center justify-between gap-3 sm:mb-5`}>
       <p className="m-0 font-display text-[22px] font-bold leading-[1.15] sm:text-[28px]">{text}</p>
-      {!noSound && <button
+      <button
         type="button"
         onClick={onListen}
         aria-label={t("listenAgain")}
         title={t("listen")}
-        className={`flex h-14 w-14 flex-none items-center justify-center rounded-[20px] bg-owl-purple text-white shadow-[0_5px_0_#4428C9] hover:-translate-y-0.5 active:translate-y-[3px] sm:h-16 sm:w-16 ${bigButton}`}
+        className={`${soundOnly}flex h-14 w-14 flex-none items-center justify-center rounded-[20px] bg-owl-purple text-white shadow-[0_5px_0_#4428C9] hover:-translate-y-0.5 active:translate-y-[3px] sm:h-16 sm:w-16 ${bigButton}`}
       >
         <svg viewBox="0 0 24 24" className="h-7 w-7" aria-hidden="true">
           <path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor" />
           <path d="M16 8.5a5 5 0 010 7M18.5 6a8.5 8.5 0 010 12" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
         </svg>
-      </button>}
+      </button>
     </div>
   );
 }

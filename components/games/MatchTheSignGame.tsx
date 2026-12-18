@@ -14,7 +14,7 @@ import { Confetti, bigButton } from "@/components/number-games/GameFrame";
 import { SIGN_LETTERS, signImage, type SignLetter } from "@/lib/sign-language";
 import { pickDistractors, shuffle } from "@/lib/games/utils";
 import { loadGameChildren, saveGameScore, type GameChild } from "@/lib/games/child-progress";
-import { setNoSound } from "@/lib/no-sound";
+import { setCurrentChild, setNoSound } from "@/lib/no-sound";
 
 const SLUG = "match-the-sign";
 const ROUNDS = 10;
@@ -103,7 +103,10 @@ export default function MatchTheSignGame() {
     };
   }, []);
   // A child whose profile says "No sound needed" turns the mode on (the game has no sound, the rest of the site follows).
+  // The player is remembered as this device's current child (the child page switch uses it).
   useEffect(() => {
+    if (!children.length) return;
+    setCurrentChild(childId);
     if (children.find((c) => c.id === childId)?.noSound) setNoSound(true);
   }, [children, childId]);
   // Keyboard players land on "Next" once the round is solved.

@@ -1,29 +1,50 @@
 "use client";
 
-// The "No sound needed" switch in the English headers (components/SiteHeader.tsx
-// and the home page's header in components/home/OwlHome.tsx). It turns the
-// mode on for this device (lib/no-sound.ts); a signed-in parent can also set
-// it per child on the child's dashboard page. The label shows from 1280 px;
-// below that the header is full, so only the owl shows, with the full name
-// as its accessible name and tooltip. On: filled purple, white owl.
+// The "No sound needed" switch (lib/no-sound.ts), English pages only:
+// - "site" / "owl": in the header (components/SiteHeader.tsx and the home
+//   page's header in components/home/OwlHome.tsx). The label shows from
+//   1440 px; below that, only the muted-speaker icon, with the full name as
+//   its accessible name and tooltip.
+// - "row": a labelled row inside the mobile menu (components/MobileMenu.tsx).
+// It turns the mode on for this device; a signed-in parent can also set it
+// per child on the child's dashboard page. Before the page's script starts,
+// app/globals.css already shows it "on" when html.no-sound is set.
 import { useNoSound } from "@/lib/no-sound";
 
-function OwlIcon({ on }: { on: boolean }) {
+/** A speaker with a slash through it. */
+export function MutedSpeakerIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" aria-hidden="true" className="h-7 w-7 flex-none">
-      <path d="M8 7l4 4M24 7l-4 4" stroke={on ? "#fff" : "#6A4CFF"} strokeWidth="3" strokeLinecap="round" />
-      <ellipse cx="16" cy="18" rx="11" ry="11" fill={on ? "#fff" : "#6A4CFF"} />
-      <circle cx="12" cy="15.5" r="3.6" fill={on ? "#6A4CFF" : "#fff"} />
-      <circle cx="20" cy="15.5" r="3.6" fill={on ? "#6A4CFF" : "#fff"} />
-      <circle cx="12" cy="15.5" r="1.5" fill={on ? "#fff" : "#1D1846"} />
-      <circle cx="20" cy="15.5" r="1.5" fill={on ? "#fff" : "#1D1846"} />
-      <path d="M14.4 19.5h3.2L16 21.6z" fill="#FFB020" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={`flex-none ${className}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5H4z" fill="currentColor" />
+      <path d="M16 9.5l5 5M21 9.5l-5 5" />
+      <path d="M2.5 2.5l19 19" strokeWidth="2.2" />
     </svg>
   );
 }
 
-export default function NoSoundToggle({ variant = "site" }: { variant?: "site" | "owl" }) {
+export default function NoSoundToggle({ variant = "site" }: { variant?: "site" | "owl" | "row" }) {
   const [on, setOn] = useNoSound("en");
+
+  if (variant === "row") {
+    return (
+      <button
+        type="button"
+        aria-pressed={on}
+        data-no-sound-row
+        onClick={() => setOn(!on)}
+        className="flex w-full items-center justify-between gap-3 rounded-block px-3 py-2 text-left hover:bg-owl-lilac"
+      >
+        <span className="flex items-center gap-2.5">
+          <MutedSpeakerIcon />
+          No sound needed
+        </span>
+        <span aria-hidden="true" className={`relative h-7 w-12 flex-none rounded-full transition-colors ${on ? "bg-owl-purple" : "bg-chalkboard/25"}`}>
+          <span className={`absolute top-1 h-5 w-5 rounded-full bg-white shadow transition-[left] ${on ? "left-6" : "left-1"}`} />
+        </span>
+      </button>
+    );
+  }
+
   const shape = variant === "owl" ? "rounded-full" : "rounded-block";
   return (
     <button
@@ -33,12 +54,12 @@ export default function NoSoundToggle({ variant = "site" }: { variant?: "site" |
       title={on ? "No sound needed: on" : "No sound needed: off"}
       data-no-sound-toggle
       onClick={() => setOn(!on)}
-      className={`inline-flex min-h-[44px] shrink-0 items-center gap-1.5 border-2 px-1.5 font-display text-sm font-bold leading-tight transition xl:px-2 ${shape} ${
+      className={`inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 border-2 px-2 font-display text-sm font-bold leading-tight transition ${shape} ${
         on ? "border-owl-purple bg-owl-purple text-white" : "border-owl-lilac bg-white text-owl-purple-dark hover:border-owl-purple"
       }`}
     >
-      <OwlIcon on={on} />
-      <span aria-hidden="true" className="hidden whitespace-nowrap xl:inline">
+      <MutedSpeakerIcon className="h-5 w-5" />
+      <span aria-hidden="true" className="hidden whitespace-nowrap min-[1440px]:inline">
         No sound needed
       </span>
     </button>

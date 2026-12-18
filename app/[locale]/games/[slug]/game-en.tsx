@@ -12,6 +12,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
 import GuideBlocks from "@/components/GuideBlocks";
 import { letterGameGuide } from "@/lib/game-guide";
+import BeginningSoundNote from "@/components/games/BeginningSoundNote";
 
 const BASE_URL = "https://alphabes.com";
 
@@ -51,6 +52,7 @@ export default function GameEn({ slug }: { slug: string }) {
 
       <h1 className="mt-4 text-4xl font-extrabold">{game.title}</h1>
       <p className="mt-2 text-chalkboard/70 max-w-2xl">{game.description}</p>
+      {game.slug === "beginning-sound" && <BeginningSoundNote className="mt-4" />}
 
       {game.isPremium ? (
         <PremiumGameTeaser locale="en" slug={game.slug} />

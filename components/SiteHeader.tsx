@@ -24,15 +24,16 @@ export default async function SiteHeader({ locale }: { locale: Locale }) {
 
   return (
     <header data-site-header className="relative border-b border-chalkboard/10 bg-paper print:hidden">
-      <div className="mx-auto max-w-6xl px-6 py-3 flex items-center justify-between gap-4 max-[389px]:px-4 max-[389px]:gap-2">
+      {/* English: a little wider from 1440 px, where the "No sound needed" label shows. */}
+      <div className={`mx-auto max-w-6xl ${locale === "en" ? "min-[1440px]:max-w-7xl " : ""}px-6 py-3 flex items-center justify-between gap-4 max-[389px]:px-4 max-[389px]:gap-2`}>
         <Link href={localizedPath(locale, "/")} aria-label={t("homeLabel")} className="flex items-center gap-2 shrink-0">
           <OwlMark className="h-9 w-9" />
           <span className="font-display text-2xl font-extrabold max-[389px]:text-xl">AlphaBes</span>
         </Link>
 
         <nav aria-label={t("mainNav")} className="hidden lg:block">
-          {/* English has one more button (No sound needed), so its links sit a little closer from 1024 px. */}
-          <ul className={`flex items-center ${locale === "en" ? "gap-3.5 xl:gap-5" : "gap-5 xl:gap-7"} font-display font-bold`}>
+          {/* English has one more button (No sound needed), so its links sit a little closer from 1024 to 1279 px. */}
+          <ul className={`flex items-center ${locale === "en" ? "gap-3 xl:gap-7" : "gap-5 xl:gap-7"} font-display font-bold`}>
             {items.map((item) =>
               item.children ? (
                 // Opens on hover and while any of its links has focus, so it
@@ -90,6 +91,7 @@ export default async function SiteHeader({ locale }: { locale: Locale }) {
             menuLabel={t("menu")}
             closeLabel={t("closeMenu")}
             navLabel={t("mainNav")}
+            extra={locale === "en" ? <NoSoundToggle variant="row" /> : undefined}
           />
         </div>
       </div>

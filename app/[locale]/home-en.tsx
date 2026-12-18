@@ -235,7 +235,7 @@ export default function HomeEn() {
               <Link
                 key={g.slug}
                 href={`/games/${g.slug}`}
-                className="owl-card text-center"
+                className={`owl-card text-center ${g.slug === "beginning-sound" ? "sound-only" : ""}`}
               >
                 {g.title}
               </Link>
@@ -340,7 +340,7 @@ export default function HomeEn() {
             </span>
           </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
-            <li>12 lessons completed</li>
+            <li>12 activities completed</li>
             <li>Alphabet: 18 / 26 letters</li>
             <li>Next up: Letter S — beginning sounds</li>
           </ul>

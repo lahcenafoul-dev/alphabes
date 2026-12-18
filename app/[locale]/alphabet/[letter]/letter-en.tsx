@@ -180,12 +180,8 @@ export default function LetterEn({ letter }: { letter: string }) {
           />
           <ActivityCard
             title="Beginning Sound"
-            description={
-              <NoSoundSwap
-                sound={`Listen and pick the pictures that start with ${content.phonicsSound}.`}
-                noSound={`Look at the word and pick the letter it starts with.`}
-              />
-            }
+            className="sound-only"
+            description={`Listen and pick the pictures that start with ${content.phonicsSound}.`}
             href="/games/beginning-sound"
           />
           <ActivityCard
@@ -296,6 +292,7 @@ function TeachLetter({ slug, upper, lower }: { slug: string; upper: string; lowe
       <ol className="mt-4 space-y-5 text-chalkboard/80">
         <li>
           <NoSoundSwap
+            block
             sound={
               <>
                 <h3 className="font-display font-bold text-chalkboard">1. Say the sound together</h3>
@@ -355,10 +352,12 @@ function ActivityCard({
   title,
   description,
   href,
+  className = "",
 }: {
   title: string;
   description: React.ReactNode;
   href?: string;
+  className?: string;
 }) {
   const content = (
     <>
@@ -371,12 +370,12 @@ function ActivityCard({
     return (
       <Link
         href={href}
-        className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition"
+        className={`block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition ${className}`}
       >
         {content}
       </Link>
     );
   }
 
-  return <div className="rounded-block border border-chalkboard/10 p-4">{content}</div>;
+  return <div className={`rounded-block border border-chalkboard/10 p-4 ${className}`}>{content}</div>;
 }

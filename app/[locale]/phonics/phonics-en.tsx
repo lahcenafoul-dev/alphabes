@@ -408,7 +408,7 @@ export default function PhonicsEn() {
             <Link
               key={a.href + a.title}
               href={a.href}
-              className="rounded-block border border-chalkboard/10 p-5 text-center shadow-block hover:border-crayon-blue hover:shadow-blockHover transition-colors font-display font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crayon-blue"
+              className={`rounded-block border border-chalkboard/10 p-5 text-center shadow-block hover:border-crayon-blue hover:shadow-blockHover transition-colors font-display font-bold focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-crayon-blue ${a.href === "/games/beginning-sound" ? "sound-only" : ""}`}
             >
               {a.title}
             </Link>

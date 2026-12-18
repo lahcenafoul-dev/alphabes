@@ -363,7 +363,7 @@ export default function HomePt() {
             </span>
           </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
-            <li>12 lições concluídas</li>
+            <li>12 atividades concluídas</li>
             <li>Alfabeto: 18 de 26 letras</li>
             <li>Próximo passo: a família do S, sa, se, si, so, su</li>
           </ul>

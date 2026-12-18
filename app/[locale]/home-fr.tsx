@@ -341,7 +341,7 @@ export default function HomeFr() {
             </span>
           </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
-            <li>12 leçons terminées</li>
+            <li>12 activités terminées</li>
             <li>Alphabet : 18 lettres sur 26</li>
             <li>À suivre : la lettre S et son premier son</li>
           </ul>

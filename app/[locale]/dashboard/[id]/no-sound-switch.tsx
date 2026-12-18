@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-import { setNoSound } from "@/lib/no-sound";
+import { applyChildSetting } from "@/lib/no-sound";
 
 // "No sound needed" on a child's page (English only, like the mode itself:
-// lib/no-sound.ts). Saved on the child's profile; it also switches this
-// device, and the games and stories turn the mode on whenever this child is
-// picked as the player or reader on another device.
+// lib/no-sound.ts). Saved on the child's profile. On also turns this device
+// on; off turns this device off only when this child is the one currently
+// picked here as player or reader. The games and stories turn the mode on
+// whenever this child is picked, on any device.
 export default function NoSoundSwitch({ childId, firstName, initial }: { childId: string; firstName: string; initial: boolean }) {
   const [on, setOn] = useState(initial);
   const [saving, setSaving] = useState(false);
@@ -24,7 +25,7 @@ export default function NoSoundSwitch({ childId, firstName, initial }: { childId
       });
       if (!res.ok) throw new Error(String(res.status));
       setOn(next);
-      setNoSound(next);
+      applyChildSetting(childId, next);
     } catch {
       setError(true);
     } finally {

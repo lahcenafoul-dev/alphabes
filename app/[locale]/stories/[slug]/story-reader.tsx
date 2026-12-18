@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import StoryPicture from "@/components/stories/StoryPicture";
 import StoryAudio, { type NarrationPart } from "@/components/StoryAudio";
 import ReadAlong from "@/components/stories/ReadAlong";
-import { setNoSound, useNoSound } from "@/lib/no-sound";
+import { setCurrentChild, setNoSound, useNoSound } from "@/lib/no-sound";
 import { storyAudioPath } from "@/lib/story-audio";
 import type { Locale } from "@/i18n/routing";
 import { localizedPath } from "@/lib/i18n/routes";
@@ -220,8 +220,11 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
 
   // A child whose profile says "No sound needed" turns the mode on here
   // (English stories only; it is never turned off for them).
+  // The reader is remembered as this device's current child (the child page switch uses it).
   useEffect(() => {
-    if (locale === "en" && childProfiles.find((c) => c.id === selectedChild)?.noSound) setNoSound(true);
+    if (locale !== "en" || !childProfiles.length) return;
+    setCurrentChild(selectedChild);
+    if (childProfiles.find((c) => c.id === selectedChild)?.noSound) setNoSound(true);
   }, [locale, childProfiles, selectedChild]);
 
   const page = story.pages[pageIndex];
@@ -295,7 +298,8 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
           ) : (
             <>
               <p className="font-display text-2xl leading-snug sm:text-[28px]">{page.text}</p>
-              <div className="mt-4 flex justify-center">
+              {/* Hidden from the first paint in "No sound needed" mode (app/globals.css), before the read-along takes over. */}
+              <div className={`${locale === "en" ? "sound-only " : ""}mt-4 flex justify-center`}>
                 <StoryAudio parts={narration(story, page, locale)} locale={locale} />
               </div>
             </>
@@ -305,8 +309,19 @@ export default function StoryReader({ story, locale = "en", alt = [], questions 
 
       {isLast && questions.length > 0 && (
         <section className="mt-6 rounded-3xl bg-owl-mint p-6 sm:p-8">
-          <h2 className="font-display text-xl font-extrabold">{noSound ? "Think about it" : t.talk}</h2>
-          {noSound && <p className="mt-1 text-chalkboard/70">Your child can answer by pointing, signing or drawing.</p>}
+          {locale === "en" ? (
+            <>
+              <h2 className="font-display text-xl font-extrabold">
+                <span className="sound-only">{t.talk}</span>
+                <span className="no-sound-only">Think about it</span>
+              </h2>
+              <div className="no-sound-only">
+                <p className="mt-1 text-chalkboard/70">Your child can answer by pointing, signing or drawing.</p>
+              </div>
+            </>
+          ) : (
+            <h2 className="font-display text-xl font-extrabold">{t.talk}</h2>
+          )}
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-lg">
             {questions.map((q) => (
               <li key={q}>{q}</li>

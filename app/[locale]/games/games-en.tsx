@@ -35,7 +35,7 @@ export default function GamesEn() {
       </p>
       <div className="mt-8 grid sm:grid-cols-2 md:grid-cols-3 gap-5">
         {games.map((g) => (
-          <div key={g.slug} className="rounded-block border border-chalkboard/10 p-6 shadow-block">
+          <div key={g.slug} className={`rounded-block border border-chalkboard/10 p-6 shadow-block ${g.slug === "beginning-sound" ? "sound-only" : ""}`}>
             <h2 className="font-display font-bold text-lg">{g.title}</h2>
             <p className="mt-2 text-sm text-chalkboard/70">{g.description}</p>
             <div className="mt-3 flex items-center justify-between">

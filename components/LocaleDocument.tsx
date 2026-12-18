@@ -6,6 +6,7 @@ import CookieConsent from "@/components/CookieConsent";
 import Footer from "@/components/Footer";
 import IntlClientProvider from "@/components/IntlClientProvider";
 import SiteHeader from "@/components/SiteHeader";
+import { NO_SOUND_HEAD_SCRIPT } from "@/lib/no-sound-head";
 import { TIME_ZONE } from "@/i18n/request";
 import type { Locale } from "@/i18n/routing";
 import { HTML_LANG, SITE_URL } from "@/lib/i18n/routes";
@@ -93,7 +94,17 @@ export default async function LocaleDocument({
   const orgJsonLd = buildOrganizationJsonLd(t("orgDescription"));
 
   return (
-    <html lang={HTML_LANG[locale]} className={`${baloo.variable} ${nunito.variable}`}>
+    // suppressHydrationWarning: on English pages the head script below may add
+    // the "no-sound" class to <html> before React starts.
+    <html lang={HTML_LANG[locale]} className={`${baloo.variable} ${nunito.variable}`} suppressHydrationWarning={locale === "en" || undefined}>
+      {locale === "en" && (
+        // The App Router allows <head> in the root layout; the rule is about the pages router.
+        // eslint-disable-next-line @next/next/no-head-element
+        <head>
+          {/* "No sound needed" mode before the first paint (lib/no-sound-head.ts). English only. */}
+          <script dangerouslySetInnerHTML={{ __html: NO_SOUND_HEAD_SCRIPT }} />
+        </head>
+      )}
       <body>
         <script
           type="application/ld+json"

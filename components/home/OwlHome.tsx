@@ -85,7 +85,8 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
   return (
     <div data-owl-home className="min-h-screen overflow-x-clip bg-owl-bg font-body text-owl-ink">
       <header className="relative print:hidden">
-        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-[22px] lg:px-4 xl:px-6">
+        {/* English: wider from 1440 px, where the "No sound needed" label shows, so the row stays centred. */}
+        <div className={`mx-auto flex max-w-[1200px] ${locale === "en" ? "min-[1440px]:max-w-[1320px] " : ""}items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-[22px] lg:px-4 xl:px-6`}>
           <Link
             href={path("/")}
             aria-label={th("homeLabel")}
@@ -151,6 +152,7 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
               closeLabel={th("closeMenu")}
               navLabel={th("mainNav")}
               variant="owl"
+              extra={locale === "en" ? <NoSoundToggle variant="row" /> : undefined}
             />
           </div>
         </div>

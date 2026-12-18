@@ -361,7 +361,7 @@ export default function HomeEs() {
             </span>
           </div>
           <ul className="mt-3 space-y-2 text-[#C9C3EE] text-sm">
-            <li>12 lecciones terminadas</li>
+            <li>12 actividades terminadas</li>
             <li>Abecedario: 18 de 27 letras</li>
             <li>Sigue: la letra S y sus sílabas sa, se, si, so, su</li>
           </ul>

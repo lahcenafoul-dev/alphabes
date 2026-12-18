@@ -243,3 +243,15 @@ html { scroll-padding-bottom: var(--cookie-banner-h, 0px); }
 /* Stories in that mode: the word being read is marked. */
 .story-word { border-radius: 8px; padding: 0 2px; transition: background-color 0.15s, color 0.15s; }
 .story-word-on { background: #FFE08A; color: #1D1846; }
+
+/* "No sound needed" mode without a flash: lib/no-sound-head.ts puts
+   html.no-sound on English pages before the first paint. The server HTML has
+   both versions; this shows the right one at once.
+   - .sound-only: hidden in the mode (the element keeps its own display).
+   - .no-sound-only: a wrapper, hidden unless the mode is on (then display:
+     contents, so its children lay out as if the wrapper weren't there). */
+html.no-sound .sound-only { display: none !important; }
+.no-sound-only { display: none !important; }
+html.no-sound .no-sound-only { display: contents !important; }
+/* The header toggle looks "on" before the page's script starts. */
+html.no-sound [data-no-sound-toggle] { background: #6A4CFF; border-color: #6A4CFF; color: #fff; }

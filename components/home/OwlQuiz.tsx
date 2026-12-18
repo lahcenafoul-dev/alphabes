@@ -39,7 +39,7 @@ const CONFETTI = [0, 30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330].map((ro
 // reacting. A star only for a right answer on the first try.
 // "No sound needed" mode (English home page only): the letter glows instead of
 // being said, and the words never ask the child to listen.
-const NO_SOUND_COPY: Partial<QuizCopy> = {
+const NO_SOUND_COPY = {
   hearLetter: "The letter {letter}",
   hint: "Look at the letter, then pick a picture that starts with it.",
   wrong: "Almost! Look again and try another one.",
@@ -47,7 +47,18 @@ const NO_SOUND_COPY: Partial<QuizCopy> = {
 
 export default function OwlQuiz({ locale, rounds, copy: soundCopy }: { locale: Locale; rounds: QuizRound[]; copy: QuizCopy }) {
   const [noSound] = useNoSound(locale);
-  const copy: QuizCopy = noSound ? { ...soundCopy, ...NO_SOUND_COPY } : soundCopy;
+  const copy: QuizCopy = noSound ? { ...soundCopy, hearLetter: NO_SOUND_COPY.hearLetter } : soundCopy;
+  // The hint and the "wrong" words: both versions in the server HTML on the
+  // English home page, so the right one shows from the first paint (app/globals.css).
+  const swap = (key: "hint" | "wrong") =>
+    locale === "en" ? (
+      <>
+        <span className="sound-only">{soundCopy[key]}</span>
+        <span className="no-sound-only">{NO_SOUND_COPY[key]}</span>
+      </>
+    ) : (
+      soundCopy[key]
+    );
   const [round, setRound] = useState(0);
   const [picked, setPicked] = useState<number | null>(null);
   const [status, setStatus] = useState<Status>("idle");
@@ -197,9 +208,9 @@ export default function OwlQuiz({ locale, rounds, copy: soundCopy }: { locale: L
                 </div>
               )}
               {status === "wrong" && (
-                <span className="owl-pop font-display text-xl font-bold text-[#C2185B] sm:text-[22px]">{copy.wrong}</span>
+                <span className="owl-pop font-display text-xl font-bold text-[#C2185B] sm:text-[22px]">{swap("wrong")}</span>
               )}
-              {status === "idle" && <span className="font-extrabold text-owl-muted">{copy.hint}</span>}
+              {status === "idle" && <span className="font-extrabold text-owl-muted">{swap("hint")}</span>}
             </div>
           </div>
         )}
