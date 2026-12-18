@@ -3,6 +3,7 @@
 // content is a typed, in-repo data array, not markdown/MDX or a CMS --
 // see the ADMIN NOTE at the bottom for how to add a new article.
 
+import { aslPosts } from "@/lib/blog-posts-asl";
 import { parentGuidePosts } from "@/lib/blog-posts-parents";
 
 export type RelatedLink = { label: string; href: string };
@@ -11,12 +12,20 @@ export type BlogFaqItem = { question: string; answer: string };
 
 // Paragraphs and list items may hold inline links written as
 // [label](/path): the article page renders them as <Link>s.
+// A row of small pictures under the list (or the paragraphs), e.g. handshapes.
+export type BlogFigure = {
+  images: { src: string; alt: string; label?: string }[];
+  caption: string;
+  credit?: string;
+};
+
 export type BlogSubsection = {
   heading: string; // rendered as an H3
   paragraphs: string[];
   list?: string[]; // rendered after the paragraphs
   ordered?: boolean;
-  after?: string[]; // paragraphs after the list
+  figure?: BlogFigure;
+  after?: string[]; // paragraphs after the list and figure
 };
 
 export type BlogSection = {
@@ -24,6 +33,7 @@ export type BlogSection = {
   paragraphs: string[];
   list?: string[];
   ordered?: boolean;
+  figure?: BlogFigure;
   after?: string[];
   subsections?: BlogSubsection[];
 };
@@ -242,7 +252,7 @@ const earlierPosts: BlogPost[] = [
       },
     ],
     faq: [],
-    relatedArticleSlugs: ["how-to-teach-the-alphabet-to-preschoolers", "how-to-choose-the-right-alphabet-worksheets"],
+    relatedArticleSlugs: ["how-to-teach-the-alphabet-to-preschoolers", "how-to-choose-the-right-alphabet-worksheets", "how-to-teach-the-asl-alphabet-to-kids"],
     relatedLinks: [
       { label: "Find the Letter game", href: "/games/find-the-letter" },
       { label: "Letter recognition worksheets", href: "/worksheets/alphabet" },
@@ -459,7 +469,7 @@ const earlierPosts: BlogPost[] = [
   },
 ];
 
-export const blogPosts: BlogPost[] = [...earlierPosts, ...parentGuidePosts];
+export const blogPosts: BlogPost[] = [...earlierPosts, ...parentGuidePosts, ...aslPosts];
 
 // Fails fast at build/dev time if a future article or category slug
 // collides with the other set, since both live under /blog/{slug}.

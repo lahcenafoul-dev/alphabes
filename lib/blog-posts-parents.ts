@@ -986,7 +986,7 @@ export const parentGuidePosts: BlogPost[] = [
           "Use a capital for the first letter and lowercase for the rest, the way it will be written at school and in books.",
       },
     ],
-    relatedArticleSlugs: ["how-to-teach-the-alphabet-to-preschoolers", "uppercase-or-lowercase-letters-first"],
+    relatedArticleSlugs: ["how-to-teach-the-alphabet-to-preschoolers", "uppercase-or-lowercase-letters-first", "how-to-teach-the-asl-alphabet-to-kids"],
     relatedLinks: [
       { label: "Letter tracing worksheets", href: "/worksheets/tracing" },
       { label: "Preschool letter tracing", href: "/preschool/letter-tracing" },

@@ -10,6 +10,7 @@ import {
   getPostsByCategory,
   getRelatedPosts,
   type BlogCategory,
+  type BlogFigure,
   type BlogPost,
   type BlogSubsection,
 } from "@/lib/blog-data";
@@ -124,6 +125,26 @@ function RichText({ text }: { text: string }) {
   return <>{parts}</>;
 }
 
+function FigureRow({ figure }: { figure: BlogFigure }) {
+  return (
+    <figure className="mt-4 rounded-block bg-owl-lilac/60 p-4">
+      <div className="flex flex-wrap justify-center gap-3">
+        {figure.images.map((img) => (
+          <div key={img.src} className="w-20 rounded-block bg-white p-2 text-center sm:w-24">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src={img.src} alt={img.alt} width={120} height={120} loading="lazy" decoding="async" className="mx-auto h-20 w-full object-contain sm:h-24" />
+            {img.label && <span aria-hidden="true" className="mt-1 block font-display text-lg font-extrabold text-owl-purple-dark">{img.label}</span>}
+          </div>
+        ))}
+      </div>
+      <figcaption className="mt-3 text-center text-sm">
+        {figure.caption}
+        {figure.credit && <span className="mt-1 block text-xs text-chalkboard/60">{figure.credit}</span>}
+      </figcaption>
+    </figure>
+  );
+}
+
 function BlockBody({ block }: { block: BlogSubsection }) {
   const ListTag = block.ordered ? "ol" : "ul";
   return (
@@ -138,6 +159,7 @@ function BlockBody({ block }: { block: BlogSubsection }) {
           ))}
         </ListTag>
       )}
+      {block.figure && <FigureRow figure={block.figure} />}
       {block.after?.map((para, i) => (
         <p key={`after-${i}`} className="mt-2"><RichText text={para} /></p>
       ))}
