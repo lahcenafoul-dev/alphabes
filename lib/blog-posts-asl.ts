@@ -186,12 +186,190 @@ export const aslPosts: BlogPost[] = [
           "It's common in young children, because handshapes such as R, K and E ask a lot of small fingers. Accept a close version, help gently with your own hand, and come back to it in a few weeks. If you have concerns about your child's hands or development, ask your child's doctor or teacher.",
       },
     ],
-    relatedArticleSlugs: ["best-ways-to-teach-letter-recognition", "teaching-your-child-to-write-their-name"],
+    relatedArticleSlugs: [
+      "best-ways-to-teach-letter-recognition",
+      "teaching-your-child-to-write-their-name",
+      "alphabet-activities-for-deaf-and-hard-of-hearing-children",
+    ],
     relatedLinks: [
       { label: "ASL alphabet chart, A to Z", href: "/sign-language" },
       { label: "Match the Sign game", href: "/games/match-the-sign" },
       { label: "Free ASL worksheets", href: "/worksheets/sign-language" },
       { label: "Printable ASL alphabet chart", href: "/worksheets/asl-alphabet-chart" },
+    ],
+  },
+
+  // ------------------------------------------------------------------ 2
+  {
+    slug: "alphabet-activities-for-deaf-and-hard-of-hearing-children",
+    title: "Alphabet Activities for Deaf and Hard of Hearing Kids",
+    metaDescription:
+      "Ten visual alphabet activities for Deaf and hard of hearing children, with ideas for non-speaking kids: signs, print, pictures and movement.",
+    excerpt:
+      "Ten ways to learn letters by looking, signing, touching and moving, with ideas for non-speaking children and a guide to our “No sound needed” mode.",
+    categorySlug: "learning-activities",
+    author: AUTHOR,
+    publishedAt: "2026-12-22",
+    sections: [
+      {
+        heading: "Learning Letters Without Sound: What Changes",
+        paragraphs: [
+          "Open almost any alphabet toy and it starts to sing. Most letter games assume a child will learn by listening, which leaves many Deaf and hard of hearing children watching a toy that isn't talking to them. The letters themselves are not the problem. They were always something to look at.",
+          "When you teach letters to a deaf child at home, a few habits change:",
+        ],
+        list: [
+          "Look first, then explain. Your child can't watch your hands and the page at the same time. Show the letter, wait for their eyes to come back to you, then sign or talk about it.",
+          "Put three things together: the printed letter, its handshape and a picture. B on a card, the B handshape, a ball.",
+          "Use the language your family uses. If you sign, sign. If you speak, sign and gesture in a mix, carry on. Letters fit into all of it.",
+          "Sit where your child can see your face and hands, with the light on you and not behind you.",
+        ],
+        after: [
+          "The alphabet activities below work for Deaf children, hard of hearing children, and hearing brothers and sisters who want to join in. If you were searching for visual phonics alternatives, meaning letter games that don't depend on hearing a sound, this is that list. How reading is taught at school is a separate question, and one for your child's teacher.",
+        ],
+      },
+      {
+        heading: "10 Visual Alphabet Activities at Home",
+        paragraphs: ["Pick one or two a day. Most take five to ten minutes and use things you already have."],
+        subsections: [
+          {
+            heading: "1. Match pictures to letters",
+            paragraphs: [
+              "Lay out three letter cards and three small objects or pictures: A with an apple, B with a ball, C with a cup. Your child puts each object on its letter. Add a fourth pair when three is easy.",
+            ],
+          },
+          {
+            heading: "2. Fingerspell it, then find it in print",
+            paragraphs: [
+              "Make a handshape and let your child find the same letter on a page, then swap roles. Keep the [ASL alphabet chart](/sign-language) open next to you if you're learning too. Our guide on [how to teach the ASL alphabet](/blog/how-to-teach-the-asl-alphabet-to-kids) suggests which letters to start with.",
+            ],
+            figure: handshapes("abc", "A for apple, B for ball, C for cup: sign the letter, then find it in print."),
+          },
+          {
+            heading: "3. Trace with a finger",
+            paragraphs: [
+              "Pour a thin layer of salt or flour on a tray and draw a letter in it. Your child traces over it, shakes the tray and makes their own. Sandpaper letters or shaving foam on a window work just as well.",
+            ],
+          },
+          {
+            heading: "4. Go on a letter hunt",
+            paragraphs: [
+              "Choose a letter, show it on a card and hunt for it on cereal boxes, street signs and T-shirts. Let your child take a photo of each one, then scroll through the photos together at bedtime.",
+            ],
+          },
+          {
+            heading: "5. Read along and point",
+            paragraphs: [
+              "Choose a short book. Move your finger under each word, and sign or say what it means once your child looks up. Pause when the letter of the day appears and let your child tap it.",
+            ],
+          },
+          {
+            heading: "6. Color a handshape",
+            paragraphs: [
+              "The free [ASL worksheets](/worksheets/sign-language) have a coloring page for every letter. Ask your child to copy the handshape before they pick a crayon, then hang the page where they can see it.",
+            ],
+          },
+          {
+            heading: "7. Sort the letters",
+            paragraphs: [
+              "Tip a pile of magnetic letters onto the table and sort them: letters with curves and letters with only straight lines, tall ones and short ones, letters in my name and letters that aren't. There's no wrong moment to stop.",
+            ],
+          },
+          {
+            heading: "8. Play with sign flashcards",
+            paragraphs: [
+              "Draw or print a letter on one card and its handshape on another. Turn them all face down and play memory. For a screen version, [Match the Sign](/games/match-the-sign) shows a hand and three letters to choose from, with no sound and no timer. Our [picture flashcards](/flashcards) give you a word for each letter.",
+            ],
+          },
+          {
+            heading: "9. Tell the story from the pictures",
+            paragraphs: [
+              "Look through a picture book without reading the words at all. Who is this? What happened? Act it out, sign it, pull the faces. Then go back and find the first letter of the main character's name.",
+            ],
+          },
+          {
+            heading: "10. Make the most of their name",
+            paragraphs: [
+              "Write your child's name on their door, their cup and their drawings, always spelled the same way. Build it with magnets, fingerspell it at breakfast, and leave out a letter for them to spot.",
+            ],
+          },
+        ],
+      },
+      {
+        heading: "For Non-Speaking Children: Many Ways to Answer",
+        paragraphs: [
+          "Plenty of children, Deaf or hearing, don't use speech or don't use it all the time. Alphabet activities for a non-speaking child need only one change: never make talking the only way to answer. “Say B” becomes “Show me B”, and there are many ways to show it:",
+        ],
+        list: [
+          "Pointing to one of two or three cards, or looking at it if pointing is hard.",
+          "Signing the letter, or making their own version of the handshape.",
+          "Tapping it on a screen or on a communication device, if they use one.",
+          "Drawing it, tracing it or handing you the right magnet.",
+        ],
+        after: [
+          "Give your child time. Ask once, then count slowly to ten in your head before you help. And treat every kind of answer as a full answer: a point is not a stepping stone to a “real” one.",
+        ],
+      },
+      {
+        heading: "How to Use AlphaBes With “No Sound Needed” Mode",
+        paragraphs: [
+          "AlphaBes has audio on many of its English pages, so we added a switch that turns it off and puts something to look at in its place. With “No sound needed” on:",
+        ],
+        list: [
+          "Nothing plays. On letter pages, “Listen & Repeat” becomes “Look & Point”: the letter and its pictures light up, and the ASL handshape appears below.",
+          "[Stories](/stories) mark the words one at a time, like a finger moving along the line. Your child can pause, or tap any word.",
+          "Games work without audio. Beginning Sound, which is about hearing the first sound of a word, is hidden from the list, and the Alphabet Quiz skips its questions about sounds.",
+          "Your child is never asked to say anything out loud.",
+        ],
+        after: [
+          "To turn it on from a computer, click the crossed-out speaker at the top of the page. On a phone, open the menu and tap “No sound needed”. The site remembers the choice on that device. If you have an account, you can also switch it on from your child's page in the dashboard; it then comes on whenever you choose that child in a story or in Match the Sign, on any device.",
+        ],
+      },
+      {
+        heading: "Work With the People Around Your Child",
+        paragraphs: [
+          "Home practice goes further when it matches the rest of your child's week. Ask their teacher which letters the class is learning, and which signs they use for them. If your child sees a speech and language therapist, ask how they like your child to answer, so you can do the same at home. Questions about hearing belong with your child's audiologist.",
+          "Get to know Deaf adults too. Many places have Deaf mentors, family sign classes, story times in sign or a local Deaf club. Your child sees grown-ups who live, work and joke in sign, and you get to ask the questions a worksheet can't answer.",
+        ],
+      },
+    ],
+    faq: [
+      {
+        question: "Can a deaf child learn the alphabet without hearing letter sounds?",
+        answer:
+          "Yes. Letters can be learned by sight, through print, handshapes and pictures. For how reading and spelling will be taught after that, talk to your child's teacher, who knows your child.",
+      },
+      {
+        question: "Should we learn the signs for whole words or the alphabet first?",
+        answer:
+          "Use whole signs from the start, because they let your child talk about things that matter: more, milk, finished, play. The alphabet can come alongside, beginning with the letters of your child's name.",
+      },
+      {
+        question: "Which sign language alphabet should we use?",
+        answer:
+          "The one used where you live. The handshapes on AlphaBes are from American Sign Language. Other countries have their own sign languages, so ask your child's school or a local Deaf organization if you're not sure.",
+      },
+      {
+        question: "Can hearing brothers and sisters join in?",
+        answer:
+          "Please let them. All ten activities work for a mixed group, and a sibling who can fingerspell is one more person your child can chat with.",
+      },
+      {
+        question: "Is “No sound needed” mode free?",
+        answer:
+          "Yes. Anyone can switch it on from the top of an English page, without an account. You only need a free account to save it on a child's profile.",
+      },
+    ],
+    relatedArticleSlugs: [
+      "how-to-teach-the-asl-alphabet-to-kids",
+      "screen-free-alphabet-games-at-home",
+      "reading-aloud-to-build-early-reading-skills",
+    ],
+    relatedLinks: [
+      { label: "ASL alphabet chart, A to Z", href: "/sign-language" },
+      { label: "Match the Sign game", href: "/games/match-the-sign" },
+      { label: "Free ASL worksheets", href: "/worksheets/sign-language" },
+      { label: "Illustrated stories", href: "/stories" },
+      { label: "Alphabet flashcards", href: "/flashcards" },
     ],
   },
 ];

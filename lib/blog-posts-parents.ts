@@ -852,7 +852,7 @@ export const parentGuidePosts: BlogPost[] = [
           "The sticky-note hunt and cushion hop are good first games, using only the letters in your child's name.",
       },
     ],
-    relatedArticleSlugs: ["fun-abc-games-for-kids", "reading-aloud-to-build-early-reading-skills"],
+    relatedArticleSlugs: ["fun-abc-games-for-kids", "reading-aloud-to-build-early-reading-skills", "alphabet-activities-for-deaf-and-hard-of-hearing-children"],
     relatedLinks: [
       { label: "Printable activities", href: "/activities" },
       { label: "The alphabet, letter by letter", href: "/alphabet" },
@@ -1132,7 +1132,7 @@ export const parentGuidePosts: BlogPost[] = [
           "Yes. Repeated reading helps children learn words, notice details and join in, so let your child choose their favorite as often as they like.",
       },
     ],
-    relatedArticleSlugs: ["letter-names-or-letter-sounds-first", "screen-free-alphabet-games-at-home"],
+    relatedArticleSlugs: ["letter-names-or-letter-sounds-first", "screen-free-alphabet-games-at-home", "alphabet-activities-for-deaf-and-hard-of-hearing-children"],
     relatedLinks: [
       { label: "Free illustrated stories", href: "/stories" },
       { label: "Parent Guide", href: "/parent-guide" },
