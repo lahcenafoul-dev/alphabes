@@ -82,11 +82,14 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
     { href: path("/stories"), text: features.stories, className: "bg-owl-mint", textClass: "text-owl-muted", art: <Book /> },
   ];
 
+  // English: from 1536 px the "No sound needed" label shows, so the links sit a
+  // little closer and the row keeps its width.
+  const tight = locale === "en" ? " 2xl:px-1" : "";
+
   return (
     <div data-owl-home className="min-h-screen overflow-x-clip bg-owl-bg font-body text-owl-ink">
       <header className="relative print:hidden">
-        {/* English: wider from 1440 px, where the "No sound needed" label shows, so the row stays centred. */}
-        <div className={`mx-auto flex max-w-[1200px] ${locale === "en" ? "min-[1440px]:max-w-[1320px] " : ""}items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-[22px] lg:px-4 xl:px-6`}>
+        <div className="mx-auto flex max-w-[1200px] items-center justify-between gap-4 px-4 py-4 sm:px-6 sm:py-[22px] lg:px-4 xl:px-6">
           <Link
             href={path("/")}
             aria-label={th("homeLabel")}
@@ -97,13 +100,13 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
           </Link>
           <div className="flex items-center gap-2 sm:gap-3">
             <nav aria-label={th("mainNav")} className="hidden lg:block">
-              <ul className="flex items-center gap-1 whitespace-nowrap text-[15px] font-extrabold xl:text-[17px]">
+              <ul className={`flex items-center gap-1 whitespace-nowrap text-[15px] font-extrabold xl:text-[17px]${locale === "en" ? " 2xl:gap-0.5" : ""}`}>
                 {nav.map((item) =>
                   item.children ? (
                     // Opens on hover and while any of its links has focus, so it
                     // works from the keyboard without JavaScript.
                     <li key={item.key} className="group relative">
-                      <Link href={item.href} className="inline-flex items-center gap-1 rounded-full px-1.5 py-2.5 text-owl-ink hover:text-owl-purple xl:px-2">
+                      <Link href={item.href} className={`inline-flex items-center gap-1 rounded-full px-1.5 py-2.5 text-owl-ink hover:text-owl-purple xl:px-2${tight}`}>
                         {item.label}
                         <svg aria-hidden="true" viewBox="0 0 12 12" className="h-3 w-3 transition-transform group-hover:rotate-180 group-focus-within:rotate-180">
                           <path d="M2.5 4.5L6 8l3.5-3.5" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
@@ -126,7 +129,7 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
                       <Link
                         href={item.href}
                         rel={item.nofollow ? "nofollow" : undefined}
-                        className="rounded-full px-1.5 py-2.5 text-owl-ink hover:text-owl-purple xl:px-2"
+                        className={`rounded-full px-1.5 py-2.5 text-owl-ink hover:text-owl-purple xl:px-2${tight}`}
                       >
                         {item.label}
                       </Link>
@@ -134,7 +137,7 @@ export default async function OwlHome({ locale, copy, children }: { locale: Loca
                   ),
                 )}
                 <li>
-                  <Link href={path("/register")} className="owl-btn owl-btn-purple ml-1.5 whitespace-nowrap px-4 text-[15px] font-extrabold shadow-none xl:px-[22px] xl:text-[17px]">
+                  <Link href={path("/register")} className={`owl-btn owl-btn-purple ml-1.5 whitespace-nowrap px-4 text-[15px] font-extrabold shadow-none xl:px-[22px] xl:text-[17px]${locale === "en" ? " 2xl:px-4" : ""}`}>
                     {copy.nav.join}
                   </Link>
                 </li>

@@ -343,7 +343,7 @@ export default function HomePt() {
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Espaço da família</h2>
           <p className="mt-3 text-lg leading-relaxed text-owl-muted">
             Acompanhe o progresso do seu filho ou da sua filha com o alfabeto e as sílabas, veja as
-            lições concluídas e descubra o próximo passo recomendado.
+            atividades concluídas e descubra o próximo passo recomendado.
           </p>
           <Link
             href="/dashboard"

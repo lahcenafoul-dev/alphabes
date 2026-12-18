@@ -341,7 +341,7 @@ export default function HomeEs() {
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Espacio para familias</h2>
           <p className="mt-3 text-lg leading-relaxed text-owl-muted">
             Sigue el progreso de tu hijo o hija con el abecedario y las sílabas, mira las
-            lecciones terminadas y descubre el siguiente paso recomendado.
+            actividades terminadas y descubre el siguiente paso recomendado.
           </p>
           <Link
             href="/dashboard"

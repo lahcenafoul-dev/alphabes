@@ -321,7 +321,7 @@ export default function HomeFr() {
           <h2 className="text-3xl md:text-4xl font-extrabold leading-tight">Espace parents</h2>
           <p className="mt-3 text-lg leading-relaxed text-owl-muted">
             Suivez les progrès de votre enfant sur l&apos;alphabet, les sons et le vocabulaire,
-            voyez les leçons terminées et découvrez l&apos;étape suivante conseillée.
+            voyez les activités terminées et découvrez l&apos;étape suivante conseillée.
           </p>
           <Link
             href="/dashboard"

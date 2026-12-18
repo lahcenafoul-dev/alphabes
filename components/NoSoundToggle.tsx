@@ -3,8 +3,9 @@
 // The "No sound needed" switch (lib/no-sound.ts), English pages only:
 // - "site" / "owl": in the header (components/SiteHeader.tsx and the home
 //   page's header in components/home/OwlHome.tsx). The label shows from
-//   1440 px; below that, only the muted-speaker icon, with the full name as
-//   its accessible name and tooltip.
+//   1536 px; below that, only the muted-speaker icon, with the full name as
+//   its accessible name and tooltip. Below 390 px the header has no room for
+//   it, so it is only in the mobile menu's row there.
 // - "row": a labelled row inside the mobile menu (components/MobileMenu.tsx).
 // It turns the mode on for this device; a signed-in parent can also set it
 // per child on the child's dashboard page. Before the page's script starts,
@@ -54,12 +55,12 @@ export default function NoSoundToggle({ variant = "site" }: { variant?: "site" |
       title={on ? "No sound needed: on" : "No sound needed: off"}
       data-no-sound-toggle
       onClick={() => setOn(!on)}
-      className={`inline-flex h-10 min-w-10 shrink-0 items-center justify-center gap-1.5 border-2 px-2 font-display text-sm font-bold leading-tight transition ${shape} ${
+      className={`inline-flex h-10 min-w-10 shrink-0 items-center max-[389px]:hidden justify-center gap-1.5 border-2 px-2 font-display text-sm font-bold leading-tight transition ${shape} ${
         on ? "border-owl-purple bg-owl-purple text-white" : "border-owl-lilac bg-white text-owl-purple-dark hover:border-owl-purple"
       }`}
     >
       <MutedSpeakerIcon className="h-5 w-5" />
-      <span aria-hidden="true" className="hidden whitespace-nowrap min-[1440px]:inline">
+      <span aria-hidden="true" className="hidden whitespace-nowrap min-[1536px]:inline">
         No sound needed
       </span>
     </button>
