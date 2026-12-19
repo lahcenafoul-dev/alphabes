@@ -28,7 +28,7 @@ export const AREA_LASTMOD: Record<string, string> = {
   refunds: "2026-10-07",
   terms: "2026-10-07",
   cookies: "2026-10-07",
-  "sign-language": "2026-12-18", // English only (ASL)
+  "sign-language": "2026-12-19", // English only (ASL)
 };
 
 /** The content area of a site URL ("alphabet" for /fr/alphabet/a), or null if it isn't a known page. */

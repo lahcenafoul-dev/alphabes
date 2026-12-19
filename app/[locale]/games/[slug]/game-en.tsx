@@ -12,6 +12,7 @@ import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
 import GuideBlocks from "@/components/GuideBlocks";
 import { letterGameGuide } from "@/lib/game-guide";
+import { aslShareImage } from "@/lib/sign-language";
 import BeginningSoundNote from "@/components/games/BeginningSoundNote";
 
 const BASE_URL = "https://alphabes.com";
@@ -27,6 +28,9 @@ export function gameMetadataEn(slug: string): Metadata {
     title: game.title,
     description: game.description,
     alternates: alternatesFor("en", "/games/[slug]", { slug: game.slug }),
+    ...(game.slug === "match-the-sign" && {
+      openGraph: { images: [aslShareImage("match-the-sign", "Match the Sign: a free ASL alphabet game, with five ASL handshapes and their letters")] },
+    }),
   };
 }
 

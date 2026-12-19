@@ -17,6 +17,7 @@ import PdfDownloadButton from "@/components/worksheets/PdfDownloadButton";
 import PrintButton from "@/components/worksheets/PrintButton";
 import StaticWorksheetButtons from "@/components/worksheets/StaticWorksheetButtons";
 import SignWorksheetsHub, { SIGN_WORKSHEETS_DESCRIPTION, SIGN_WORKSHEETS_TITLE } from "@/components/sign-language/SignWorksheetsHub";
+import { aslShareImage } from "@/lib/sign-language";
 import { getStaticPdfOverride } from "@/lib/static-pdf-overrides";
 import { THUMB_WIDTH, pdfPreview, previewThumb } from "@/lib/preview-thumb";
 import { letterHowTo, staticHowTo } from "@/lib/worksheet-howto";
@@ -81,7 +82,7 @@ export function categoryMetadataEn(slug: string): Metadata {
       title: SIGN_WORKSHEETS_TITLE,
       description: SIGN_WORKSHEETS_DESCRIPTION,
       alternates: { canonical: `${BASE_URL}/worksheets/sign-language` },
-      openGraph: { title: SIGN_WORKSHEETS_TITLE, description: SIGN_WORKSHEETS_DESCRIPTION, url: `${BASE_URL}/worksheets/sign-language` },
+      openGraph: { title: SIGN_WORKSHEETS_TITLE, description: SIGN_WORKSHEETS_DESCRIPTION, url: `${BASE_URL}/worksheets/sign-language`, images: [aslShareImage("asl-worksheets", "Free ASL Worksheets, with five ASL handshapes and their letters")] },
     };
   }
 

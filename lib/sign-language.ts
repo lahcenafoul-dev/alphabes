@@ -78,6 +78,14 @@ export function signImage(slug: string): string {
   return `/asl/${slug}.png`;
 }
 
+/** A page's own 1200 × 630 share image (og:image, twitter:image), made by scripts/og-asl.mjs. */
+export function aslShareImage(
+  name: "sign-language" | "asl-worksheets" | "match-the-sign" | "teach-asl-alphabet" | "deaf-alphabet-activities",
+  alt: string,
+) {
+  return { url: `https://alphabes.com/og/${name}.jpg`, width: 1200, height: 630, alt };
+}
+
 export const SIGN_CREDITS = {
   title: "ASL handshape pictures",
   author: "wpclipart.com",

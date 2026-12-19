@@ -4,7 +4,7 @@
 // statistics (tests/seo/blog-asl.test.ts checks the words). The handshape
 // descriptions follow lib/sign-language.ts.
 import type { BlogFigure, BlogPost } from "@/lib/blog-data";
-import { signImage } from "@/lib/sign-language";
+import { aslShareImage, signImage } from "@/lib/sign-language";
 
 const AUTHOR = "AlphaBes Team";
 const CREDIT = "Handshape drawings: wpclipart.com, public domain";
@@ -34,6 +34,7 @@ export const aslPosts: BlogPost[] = [
     categorySlug: "alphabet",
     author: AUTHOR,
     publishedAt: "2026-12-18",
+    shareImage: aslShareImage("teach-asl-alphabet", "How to Teach the ASL Alphabet to Kids, with five ASL handshapes and their letters"),
     sections: [
       {
         heading: "What Fingerspelling Is (and What It Isn't)",
@@ -210,6 +211,7 @@ export const aslPosts: BlogPost[] = [
     categorySlug: "learning-activities",
     author: AUTHOR,
     publishedAt: "2026-12-19",
+    shareImage: aslShareImage("deaf-alphabet-activities", "Alphabet Activities for Deaf and Hard of Hearing Kids, with five ASL handshapes and their letters"),
     sections: [
       {
         heading: "Learning Letters Without Sound: What Changes",

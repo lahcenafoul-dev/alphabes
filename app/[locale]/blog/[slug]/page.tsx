@@ -63,8 +63,8 @@ async function pageMetadata(props: Props): Promise<Metadata> {
       title,
       description,
       alternates: { canonical },
-      openGraph: { title, description, url: canonical, type: "article" },
-      twitter: { card: "summary", title, description },
+      openGraph: { title, description, url: canonical, type: "article", ...(post.shareImage && { images: [post.shareImage] }) },
+      twitter: { card: post.shareImage ? "summary_large_image" : "summary", title, description },
     };
   }
 

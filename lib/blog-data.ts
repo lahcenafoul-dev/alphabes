@@ -68,6 +68,8 @@ export type BlogPost = {
   metaTitle?: string;
   metaDescription?: string;
   canonicalUrl?: string;
+  /** The article's own share image (1200 × 630); without one, the site image. */
+  shareImage?: { url: string; width: number; height: number; alt: string };
 };
 
 const earlierPosts: BlogPost[] = [

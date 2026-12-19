@@ -151,6 +151,21 @@ export default function HomeEn() {
         </div>
       </section>
 
+      {/* 1b. Sign language (English only). Text only, so it adds no image to load. */}
+      <section aria-labelledby="home-asl-heading" className="mx-auto max-w-[1200px] px-4 sm:px-6 pb-16">
+        <div className="rounded-3xl bg-owl-lilac p-6 sm:p-8">
+          <h2 id="home-asl-heading" className="text-2xl md:text-3xl font-extrabold leading-tight">New: Sign Language (ASL)</h2>
+          <p className="mt-2 text-lg leading-relaxed text-owl-muted max-w-2xl">
+            Learn the ASL alphabet with free charts, games and worksheets. No sound needed.
+          </p>
+          <div className="mt-5 flex flex-wrap gap-3">
+            <Link href="/sign-language" className="owl-btn owl-btn-purple">See the ASL alphabet</Link>
+            <Link href="/games/match-the-sign" className="owl-btn owl-btn-outline">Play Match the Sign</Link>
+            <Link href="/worksheets/sign-language" className="owl-btn owl-btn-outline">Print ASL worksheets</Link>
+          </div>
+        </div>
+      </section>
+
       {/* 2. Practice Phonics */}
       <section className="bg-white">
         <div className="mx-auto max-w-[1200px] px-4 sm:px-6 py-16">

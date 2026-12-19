@@ -91,6 +91,20 @@ const en: ParentGuide = {
       ],
     },
     {
+      id: "no-sound",
+      heading: "Deaf, hard of hearing and non-speaking children",
+      paragraphs: [
+        ["Letters can be learned by looking, signing and pointing too. Our English pages have a \"No sound needed\" mode, free and without an account. When it's on:"],
+      ],
+      list: [
+        ["Nothing plays. On the letter pages, \"Listen & Repeat\" becomes \"Look & Point\", with the letter's ASL handshape."],
+        ["Stories mark the words one by one as you read along together."],
+        ["Only games that work without audio are shown, and your child is never asked to say anything out loud."],
+        [{ strong: "Where to find it: " }, "on a computer, click the crossed-out speaker at the top of the page. On a phone, open the menu and tap \"No sound needed\". With an account, you can also switch it on from your child's page in the dashboard."],
+        [{ strong: "Go further: " }, "see the ", { href: p("en", "/sign-language"), text: "ASL alphabet chart" }, ", then read ", { href: "/blog/how-to-teach-the-asl-alphabet-to-kids", text: "how to teach the ASL alphabet" }, " and our ", { href: "/blog/alphabet-activities-for-deaf-and-hard-of-hearing-children", text: "alphabet activities for Deaf and hard of hearing children" }, "."],
+      ],
+    },
+    {
       id: "progress",
       heading: "Signs of progress, and when to ask for advice",
       paragraphs: [

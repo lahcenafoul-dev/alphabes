@@ -5,7 +5,8 @@ import SignCardGrid, { Handshape } from "@/components/sign-language/SignCardGrid
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import { alternatesFor } from "@/lib/i18n/routes";
 import { initLocale, type LocaleParams } from "@/lib/i18n/server";
-import { SIGN_CREDITS, SIGN_LETTERS, signImage } from "@/lib/sign-language";
+import { SIGN_CREDITS, SIGN_LETTERS, aslShareImage, signImage } from "@/lib/sign-language";
+import { aslPosts } from "@/lib/blog-posts-asl";
 import { withSocialMetadata } from "@/lib/social-metadata";
 
 // ASL fingerspelling A–Z, free, for Deaf & Hard of Hearing and non-speaking
@@ -31,6 +32,7 @@ async function pageMetadata({ params }: { params: LocaleParams }): Promise<Metad
       title: ogTitle,
       description,
       url: URL,
+      images: [aslShareImage("sign-language", "ASL Alphabet for Kids: free fingerspelling chart, with five ASL handshapes and their letters")],
     },
   };
 }
@@ -214,6 +216,20 @@ export default async function SignLanguagePage({ params }: { params: LocaleParam
               </details>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="read-more-heading" className="mt-14 max-w-3xl rounded-block bg-owl-lilac/60 p-6">
+          <h2 id="read-more-heading" className="text-2xl font-extrabold">Read more</h2>
+          <ul className="mt-4 space-y-4">
+            {aslPosts.map((post) => (
+              <li key={post.slug}>
+                <Link href={`/blog/${post.slug}`} className="font-display text-lg font-bold text-owl-purple-dark underline">
+                  {post.title}
+                </Link>
+                <p className="mt-1 text-chalkboard/80">{post.excerpt}</p>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="credits-heading" className="mt-14 max-w-3xl text-sm text-chalkboard/70">
