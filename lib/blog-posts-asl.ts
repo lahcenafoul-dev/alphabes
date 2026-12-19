@@ -209,7 +209,7 @@ export const aslPosts: BlogPost[] = [
       "Ten ways to learn letters by looking, signing, touching and moving, with ideas for non-speaking children and a guide to our “No sound needed” mode.",
     categorySlug: "learning-activities",
     author: AUTHOR,
-    publishedAt: "2026-12-22",
+    publishedAt: "2026-12-19",
     sections: [
       {
         heading: "Learning Letters Without Sound: What Changes",
