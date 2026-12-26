@@ -7,7 +7,7 @@ import SyllableBuilder from "@/components/sons/SyllableBuilder";
 import SyllableClap from "@/components/silabas/SyllableClap";
 import WordBuilder from "@/components/silabas/WordBuilder";
 import { FicheCard } from "@/components/fiches/FicheParts";
-import { atividadesForSyllablePage } from "@/lib/atividades-pt";
+import { atividadesForSyllablePage, getAtividade } from "@/lib/atividades-pt";
 import { absoluteUrl, alternatesFor } from "@/lib/i18n/routes";
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
 import {
@@ -67,7 +67,9 @@ export default function SilabaPt({ slug }: { slug: string }) {
   const { prev, next } = portuguesePageNeighbors(p.slug);
   const url = absoluteUrl("pt", "/phonics/[skill]", { skill: p.slug });
   const related = p.related.map((r) => getPortugueseSyllablePage(r)!);
-  const sheets = atividadesForSyllablePage(p.slug);
+  // The vowels page has no syllable sheets: it shows one tracing sheet per vowel.
+  const vowelSheets = p.slug === "vogais";
+  const sheets = vowelSheets ? ["a", "e", "i", "o", "u"].map((v) => getAtividade(`letra-${v}-bastao`)!) : atividadesForSyllablePage(p.slug);
 
   const lessonJsonLd = {
     "@context": "https://schema.org",
@@ -251,7 +253,9 @@ export default function SilabaPt({ slug }: { slug: string }) {
             {sheets.length > 1 ? "As atividades para imprimir" : "A atividade para imprimir"}
           </h2>
           <p className="mt-1 text-chalkboard/70">
-            As sílabas para ler, palavras separadas em sílabas e sílabas para escrever em letra cursiva, numa folha A4.
+            {vowelSheets
+              ? "Uma folha A4 para cada vogal, para traçar em letra bastão."
+              : "As sílabas para ler, palavras separadas em sílabas e sílabas para escrever em letra cursiva, numa folha A4."}
           </p>
           <ul className="mt-4 grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 gap-4">
             {sheets.map((a) => (

@@ -66,7 +66,7 @@ export default function AlphabetEs() {
     educationalLevel: "Preescolar",
     learningResourceType: "Lesson",
     teaches: "Reconocer las letras, su nombre, su sonido y sus sílabas, y el trazo de las letras",
-    typicalAgeRange: "3-6",
+    typicalAgeRange: "3-8",
     isAccessibleForFree: true,
   };
   const faqJsonLd = {
@@ -95,7 +95,8 @@ export default function AlphabetEs() {
         <p className="mt-4 text-lg text-chalkboard/70">
           Una lección para cada una de las 27 letras: la mayúscula, la minúscula y la cursiva, su
           nombre, su sonido y sus sílabas, palabras con dibujos para escuchar y una ficha de trazo.
-          Para niños de 3 a 6 años, de preescolar a primero de primaria.
+          Para niños de 3 a 6 años que descubren las letras, y hasta los 8 para repasar y practicar
+          la cursiva.
         </p>
         <div className="mt-6 flex flex-wrap gap-4">
           <Link
@@ -112,6 +113,19 @@ export default function AlphabetEs() {
           </Link>
         </div>
       </header>
+
+      <section className="mt-10 max-w-3xl rounded-block bg-crayon-yellow/15 p-6" aria-labelledby="cuantas-heading">
+        <h2 id="cuantas-heading" className="text-2xl font-bold">¿Cuántas letras tiene el abecedario?</h2>
+        <p className="mt-2 text-lg text-chalkboard/80">
+          <strong>El abecedario español tiene 27 letras</strong>: 5 vocales (a, e, i, o, u) y 22
+          consonantes, con la ñ entre la n y la o.
+        </p>
+        <p className="mt-3 text-chalkboard/70">
+          Para practicarlas:{" "}
+          <Link href="/games" className="font-bold underline">juegos de letras</Link> y{" "}
+          <Link href="/worksheets" className="font-bold underline">fichas para imprimir gratis</Link>.
+        </p>
+      </section>
 
       <section className="mt-16" aria-labelledby="az-heading">
         <h2 id="az-heading" className="text-3xl font-bold">Las 27 letras</h2>

@@ -8,6 +8,7 @@ import { fichasForLetter, getFichaCategory } from "@/lib/fichas-es";
 import { cursivaFont } from "@/lib/fonts/cursive-es";
 import { absoluteUrl, alternatesFor } from "@/lib/i18n/routes";
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
+import { letterMetaEs } from "@/lib/seo/letter-meta";
 import {
   TILDE_SLUG,
   getSpanishLetter,
@@ -51,9 +52,7 @@ function nameLine(l: SpanishLetter): string {
 export function letterMetadataEs(param: string): Metadata {
   const l = getSpanishLetter(param);
   if (!l) return {};
-  const [w1, w2] = l.words;
-  const title = `La letra ${l.upper}: sonido, sílabas, palabras y trazo`;
-  const description = `Aprende la letra ${l.upper} ${l.lower}: su nombre («${l.name}»), su sonido, palabras como ${w1.word.toLowerCase()} y ${w2.word.toLowerCase()} para escuchar, y una ficha de trazo en letra script y cursiva.`;
+  const { title, description } = letterMetaEs(l);
   const url = absoluteUrl("es", "/alphabet/[letter]", { letter: l.slug });
   return {
     title,
@@ -237,8 +236,15 @@ export default function LetterEs({ letter }: { letter: string }) {
             <p className="mt-1 text-sm text-chalkboard/70">Todas las palabras de la A a la Z, con dibujos, para escuchar.</p>
           </Link>
           <Link
+            href={{ pathname: "/games/[slug]", params: { slug: "encuentra-la-letra" } }}
+            className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition"
+          >
+            <p className="font-display font-bold"><InlineIcon name="search" />Juego: Encuentra la letra</p>
+            <p className="mt-1 text-sm text-chalkboard/70">Un juego gratis para reconocer las letras, en mayúsculas o en minúsculas.</p>
+          </Link>
+          <Link
             href={{ pathname: "/phonics/[skill]", params: { skill: syllables.skill } }}
-            className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition sm:col-span-2"
+            className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition"
           >
             <p className="font-display font-bold"><InlineIcon name="speak" />A leer: {syllables.label}</p>
             <p className="mt-1 text-sm text-chalkboard/70">Sílabas para escuchar, palabras y una oración para leer.</p>

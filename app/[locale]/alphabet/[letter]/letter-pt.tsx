@@ -8,6 +8,7 @@ import { atividadesForLetter, getAtividadeCategory } from "@/lib/atividades-pt";
 import { cursivaFont } from "@/lib/fonts/cursive-pt";
 import { absoluteUrl, alternatesFor } from "@/lib/i18n/routes";
 import { buildBreadcrumbJsonLd } from "@/lib/json-ld";
+import { letterMetaPt } from "@/lib/seo/letter-meta";
 import {
   ACENTOS_SLUG,
   CEDILHA_SLUG,
@@ -57,10 +58,7 @@ function heading(l: PortugueseLetter): string {
 export function letterMetadataPt(param: string): Metadata {
   const l = getPortugueseLetter(param);
   if (!l) return {};
-  const [w1, w2] = l.words;
-  const name = l.slug === CEDILHA_SLUG ? "O Ç (cê-cedilha)" : `A letra ${l.upper}`;
-  const title = `${name}: som, família silábica, palavras e traçado`;
-  const description = `Aprenda ${l.slug === CEDILHA_SLUG ? "o Ç" : `a letra ${l.upper} ${l.lower}`}: o nome (“${l.name}”), o som, palavras como ${w1.word.toLowerCase()} e ${w2.word.toLowerCase()} para ouvir e o traçado em letra bastão, de forma e cursiva.`;
+  const { title, description } = letterMetaPt(l);
   const url = absoluteUrl("pt", "/alphabet/[letter]", { letter: l.slug });
   return {
     title,
@@ -248,10 +246,17 @@ export default function LetterPt({ letter }: { letter: string }) {
             <p className="font-display font-bold"><InlineIcon name="image" />Os cartões do alfabeto</p>
             <p className="mt-1 text-sm text-chalkboard/70">Todas as palavras de A a Z, com figuras, para ouvir.</p>
           </Link>
+          <Link
+            href={{ pathname: "/games/[slug]", params: { slug: "encontre-a-letra" } }}
+            className={`block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition${syllables ? "" : " sm:col-span-2"}`}
+          >
+            <p className="font-display font-bold"><InlineIcon name="search" />Jogo: Encontre a letra</p>
+            <p className="mt-1 text-sm text-chalkboard/70">Um jogo grátis para reconhecer as letras, em maiúsculas ou em minúsculas.</p>
+          </Link>
           {syllables && (
             <Link
               href={{ pathname: "/phonics/[skill]", params: { skill: syllables.skill } }}
-              className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition sm:col-span-2"
+              className="block rounded-block border border-chalkboard/10 p-4 shadow-block hover:border-crayon-blue hover:shadow-blockHover transition"
             >
               <p className="font-display font-bold"><InlineIcon name="speak" />Para ler: {syllables.label}</p>
               <p className="mt-1 text-sm text-chalkboard/70">Sílabas para ouvir, palavras e uma frase para ler.</p>
