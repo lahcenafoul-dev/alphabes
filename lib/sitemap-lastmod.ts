@@ -9,9 +9,9 @@ import { SITE_URL, matchPath } from "@/lib/i18n/routes";
 
 export const AREA_LASTMOD: Record<string, string> = {
   "": "2026-11-03", // home
-  alphabet: "2026-12-09",
+  alphabet: "2026-12-26",
   numbers: "2026-11-03",
-  phonics: "2026-12-09",
+  phonics: "2026-12-26",
   preschool: "2026-12-09",
   kindergarten: "2026-12-09",
   worksheets: "2026-12-09",

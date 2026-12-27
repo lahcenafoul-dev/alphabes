@@ -97,7 +97,7 @@ const PAGES: Record<string, MetaOverride> = {
   "/fr/conditions-utilisation": { description: "Les conditions d'utilisation d'AlphaBes : comptes gérés par les parents, abonnement Pro via PayPal, résiliation, remboursement et usage des fiches." },
   // Spanish
   "/es": { description: "Fichas gratis para imprimir, trazo de letras, sílabas y primeras lecturas para preescolar y primaria. Juegos y lecciones para niños de 3 a 8 años." },
-  "/es/abecedario": { title: "El abecedario para niños: las 27 letras y sus sonidos", description: "El abecedario de la A a la Z, con la Ñ: el nombre y el sonido de cada letra, sus sílabas, palabras con dibujos y el trazo en script y cursiva." },
+  "/es/abecedario": { title: "Abecedario para niños: letras, sonidos, juegos y fichas", description: "El abecedario para niños de 3 a 8 años, letra por letra: las 27 letras con su sonido, palabras con dibujos, juegos y fichas para imprimir gratis." },
   "/es/abecedario/tilde": { title: "La tilde y la diéresis explicadas a los niños", description: "Qué es la tilde y para qué sirve (mamá, café, avión), la tilde que distingue palabras (tú y tu) y la diéresis de pingüino, explicadas para niños." },
   "/es/actividades": { title: "Actividades para aprender letras y sílabas, sin pantallas", description: "Ocho actividades fáciles para la casa o el salón: buscar letras, plastilina, la bandeja de sal, «Veo, veo» con sílabas, bingo y memoria. De 3 a 7 años." },
   "/es/contacto": { description: "¿Tienes una pregunta, una sugerencia o un problema con una ficha? Escribe al equipo de AlphaBes y te respondemos lo antes posible.", title: "Contacto: preguntas, ideas y ayuda" },
@@ -149,6 +149,7 @@ const PAGES: Record<string, MetaOverride> = {
   "/pt/silabas/encontros-com-r": { title: "Encontros consonantais com R: bra, cra, pra, tra" },
   "/pt/silabas/encontros-vocalicos": { title: "Encontros vocálicos: ai, ei, oi, ou, au, eu, ui" },
   "/pt/silabas/palavras-frequentes": { title: "Palavras frequentes para ler com fluência: o, a, um, e" },
+  "/pt/silabas/vogais": { title: "Vogais para crianças: sons, jogos e atividades grátis", description: "As vogais a, e, i, o, u para crianças: ouça os sons, veja palavras com figuras, brinque de achar as vogais e baixe atividades para imprimir grátis." },
   "/pt/termos-de-uso": { description: "Os termos de uso do AlphaBes: contas criadas pelos pais, a assinatura Pro pelo PayPal, cancelamento, reembolsos e o uso das atividades.", title: "Termos de uso do site e da assinatura Pro" },
   // SEO phase 4 (2026-11-19): titles over 60 or under 25 characters, and
   // descriptions whose first sentence alone passes 155 (fitDescription can't cut them).
